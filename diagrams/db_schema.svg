@@ -1,0 +1,1125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2350" height="1731" viewBox="0 0 2350 1731">
+  <defs>
+    <pattern id="bgGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#f0f3f7" stroke-width="1"/>
+    </pattern>
+    <filter id="cardShadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1e293b" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="2350" height="1731" fill="#f8fafc"/>
+  <rect width="2350" height="1731" fill="url(#bgGrid)"/>
+  <rect x="40" y="20" width="2270" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="64" y="45" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f172a">Фізична схема бази даних: наземне обслуговування ПС в аеропорту (PostgreSQL 16)</text>
+  <text x="64" y="65" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#475569">Джерело: живий каталог PostgreSQL (24 таблиці, 30 зовнішніх ключів, 25 послідовностей, розширення btree_gist)</text>
+  <rect x="1960" y="35" width="38" height="20" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="0.9"/>
+  <text x="1979" y="49" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#b45309">PK</text>
+  <rect x="2008" y="35" width="38" height="20" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.9"/>
+  <text x="2027" y="49" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="2056" y="35" width="38" height="20" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="0.9"/>
+  <text x="2075" y="49" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#6d28d9">UQ</text>
+  <rect x="2104" y="35" width="38" height="20" rx="4" fill="#e2e8f0" stroke="#334155" stroke-width="0.9"/>
+  <text x="2123" y="49" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#334155">NN</text>
+  <rect x="2152" y="35" width="38" height="20" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="0.9"/>
+  <text x="2171" y="49" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#15803d">GEN</text>
+  <rect x="60" y="86" width="430" height="22" rx="4" fill="#e8f1fa" stroke="#2b5b84" stroke-width="0.9"/>
+  <text x="275.0" y="101" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#2b5b84">1. Довідники та ролі</text>
+  <rect x="650" y="86" width="430" height="22" rx="4" fill="#eaf5ef" stroke="#236b47" stroke-width="0.9"/>
+  <text x="865.0" y="101" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#236b47">2. Флот, інфраструктура, персонал</text>
+  <rect x="1240" y="86" width="430" height="22" rx="4" fill="#fff4e5" stroke="#9a5b13" stroke-width="0.9"/>
+  <text x="1455.0" y="101" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#9a5b13">3. Тарифи, огляди, візити, наряди</text>
+  <rect x="1830" y="86" width="430" height="22" rx="4" fill="#f4ecfa" stroke="#5d3587" stroke-width="0.9"/>
+  <text x="2045.0" y="101" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#5d3587">4. Призначення, затримки, білінг</text>
+  <polyline points="490.0,376.0 512.0,376.0 512.0,442.0 650.0,442.0" fill="none" stroke="#3b82f6" stroke-width="1.45" stroke-opacity="0.82"/>
+  <polyline points="490.0,160.0 521.5,160.0 521.5,420.0 650.0,420.0" fill="none" stroke="#0f766e" stroke-width="1.45" stroke-opacity="0.82"/>
+  <polyline points="1080.0,874.0 1096.0,874.0 1096.0,204.0 1830.0,204.0" fill="none" stroke="#7c3aed" stroke-width="1.45" stroke-opacity="0.82"/>
+  <polyline points="1670.0,962.0 1692.0,962.0 1692.0,182.0 1830.0,182.0" fill="none" stroke="#d97706" stroke-width="1.45" stroke-opacity="0.82" stroke-dasharray="5,3"/>
+  <polyline points="1670.0,1288.0 1701.5,1288.0 1701.5,658.0 1830.0,658.0" fill="none" stroke="#0284c7" stroke-width="1.45" stroke-opacity="0.82"/>
+  <polyline points="1080.0,874.0 1104.0,874.0 1104.0,680.0 1830.0,680.0" fill="none" stroke="#4f46e5" stroke-width="1.45" stroke-opacity="0.82"/>
+  <polyline points="1670.0,962.0 1711.0,962.0 1711.0,636.0 1830.0,636.0" fill="none" stroke="#3b82f6" stroke-width="1.45" stroke-opacity="0.82"/>
+  <polyline points="1670.0,636.0 1720.5,636.0 1720.5,614.0 1830.0,614.0" fill="none" stroke="#0f766e" stroke-width="1.45" stroke-opacity="0.82"/>
+  <polyline points="650.0,874.0 632.0,874.0 632.0,1156.0 650.0,1156.0" fill="none" stroke="#7c3aed" stroke-width="1.45" stroke-opacity="0.82" stroke-dasharray="5,3"/>
+  <polyline points="490.0,914.0 531.0,914.0 531.0,1178.0 650.0,1178.0" fill="none" stroke="#d97706" stroke-width="1.45" stroke-opacity="0.82"/>
+  <polyline points="490.0,1192.0 540.5,1192.0 540.5,1306.0 650.0,1306.0" fill="none" stroke="#0284c7" stroke-width="1.45" stroke-opacity="0.82"/>
+  <polyline points="1080.0,1284.0 1112.0,1284.0 1112.0,420.0 1830.0,420.0" fill="none" stroke="#4f46e5" stroke-width="1.45" stroke-opacity="0.82"/>
+  <polyline points="1670.0,962.0 1730.0,962.0 1730.0,398.0 1830.0,398.0" fill="none" stroke="#3b82f6" stroke-width="1.45" stroke-opacity="0.82" stroke-dasharray="5,3"/>
+  <polyline points="1080.0,1284.0 1130.5,1284.0 1130.5,420.0 1240.0,420.0" fill="none" stroke="#0f766e" stroke-width="1.45" stroke-opacity="0.82"/>
+  <polyline points="1080.0,874.0 1140.0,874.0 1140.0,442.0 1240.0,442.0" fill="none" stroke="#7c3aed" stroke-width="1.45" stroke-opacity="0.82"/>
+  <polyline points="1080.0,398.0 1149.5,398.0 1149.5,658.0 1240.0,658.0" fill="none" stroke="#d97706" stroke-width="1.45" stroke-opacity="0.82"/>
+  <polyline points="1080.0,614.0 1159.0,614.0 1159.0,680.0 1240.0,680.0" fill="none" stroke="#0284c7" stroke-width="1.45" stroke-opacity="0.82"/>
+  <polyline points="490.0,160.0 550.0,160.0 550.0,182.0 650.0,182.0" fill="none" stroke="#4f46e5" stroke-width="1.45" stroke-opacity="0.82"/>
+  <polyline points="1080.0,160.0 1152.0,160.0 1152.0,896.0 1830.0,896.0" fill="none" stroke="#3b82f6" stroke-width="1.45" stroke-opacity="0.82"/>
+  <polyline points="1080.0,874.0 1160.0,874.0 1160.0,918.0 1830.0,918.0" fill="none" stroke="#0f766e" stroke-width="1.45" stroke-opacity="0.82"/>
+  <polyline points="1830.0,874.0 1812.0,874.0 1812.0,1178.0 1830.0,1178.0" fill="none" stroke="#7c3aed" stroke-width="1.45" stroke-opacity="0.82" stroke-dasharray="5,3"/>
+  <polyline points="1670.0,962.0 1739.5,962.0 1739.5,1200.0 1830.0,1200.0" fill="none" stroke="#d97706" stroke-width="1.45" stroke-opacity="0.82"/>
+  <polyline points="1670.0,160.0 1749.0,160.0 1749.0,1222.0 1830.0,1222.0" fill="none" stroke="#0284c7" stroke-width="1.45" stroke-opacity="0.82"/>
+  <polyline points="1080.0,874.0 1187.5,874.0 1187.5,1028.0 1240.0,1028.0" fill="none" stroke="#4f46e5" stroke-width="1.45" stroke-opacity="0.82"/>
+  <polyline points="1080.0,1500.0 1197.0,1500.0 1197.0,1006.0 1240.0,1006.0" fill="none" stroke="#3b82f6" stroke-width="1.45" stroke-opacity="0.82"/>
+  <polyline points="1240.0,636.0 1222.0,636.0 1222.0,984.0 1240.0,984.0" fill="none" stroke="#0f766e" stroke-width="1.45" stroke-opacity="0.82"/>
+  <polyline points="1080.0,1500.0 1206.5,1500.0 1206.5,182.0 1240.0,182.0" fill="none" stroke="#7c3aed" stroke-width="1.45" stroke-opacity="0.82"/>
+  <polyline points="490.0,1064.0 559.5,1064.0 559.5,1522.0 650.0,1522.0" fill="none" stroke="#d97706" stroke-width="1.45" stroke-opacity="0.82"/>
+  <polyline points="490.0,786.0 569.0,786.0 569.0,658.0 650.0,658.0" fill="none" stroke="#0284c7" stroke-width="1.45" stroke-opacity="0.82"/>
+  <polyline points="490.0,614.0 578.5,614.0 578.5,636.0 650.0,636.0" fill="none" stroke="#4f46e5" stroke-width="1.45" stroke-opacity="0.82"/>
+  <g filter="url(#cardShadow)"><rect x="60" y="115" width="430" height="188" rx="6" fill="#ffffff" stroke="#2b5b84" stroke-width="1.35"/></g>
+  <rect x="60" y="115" width="430" height="34" rx="6" fill="#e8f1fa" stroke="#2b5b84" stroke-width="1.35"/>
+  <rect x="61" y="143" width="428" height="6" fill="#e8f1fa"/>
+  <line x1="60" y1="149" x2="490" y2="149" stroke="#2b5b84" stroke-width="1.1"/>
+  <text x="72" y="137" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="bold" fill="#0f172a">airline</text>
+  <text x="478" y="136" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#2b5b84">6 cols</text>
+  <rect x="68" y="153" width="26" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+  <text x="81.0" y="163.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#b45309">PK</text>
+  <text x="164" y="164" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">id</text>
+  <text x="480" y="164" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="61" y1="171" x2="489" y2="171" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="68" y="175" width="26" height="14" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="0.6"/>
+  <text x="81.0" y="185.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#6d28d9">UQ</text>
+  <rect x="97" y="175" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="110.0" y="185.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="164" y="186" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">iata_code</text>
+  <text x="480" y="186" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(2)</text>
+  <line x1="61" y1="193" x2="489" y2="193" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="68" y="197" width="26" height="14" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="0.6"/>
+  <text x="81.0" y="207.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#6d28d9">UQ</text>
+  <rect x="97" y="197" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="110.0" y="207.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="164" y="208" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">icao_code</text>
+  <text x="480" y="208" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(3)</text>
+  <line x1="61" y1="215" x2="489" y2="215" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="68" y="219" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="81.0" y="229.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="164" y="230" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">name</text>
+  <text x="480" y="230" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(150)</text>
+  <line x1="61" y1="237" x2="489" y2="237" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="68" y="241" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="81.0" y="251.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="164" y="252" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">country</text>
+  <text x="480" y="252" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(80)</text>
+  <line x1="61" y1="259" x2="489" y2="259" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="164" y="274" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">contact_info</text>
+  <text x="480" y="274" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(255)</text>
+  <rect x="61" y="281" width="428" height="21" rx="4" fill="#f8fafc"/>
+  <line x1="61" y1="281" x2="489" y2="281" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="70" y="296" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748b">CHECK: 4</text>
+  <g filter="url(#cardShadow)"><rect x="60" y="331" width="430" height="210" rx="6" fill="#ffffff" stroke="#2b5b84" stroke-width="1.35"/></g>
+  <rect x="60" y="331" width="430" height="34" rx="6" fill="#e8f1fa" stroke="#2b5b84" stroke-width="1.35"/>
+  <rect x="61" y="359" width="428" height="6" fill="#e8f1fa"/>
+  <line x1="60" y1="365" x2="490" y2="365" stroke="#2b5b84" stroke-width="1.1"/>
+  <text x="72" y="353" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="bold" fill="#0f172a">aircraft_type</text>
+  <text x="478" y="352" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#2b5b84">7 cols</text>
+  <rect x="68" y="369" width="26" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+  <text x="81.0" y="379.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#b45309">PK</text>
+  <text x="164" y="380" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">id</text>
+  <text x="480" y="380" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="61" y1="387" x2="489" y2="387" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="68" y="391" width="26" height="14" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="0.6"/>
+  <text x="81.0" y="401.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#6d28d9">UQ</text>
+  <rect x="97" y="391" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="110.0" y="401.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="164" y="402" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">icao_code</text>
+  <text x="480" y="402" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(4)</text>
+  <line x1="61" y1="409" x2="489" y2="409" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="68" y="413" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="81.0" y="423.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="164" y="424" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">model_name</text>
+  <text x="480" y="424" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(100)</text>
+  <line x1="61" y1="431" x2="489" y2="431" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="68" y="435" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="81.0" y="445.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="164" y="446" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">wingspan_category</text>
+  <text x="480" y="446" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(1)</text>
+  <line x1="61" y1="453" x2="489" y2="453" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="68" y="457" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="81.0" y="467.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="164" y="468" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">mtow_tons</text>
+  <text x="480" y="468" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">NUMERIC(6,2)</text>
+  <line x1="61" y1="475" x2="489" y2="475" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="68" y="479" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="81.0" y="489.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="164" y="490" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">max_passengers</text>
+  <text x="480" y="490" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">SMALLINT</text>
+  <line x1="61" y1="497" x2="489" y2="497" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="68" y="501" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="81.0" y="511.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="164" y="512" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">min_turnaround_min</text>
+  <text x="480" y="512" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">SMALLINT</text>
+  <rect x="61" y="519" width="428" height="21" rx="4" fill="#f8fafc"/>
+  <line x1="61" y1="519" x2="489" y2="519" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="70" y="534" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748b">CHECK: 6</text>
+  <g filter="url(#cardShadow)"><rect x="60" y="569" width="430" height="144" rx="6" fill="#ffffff" stroke="#2b5b84" stroke-width="1.35"/></g>
+  <rect x="60" y="569" width="430" height="34" rx="6" fill="#e8f1fa" stroke="#2b5b84" stroke-width="1.35"/>
+  <rect x="61" y="597" width="428" height="6" fill="#e8f1fa"/>
+  <line x1="60" y1="603" x2="490" y2="603" stroke="#2b5b84" stroke-width="1.1"/>
+  <text x="72" y="591" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="bold" fill="#0f172a">terminal</text>
+  <text x="478" y="590" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#2b5b84">4 cols</text>
+  <rect x="68" y="607" width="26" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+  <text x="81.0" y="617.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#b45309">PK</text>
+  <text x="164" y="618" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">id</text>
+  <text x="480" y="618" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="61" y1="625" x2="489" y2="625" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="68" y="629" width="26" height="14" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="0.6"/>
+  <text x="81.0" y="639.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#6d28d9">UQ</text>
+  <rect x="97" y="629" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="110.0" y="639.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="164" y="640" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">code</text>
+  <text x="480" y="640" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(10)</text>
+  <line x1="61" y1="647" x2="489" y2="647" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="68" y="651" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="81.0" y="661.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="164" y="662" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">name</text>
+  <text x="480" y="662" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(100)</text>
+  <line x1="61" y1="669" x2="489" y2="669" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="164" y="684" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">description</text>
+  <text x="480" y="684" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">TEXT</text>
+  <rect x="61" y="691" width="428" height="21" rx="4" fill="#f8fafc"/>
+  <line x1="61" y1="691" x2="489" y2="691" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="70" y="706" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748b">CHECK: 2</text>
+  <g filter="url(#cardShadow)"><rect x="60" y="741" width="430" height="100" rx="6" fill="#ffffff" stroke="#2b5b84" stroke-width="1.35"/></g>
+  <rect x="60" y="741" width="430" height="34" rx="6" fill="#e8f1fa" stroke="#2b5b84" stroke-width="1.35"/>
+  <rect x="61" y="769" width="428" height="6" fill="#e8f1fa"/>
+  <line x1="60" y1="775" x2="490" y2="775" stroke="#2b5b84" stroke-width="1.1"/>
+  <text x="72" y="763" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="bold" fill="#0f172a">stand_type</text>
+  <text x="478" y="762" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#2b5b84">2 cols</text>
+  <rect x="68" y="779" width="26" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+  <text x="81.0" y="789.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#b45309">PK</text>
+  <text x="164" y="790" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">id</text>
+  <text x="480" y="790" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="61" y1="797" x2="489" y2="797" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="68" y="801" width="26" height="14" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="0.6"/>
+  <text x="81.0" y="811.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#6d28d9">UQ</text>
+  <rect x="97" y="801" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="110.0" y="811.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="164" y="812" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">name</text>
+  <text x="480" y="812" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(60)</text>
+  <rect x="61" y="819" width="428" height="21" rx="4" fill="#f8fafc"/>
+  <line x1="61" y1="819" x2="489" y2="819" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="70" y="834" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748b">CHECK: 1</text>
+  <g filter="url(#cardShadow)"><rect x="60" y="869" width="430" height="122" rx="6" fill="#ffffff" stroke="#2b5b84" stroke-width="1.35"/></g>
+  <rect x="60" y="869" width="430" height="34" rx="6" fill="#e8f1fa" stroke="#2b5b84" stroke-width="1.35"/>
+  <rect x="61" y="897" width="428" height="6" fill="#e8f1fa"/>
+  <line x1="60" y1="903" x2="490" y2="903" stroke="#2b5b84" stroke-width="1.1"/>
+  <text x="72" y="891" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="bold" fill="#0f172a">role</text>
+  <text x="478" y="890" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#2b5b84">3 cols</text>
+  <rect x="68" y="907" width="26" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+  <text x="81.0" y="917.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#b45309">PK</text>
+  <text x="164" y="918" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">id</text>
+  <text x="480" y="918" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="61" y1="925" x2="489" y2="925" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="68" y="929" width="26" height="14" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="0.6"/>
+  <text x="81.0" y="939.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#6d28d9">UQ</text>
+  <rect x="97" y="929" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="110.0" y="939.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="164" y="940" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">name</text>
+  <text x="480" y="940" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(50)</text>
+  <line x1="61" y1="947" x2="489" y2="947" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="164" y="962" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">description</text>
+  <text x="480" y="962" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">TEXT</text>
+  <rect x="61" y="969" width="428" height="21" rx="4" fill="#f8fafc"/>
+  <line x1="61" y1="969" x2="489" y2="969" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="70" y="984" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748b">CHECK: 1</text>
+  <g filter="url(#cardShadow)"><rect x="60" y="1019" width="430" height="100" rx="6" fill="#ffffff" stroke="#2b5b84" stroke-width="1.35"/></g>
+  <rect x="60" y="1019" width="430" height="34" rx="6" fill="#e8f1fa" stroke="#2b5b84" stroke-width="1.35"/>
+  <rect x="61" y="1047" width="428" height="6" fill="#e8f1fa"/>
+  <line x1="60" y1="1053" x2="490" y2="1053" stroke="#2b5b84" stroke-width="1.1"/>
+  <text x="72" y="1041" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="bold" fill="#0f172a">service_category</text>
+  <text x="478" y="1040" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#2b5b84">2 cols</text>
+  <rect x="68" y="1057" width="26" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+  <text x="81.0" y="1067.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#b45309">PK</text>
+  <text x="164" y="1068" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">id</text>
+  <text x="480" y="1068" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="61" y1="1075" x2="489" y2="1075" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="68" y="1079" width="26" height="14" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="0.6"/>
+  <text x="81.0" y="1089.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#6d28d9">UQ</text>
+  <rect x="97" y="1079" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="110.0" y="1089.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="164" y="1090" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">name</text>
+  <text x="480" y="1090" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(80)</text>
+  <rect x="61" y="1097" width="428" height="21" rx="4" fill="#f8fafc"/>
+  <line x1="61" y1="1097" x2="489" y2="1097" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="70" y="1112" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748b">CHECK: 1</text>
+  <g filter="url(#cardShadow)"><rect x="60" y="1147" width="430" height="122" rx="6" fill="#ffffff" stroke="#2b5b84" stroke-width="1.35"/></g>
+  <rect x="60" y="1147" width="430" height="34" rx="6" fill="#e8f1fa" stroke="#2b5b84" stroke-width="1.35"/>
+  <rect x="61" y="1175" width="428" height="6" fill="#e8f1fa"/>
+  <line x1="60" y1="1181" x2="490" y2="1181" stroke="#2b5b84" stroke-width="1.1"/>
+  <text x="72" y="1169" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="bold" fill="#0f172a">equipment_type</text>
+  <text x="478" y="1168" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#2b5b84">3 cols</text>
+  <rect x="68" y="1185" width="26" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+  <text x="81.0" y="1195.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#b45309">PK</text>
+  <text x="164" y="1196" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">id</text>
+  <text x="480" y="1196" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="61" y1="1203" x2="489" y2="1203" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="68" y="1207" width="26" height="14" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="0.6"/>
+  <text x="81.0" y="1217.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#6d28d9">UQ</text>
+  <rect x="97" y="1207" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="110.0" y="1217.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="164" y="1218" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">name</text>
+  <text x="480" y="1218" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(80)</text>
+  <line x1="61" y1="1225" x2="489" y2="1225" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="68" y="1229" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="81.0" y="1239.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="164" y="1240" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">required_permit_category</text>
+  <text x="480" y="1240" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(20)</text>
+  <rect x="61" y="1247" width="428" height="21" rx="4" fill="#f8fafc"/>
+  <line x1="61" y1="1247" x2="489" y2="1247" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="70" y="1262" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748b">CHECK: 2</text>
+  <g filter="url(#cardShadow)"><rect x="650" y="115" width="430" height="210" rx="6" fill="#ffffff" stroke="#236b47" stroke-width="1.35"/></g>
+  <rect x="650" y="115" width="430" height="34" rx="6" fill="#eaf5ef" stroke="#236b47" stroke-width="1.35"/>
+  <rect x="651" y="143" width="428" height="6" fill="#eaf5ef"/>
+  <line x1="650" y1="149" x2="1080" y2="149" stroke="#236b47" stroke-width="1.1"/>
+  <text x="662" y="137" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="bold" fill="#0f172a">handling_contract</text>
+  <text x="1068" y="136" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#236b47">7 cols</text>
+  <rect x="658" y="153" width="26" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+  <text x="671.0" y="163.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#b45309">PK</text>
+  <text x="754" y="164" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">id</text>
+  <text x="1070" y="164" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="651" y1="171" x2="1079" y2="171" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="175" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="671.0" y="185.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="687" y="175" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="700.0" y="185.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="186" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">airline_id</text>
+  <text x="1070" y="186" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="651" y1="193" x2="1079" y2="193" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="197" width="26" height="14" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="0.6"/>
+  <text x="671.0" y="207.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#6d28d9">UQ</text>
+  <rect x="687" y="197" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="700.0" y="207.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="208" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">contract_number</text>
+  <text x="1070" y="208" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(40)</text>
+  <line x1="651" y1="215" x2="1079" y2="215" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="219" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="671.0" y="229.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="230" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">valid_from</text>
+  <text x="1070" y="230" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">DATE</text>
+  <line x1="651" y1="237" x2="1079" y2="237" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="241" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="671.0" y="251.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="252" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">valid_to</text>
+  <text x="1070" y="252" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">DATE</text>
+  <line x1="651" y1="259" x2="1079" y2="259" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="263" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="671.0" y="273.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="274" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">payment_terms_days</text>
+  <text x="1070" y="274" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">SMALLINT</text>
+  <line x1="651" y1="281" x2="1079" y2="281" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="285" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="671.0" y="295.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="296" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">status</text>
+  <text x="1070" y="296" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(20)</text>
+  <rect x="651" y="303" width="428" height="21" rx="4" fill="#f8fafc"/>
+  <line x1="651" y1="303" x2="1079" y2="303" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="660" y="318" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748b">CHECK: 4 | EXCLUDE: 1</text>
+  <g filter="url(#cardShadow)"><rect x="650" y="353" width="430" height="188" rx="6" fill="#ffffff" stroke="#236b47" stroke-width="1.35"/></g>
+  <rect x="650" y="353" width="430" height="34" rx="6" fill="#eaf5ef" stroke="#236b47" stroke-width="1.35"/>
+  <rect x="651" y="381" width="428" height="6" fill="#eaf5ef"/>
+  <line x1="650" y1="387" x2="1080" y2="387" stroke="#236b47" stroke-width="1.1"/>
+  <text x="662" y="375" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="bold" fill="#0f172a">aircraft</text>
+  <text x="1068" y="374" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#236b47">6 cols</text>
+  <rect x="658" y="391" width="26" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+  <text x="671.0" y="401.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#b45309">PK</text>
+  <text x="754" y="402" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">id</text>
+  <text x="1070" y="402" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="651" y1="409" x2="1079" y2="409" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="413" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="671.0" y="423.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="687" y="413" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="700.0" y="423.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="424" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">airline_id</text>
+  <text x="1070" y="424" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="651" y1="431" x2="1079" y2="431" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="435" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="671.0" y="445.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="687" y="435" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="700.0" y="445.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="446" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">aircraft_type_id</text>
+  <text x="1070" y="446" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="651" y1="453" x2="1079" y2="453" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="457" width="26" height="14" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="0.6"/>
+  <text x="671.0" y="467.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#6d28d9">UQ</text>
+  <rect x="687" y="457" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="700.0" y="467.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="468" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">registration_number</text>
+  <text x="1070" y="468" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(15)</text>
+  <line x1="651" y1="475" x2="1079" y2="475" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="479" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="671.0" y="489.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="490" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">manufacture_year</text>
+  <text x="1070" y="490" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">SMALLINT</text>
+  <line x1="651" y1="497" x2="1079" y2="497" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="501" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="671.0" y="511.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="512" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">status</text>
+  <text x="1070" y="512" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(20)</text>
+  <rect x="651" y="519" width="428" height="21" rx="4" fill="#f8fafc"/>
+  <line x1="651" y1="519" x2="1079" y2="519" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="660" y="534" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748b">CHECK: 3</text>
+  <g filter="url(#cardShadow)"><rect x="650" y="569" width="430" height="232" rx="6" fill="#ffffff" stroke="#236b47" stroke-width="1.35"/></g>
+  <rect x="650" y="569" width="430" height="34" rx="6" fill="#eaf5ef" stroke="#236b47" stroke-width="1.35"/>
+  <rect x="651" y="597" width="428" height="6" fill="#eaf5ef"/>
+  <line x1="650" y1="603" x2="1080" y2="603" stroke="#236b47" stroke-width="1.1"/>
+  <text x="662" y="591" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="bold" fill="#0f172a">stand</text>
+  <text x="1068" y="590" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#236b47">8 cols</text>
+  <rect x="658" y="607" width="26" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+  <text x="671.0" y="617.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#b45309">PK</text>
+  <text x="754" y="618" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">id</text>
+  <text x="1070" y="618" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="651" y1="625" x2="1079" y2="625" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="629" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="671.0" y="639.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="687" y="629" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="700.0" y="639.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="640" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">terminal_id</text>
+  <text x="1070" y="640" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="651" y1="647" x2="1079" y2="647" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="651" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="671.0" y="661.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="687" y="651" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="700.0" y="661.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="662" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">stand_type_id</text>
+  <text x="1070" y="662" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="651" y1="669" x2="1079" y2="669" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="673" width="26" height="14" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="0.6"/>
+  <text x="671.0" y="683.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#6d28d9">UQ</text>
+  <rect x="687" y="673" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="700.0" y="683.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="684" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">stand_number</text>
+  <text x="1070" y="684" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(15)</text>
+  <line x1="651" y1="691" x2="1079" y2="691" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="695" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="671.0" y="705.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="706" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">max_wingspan_category</text>
+  <text x="1070" y="706" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(1)</text>
+  <line x1="651" y1="713" x2="1079" y2="713" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="717" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="671.0" y="727.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="728" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">has_fixed_power</text>
+  <text x="1070" y="728" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BOOLEAN</text>
+  <line x1="651" y1="735" x2="1079" y2="735" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="739" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="671.0" y="749.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="750" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">has_fuel_hydrant</text>
+  <text x="1070" y="750" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BOOLEAN</text>
+  <line x1="651" y1="757" x2="1079" y2="757" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="761" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="671.0" y="771.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="772" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">status</text>
+  <text x="1070" y="772" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(20)</text>
+  <rect x="651" y="779" width="428" height="21" rx="4" fill="#f8fafc"/>
+  <line x1="651" y1="779" x2="1079" y2="779" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="660" y="794" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748b">CHECK: 3</text>
+  <g filter="url(#cardShadow)"><rect x="650" y="829" width="430" height="254" rx="6" fill="#ffffff" stroke="#236b47" stroke-width="1.35"/></g>
+  <rect x="650" y="829" width="430" height="34" rx="6" fill="#eaf5ef" stroke="#236b47" stroke-width="1.35"/>
+  <rect x="651" y="857" width="428" height="6" fill="#eaf5ef"/>
+  <line x1="650" y1="863" x2="1080" y2="863" stroke="#236b47" stroke-width="1.1"/>
+  <text x="662" y="851" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="bold" fill="#0f172a">employee</text>
+  <text x="1068" y="850" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#236b47">9 cols</text>
+  <rect x="658" y="867" width="26" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+  <text x="671.0" y="877.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#b45309">PK</text>
+  <text x="754" y="878" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">id</text>
+  <text x="1070" y="878" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="651" y1="885" x2="1079" y2="885" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="889" width="26" height="14" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="0.6"/>
+  <text x="671.0" y="899.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#6d28d9">UQ</text>
+  <rect x="687" y="889" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="700.0" y="899.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="900" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">personnel_number</text>
+  <text x="1070" y="900" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(20)</text>
+  <line x1="651" y1="907" x2="1079" y2="907" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="911" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="671.0" y="921.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="922" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">full_name</text>
+  <text x="1070" y="922" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(150)</text>
+  <line x1="651" y1="929" x2="1079" y2="929" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="933" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="671.0" y="943.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="944" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">position</text>
+  <text x="1070" y="944" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(100)</text>
+  <line x1="651" y1="951" x2="1079" y2="951" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="955" width="26" height="14" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="0.6"/>
+  <text x="671.0" y="965.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#6d28d9">UQ</text>
+  <text x="754" y="966" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">ramp_permit_number</text>
+  <text x="1070" y="966" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(30)</text>
+  <line x1="651" y1="973" x2="1079" y2="973" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="754" y="988" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">permit_category</text>
+  <text x="1070" y="988" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(20)</text>
+  <line x1="651" y1="995" x2="1079" y2="995" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="754" y="1010" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">permit_valid_until</text>
+  <text x="1070" y="1010" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">DATE</text>
+  <line x1="651" y1="1017" x2="1079" y2="1017" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="754" y="1032" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">phone</text>
+  <text x="1070" y="1032" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(25)</text>
+  <line x1="651" y1="1039" x2="1079" y2="1039" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="1043" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="671.0" y="1053.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="1054" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">status</text>
+  <text x="1070" y="1054" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(20)</text>
+  <rect x="651" y="1061" width="428" height="21" rx="4" fill="#f8fafc"/>
+  <line x1="651" y1="1061" x2="1079" y2="1061" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="660" y="1076" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748b">CHECK: 6</text>
+  <g filter="url(#cardShadow)"><rect x="650" y="1111" width="430" height="100" rx="6" fill="#ffffff" stroke="#236b47" stroke-width="1.35"/></g>
+  <rect x="650" y="1111" width="430" height="34" rx="6" fill="#eaf5ef" stroke="#236b47" stroke-width="1.35"/>
+  <rect x="651" y="1139" width="428" height="6" fill="#eaf5ef"/>
+  <line x1="650" y1="1145" x2="1080" y2="1145" stroke="#236b47" stroke-width="1.1"/>
+  <text x="662" y="1133" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="bold" fill="#0f172a">employee_role</text>
+  <text x="1068" y="1132" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#236b47">2 cols</text>
+  <rect x="658" y="1149" width="26" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+  <text x="671.0" y="1159.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#b45309">PK</text>
+  <rect x="687" y="1149" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="700.0" y="1159.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <text x="754" y="1160" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">employee_id</text>
+  <text x="1070" y="1160" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="651" y1="1167" x2="1079" y2="1167" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="1171" width="26" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+  <text x="671.0" y="1181.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#b45309">PK</text>
+  <rect x="687" y="1171" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="700.0" y="1181.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <text x="754" y="1182" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">role_id</text>
+  <text x="1070" y="1182" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <rect x="651" y="1189" width="428" height="21" rx="4" fill="#f8fafc"/>
+  <line x1="651" y1="1189" x2="1079" y2="1189" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="660" y="1204" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748b">CHECK: 0</text>
+  <g filter="url(#cardShadow)"><rect x="650" y="1239" width="430" height="188" rx="6" fill="#ffffff" stroke="#236b47" stroke-width="1.35"/></g>
+  <rect x="650" y="1239" width="430" height="34" rx="6" fill="#eaf5ef" stroke="#236b47" stroke-width="1.35"/>
+  <rect x="651" y="1267" width="428" height="6" fill="#eaf5ef"/>
+  <line x1="650" y1="1273" x2="1080" y2="1273" stroke="#236b47" stroke-width="1.1"/>
+  <text x="662" y="1261" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="bold" fill="#0f172a">equipment</text>
+  <text x="1068" y="1260" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#236b47">6 cols</text>
+  <rect x="658" y="1277" width="26" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+  <text x="671.0" y="1287.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#b45309">PK</text>
+  <text x="754" y="1288" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">id</text>
+  <text x="1070" y="1288" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="651" y1="1295" x2="1079" y2="1295" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="1299" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="671.0" y="1309.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="687" y="1299" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="700.0" y="1309.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="1310" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">equipment_type_id</text>
+  <text x="1070" y="1310" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="651" y1="1317" x2="1079" y2="1317" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="1321" width="26" height="14" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="0.6"/>
+  <text x="671.0" y="1331.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#6d28d9">UQ</text>
+  <rect x="687" y="1321" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="700.0" y="1331.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="1332" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">inventory_number</text>
+  <text x="1070" y="1332" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(30)</text>
+  <line x1="651" y1="1339" x2="1079" y2="1339" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="1343" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="671.0" y="1353.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="1354" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">model</text>
+  <text x="1070" y="1354" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(80)</text>
+  <line x1="651" y1="1361" x2="1079" y2="1361" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="1365" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="671.0" y="1375.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="1376" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">manufacture_year</text>
+  <text x="1070" y="1376" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">SMALLINT</text>
+  <line x1="651" y1="1383" x2="1079" y2="1383" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="1387" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="671.0" y="1397.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="1398" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">status</text>
+  <text x="1070" y="1398" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(25)</text>
+  <rect x="651" y="1405" width="428" height="21" rx="4" fill="#f8fafc"/>
+  <line x1="651" y1="1405" x2="1079" y2="1405" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="660" y="1420" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748b">CHECK: 4</text>
+  <g filter="url(#cardShadow)"><rect x="650" y="1455" width="430" height="188" rx="6" fill="#ffffff" stroke="#236b47" stroke-width="1.35"/></g>
+  <rect x="650" y="1455" width="430" height="34" rx="6" fill="#eaf5ef" stroke="#236b47" stroke-width="1.35"/>
+  <rect x="651" y="1483" width="428" height="6" fill="#eaf5ef"/>
+  <line x1="650" y1="1489" x2="1080" y2="1489" stroke="#236b47" stroke-width="1.1"/>
+  <text x="662" y="1477" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="bold" fill="#0f172a">service_type</text>
+  <text x="1068" y="1476" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#236b47">6 cols</text>
+  <rect x="658" y="1493" width="26" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+  <text x="671.0" y="1503.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#b45309">PK</text>
+  <text x="754" y="1504" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">id</text>
+  <text x="1070" y="1504" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="651" y1="1511" x2="1079" y2="1511" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="1515" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="671.0" y="1525.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="687" y="1515" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="700.0" y="1525.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="1526" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">service_category_id</text>
+  <text x="1070" y="1526" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="651" y1="1533" x2="1079" y2="1533" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="1537" width="26" height="14" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="0.6"/>
+  <text x="671.0" y="1547.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#6d28d9">UQ</text>
+  <rect x="687" y="1537" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="700.0" y="1547.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="1548" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">code</text>
+  <text x="1070" y="1548" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(20)</text>
+  <line x1="651" y1="1555" x2="1079" y2="1555" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="1559" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="671.0" y="1569.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="1570" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">name</text>
+  <text x="1070" y="1570" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(120)</text>
+  <line x1="651" y1="1577" x2="1079" y2="1577" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="1581" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="671.0" y="1591.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="1592" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">measurement_unit</text>
+  <text x="1070" y="1592" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(20)</text>
+  <line x1="651" y1="1599" x2="1079" y2="1599" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="658" y="1603" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="671.0" y="1613.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="754" y="1614" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">standard_duration_min</text>
+  <text x="1070" y="1614" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">SMALLINT</text>
+  <rect x="651" y="1621" width="428" height="21" rx="4" fill="#f8fafc"/>
+  <line x1="651" y1="1621" x2="1079" y2="1621" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="660" y="1636" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748b">CHECK: 4</text>
+  <g filter="url(#cardShadow)"><rect x="1240" y="115" width="430" height="210" rx="6" fill="#ffffff" stroke="#9a5b13" stroke-width="1.35"/></g>
+  <rect x="1240" y="115" width="430" height="34" rx="6" fill="#fff4e5" stroke="#9a5b13" stroke-width="1.35"/>
+  <rect x="1241" y="143" width="428" height="6" fill="#fff4e5"/>
+  <line x1="1240" y1="149" x2="1670" y2="149" stroke="#9a5b13" stroke-width="1.1"/>
+  <text x="1252" y="137" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="bold" fill="#0f172a">service_tariff</text>
+  <text x="1658" y="136" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#9a5b13">7 cols</text>
+  <rect x="1248" y="153" width="26" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+  <text x="1261.0" y="163.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#b45309">PK</text>
+  <text x="1344" y="164" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">id</text>
+  <text x="1660" y="164" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1241" y1="171" x2="1669" y2="171" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="175" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="1261.0" y="185.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="1277" y="175" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1290.0" y="185.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="186" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">service_type_id</text>
+  <text x="1660" y="186" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1241" y1="193" x2="1669" y2="193" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="197" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1261.0" y="207.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="208" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">wingspan_category</text>
+  <text x="1660" y="208" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(1)</text>
+  <line x1="1241" y1="215" x2="1669" y2="215" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="219" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1261.0" y="229.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="230" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">unit_price</text>
+  <text x="1660" y="230" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">NUMERIC(12,2)</text>
+  <line x1="1241" y1="237" x2="1669" y2="237" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="241" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1261.0" y="251.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="252" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">currency</text>
+  <text x="1660" y="252" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(3)</text>
+  <line x1="1241" y1="259" x2="1669" y2="259" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="263" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1261.0" y="273.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="274" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">valid_from</text>
+  <text x="1660" y="274" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">DATE</text>
+  <line x1="1241" y1="281" x2="1669" y2="281" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="1344" y="296" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">valid_to</text>
+  <text x="1660" y="296" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">DATE</text>
+  <rect x="1241" y="303" width="428" height="21" rx="4" fill="#f8fafc"/>
+  <line x1="1241" y1="303" x2="1669" y2="303" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="1250" y="318" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748b">CHECK: 4 | EXCLUDE: 1</text>
+  <g filter="url(#cardShadow)"><rect x="1240" y="353" width="430" height="210" rx="6" fill="#ffffff" stroke="#9a5b13" stroke-width="1.35"/></g>
+  <rect x="1240" y="353" width="430" height="34" rx="6" fill="#fff4e5" stroke="#9a5b13" stroke-width="1.35"/>
+  <rect x="1241" y="381" width="428" height="6" fill="#fff4e5"/>
+  <line x1="1240" y1="387" x2="1670" y2="387" stroke="#9a5b13" stroke-width="1.1"/>
+  <text x="1252" y="375" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="bold" fill="#0f172a">equipment_inspection</text>
+  <text x="1658" y="374" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#9a5b13">7 cols</text>
+  <rect x="1248" y="391" width="26" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+  <text x="1261.0" y="401.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#b45309">PK</text>
+  <text x="1344" y="402" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">id</text>
+  <text x="1660" y="402" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1241" y1="409" x2="1669" y2="409" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="413" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="1261.0" y="423.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="1277" y="413" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1290.0" y="423.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="424" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">equipment_id</text>
+  <text x="1660" y="424" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1241" y1="431" x2="1669" y2="431" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="435" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="1261.0" y="445.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="1277" y="435" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1290.0" y="445.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="446" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">inspector_id</text>
+  <text x="1660" y="446" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1241" y1="453" x2="1669" y2="453" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="457" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1261.0" y="467.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="468" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">inspection_date</text>
+  <text x="1660" y="468" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">DATE</text>
+  <line x1="1241" y1="475" x2="1669" y2="475" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="479" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1261.0" y="489.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="490" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">valid_until</text>
+  <text x="1660" y="490" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">DATE</text>
+  <line x1="1241" y1="497" x2="1669" y2="497" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="501" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1261.0" y="511.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="512" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">result</text>
+  <text x="1660" y="512" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(20)</text>
+  <line x1="1241" y1="519" x2="1669" y2="519" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="1344" y="534" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">notes</text>
+  <text x="1660" y="534" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">TEXT</text>
+  <rect x="1241" y="541" width="428" height="21" rx="4" fill="#f8fafc"/>
+  <line x1="1241" y1="541" x2="1669" y2="541" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="1250" y="556" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748b">CHECK: 2</text>
+  <g filter="url(#cardShadow)"><rect x="1240" y="591" width="430" height="298" rx="6" fill="#ffffff" stroke="#9a5b13" stroke-width="1.35"/></g>
+  <rect x="1240" y="591" width="430" height="34" rx="6" fill="#fff4e5" stroke="#9a5b13" stroke-width="1.35"/>
+  <rect x="1241" y="619" width="428" height="6" fill="#fff4e5"/>
+  <line x1="1240" y1="625" x2="1670" y2="625" stroke="#9a5b13" stroke-width="1.1"/>
+  <text x="1252" y="613" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="bold" fill="#0f172a">flight_turnaround</text>
+  <text x="1658" y="612" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#9a5b13">11 cols</text>
+  <rect x="1248" y="629" width="26" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+  <text x="1261.0" y="639.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#b45309">PK</text>
+  <text x="1344" y="640" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">id</text>
+  <text x="1660" y="640" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1241" y1="647" x2="1669" y2="647" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="651" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="1261.0" y="661.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="1277" y="651" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1290.0" y="661.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="662" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">aircraft_id</text>
+  <text x="1660" y="662" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1241" y1="669" x2="1669" y2="669" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="673" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="1261.0" y="683.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <text x="1344" y="684" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">stand_id</text>
+  <text x="1660" y="684" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1241" y1="691" x2="1669" y2="691" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="695" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1261.0" y="705.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="706" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">arrival_flight_number</text>
+  <text x="1660" y="706" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(12)</text>
+  <line x1="1241" y1="713" x2="1669" y2="713" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="717" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1261.0" y="727.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="728" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">departure_flight_number</text>
+  <text x="1660" y="728" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(12)</text>
+  <line x1="1241" y1="735" x2="1669" y2="735" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="739" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1261.0" y="749.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="750" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">scheduled_arrival</text>
+  <text x="1660" y="750" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">TIMESTAMPTZ</text>
+  <line x1="1241" y1="757" x2="1669" y2="757" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="1344" y="772" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">actual_arrival</text>
+  <text x="1660" y="772" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">TIMESTAMPTZ</text>
+  <line x1="1241" y1="779" x2="1669" y2="779" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="783" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1261.0" y="793.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="794" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">scheduled_departure</text>
+  <text x="1660" y="794" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">TIMESTAMPTZ</text>
+  <line x1="1241" y1="801" x2="1669" y2="801" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="1344" y="816" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">actual_departure</text>
+  <text x="1660" y="816" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">TIMESTAMPTZ</text>
+  <line x1="1241" y1="823" x2="1669" y2="823" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="827" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1261.0" y="837.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="838" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">flight_category</text>
+  <text x="1660" y="838" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(20)</text>
+  <line x1="1241" y1="845" x2="1669" y2="845" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="849" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1261.0" y="859.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="860" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">status</text>
+  <text x="1660" y="860" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(20)</text>
+  <rect x="1241" y="867" width="428" height="21" rx="4" fill="#f8fafc"/>
+  <line x1="1241" y1="867" x2="1669" y2="867" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="1250" y="882" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748b">CHECK: 6 | EXCLUDE: 1</text>
+  <g filter="url(#cardShadow)"><rect x="1240" y="917" width="430" height="298" rx="6" fill="#ffffff" stroke="#9a5b13" stroke-width="1.35"/></g>
+  <rect x="1240" y="917" width="430" height="34" rx="6" fill="#fff4e5" stroke="#9a5b13" stroke-width="1.35"/>
+  <rect x="1241" y="945" width="428" height="6" fill="#fff4e5"/>
+  <line x1="1240" y1="951" x2="1670" y2="951" stroke="#9a5b13" stroke-width="1.1"/>
+  <text x="1252" y="939" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="bold" fill="#0f172a">service_order</text>
+  <text x="1658" y="938" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#9a5b13">11 cols</text>
+  <rect x="1248" y="955" width="26" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+  <text x="1261.0" y="965.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#b45309">PK</text>
+  <text x="1344" y="966" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">id</text>
+  <text x="1660" y="966" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1241" y1="973" x2="1669" y2="973" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="977" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="1261.0" y="987.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="1277" y="977" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1290.0" y="987.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="988" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">turnaround_id</text>
+  <text x="1660" y="988" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1241" y1="995" x2="1669" y2="995" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="999" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="1261.0" y="1009.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="1277" y="999" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1290.0" y="1009.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="1010" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">service_type_id</text>
+  <text x="1660" y="1010" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1241" y1="1017" x2="1669" y2="1017" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="1021" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="1261.0" y="1031.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="1277" y="1021" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1290.0" y="1031.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="1032" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">dispatcher_id</text>
+  <text x="1660" y="1032" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1241" y1="1039" x2="1669" y2="1039" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="1043" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1261.0" y="1053.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="1054" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">planned_start</text>
+  <text x="1660" y="1054" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">TIMESTAMPTZ</text>
+  <line x1="1241" y1="1061" x2="1669" y2="1061" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="1065" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1261.0" y="1075.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="1076" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">planned_end</text>
+  <text x="1660" y="1076" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">TIMESTAMPTZ</text>
+  <line x1="1241" y1="1083" x2="1669" y2="1083" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="1344" y="1098" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">actual_start</text>
+  <text x="1660" y="1098" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">TIMESTAMPTZ</text>
+  <line x1="1241" y1="1105" x2="1669" y2="1105" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="1344" y="1120" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">actual_end</text>
+  <text x="1660" y="1120" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">TIMESTAMPTZ</text>
+  <line x1="1241" y1="1127" x2="1669" y2="1127" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="1131" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1261.0" y="1141.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="1142" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">quantity</text>
+  <text x="1660" y="1142" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">NUMERIC(10,2)</text>
+  <line x1="1241" y1="1149" x2="1669" y2="1149" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="1153" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1261.0" y="1163.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="1164" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">status</text>
+  <text x="1660" y="1164" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(20)</text>
+  <line x1="1241" y1="1171" x2="1669" y2="1171" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="1344" y="1186" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">notes</text>
+  <text x="1660" y="1186" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">TEXT</text>
+  <rect x="1241" y="1193" width="428" height="21" rx="4" fill="#f8fafc"/>
+  <line x1="1241" y1="1193" x2="1669" y2="1193" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="1250" y="1208" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748b">CHECK: 4</text>
+  <g filter="url(#cardShadow)"><rect x="1240" y="1243" width="430" height="144" rx="6" fill="#ffffff" stroke="#9a5b13" stroke-width="1.35"/></g>
+  <rect x="1240" y="1243" width="430" height="34" rx="6" fill="#fff4e5" stroke="#9a5b13" stroke-width="1.35"/>
+  <rect x="1241" y="1271" width="428" height="6" fill="#fff4e5"/>
+  <line x1="1240" y1="1277" x2="1670" y2="1277" stroke="#9a5b13" stroke-width="1.1"/>
+  <text x="1252" y="1265" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="bold" fill="#0f172a">delay_code</text>
+  <text x="1658" y="1264" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#9a5b13">4 cols</text>
+  <rect x="1248" y="1281" width="26" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+  <text x="1261.0" y="1291.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#b45309">PK</text>
+  <text x="1344" y="1292" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">id</text>
+  <text x="1660" y="1292" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1241" y1="1299" x2="1669" y2="1299" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="1303" width="26" height="14" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="0.6"/>
+  <text x="1261.0" y="1313.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#6d28d9">UQ</text>
+  <rect x="1277" y="1303" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1290.0" y="1313.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="1314" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">iata_code</text>
+  <text x="1660" y="1314" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(4)</text>
+  <line x1="1241" y1="1321" x2="1669" y2="1321" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="1325" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1261.0" y="1335.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="1336" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">name</text>
+  <text x="1660" y="1336" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(150)</text>
+  <line x1="1241" y1="1343" x2="1669" y2="1343" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1248" y="1347" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1261.0" y="1357.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1344" y="1358" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">default_responsible_party</text>
+  <text x="1660" y="1358" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(30)</text>
+  <rect x="1241" y="1365" width="428" height="21" rx="4" fill="#f8fafc"/>
+  <line x1="1241" y1="1365" x2="1669" y2="1365" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="1250" y="1380" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748b">CHECK: 3</text>
+  <g filter="url(#cardShadow)"><rect x="1830" y="115" width="430" height="188" rx="6" fill="#ffffff" stroke="#5d3587" stroke-width="1.35"/></g>
+  <rect x="1830" y="115" width="430" height="34" rx="6" fill="#f4ecfa" stroke="#5d3587" stroke-width="1.35"/>
+  <rect x="1831" y="143" width="428" height="6" fill="#f4ecfa"/>
+  <line x1="1830" y1="149" x2="2260" y2="149" stroke="#5d3587" stroke-width="1.1"/>
+  <text x="1842" y="137" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="bold" fill="#0f172a">crew_assignment</text>
+  <text x="2248" y="136" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#5d3587">6 cols</text>
+  <rect x="1838" y="153" width="26" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+  <text x="1851.0" y="163.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#b45309">PK</text>
+  <text x="1934" y="164" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">id</text>
+  <text x="2250" y="164" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1831" y1="171" x2="2259" y2="171" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="175" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="1851.0" y="185.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="1867" y="175" width="26" height="14" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="0.6"/>
+  <text x="1880.0" y="185.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#6d28d9">UQ</text>
+  <rect x="1896" y="175" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1909.0" y="185.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="186" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">service_order_id</text>
+  <text x="2250" y="186" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1831" y1="193" x2="2259" y2="193" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="197" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="1851.0" y="207.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="1867" y="197" width="26" height="14" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="0.6"/>
+  <text x="1880.0" y="207.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#6d28d9">UQ</text>
+  <rect x="1896" y="197" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1909.0" y="207.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="208" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">employee_id</text>
+  <text x="2250" y="208" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1831" y1="215" x2="2259" y2="215" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="219" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1851.0" y="229.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="230" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">assignment_role</text>
+  <text x="2250" y="230" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(40)</text>
+  <line x1="1831" y1="237" x2="2259" y2="237" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="241" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1851.0" y="251.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="252" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">started_at</text>
+  <text x="2250" y="252" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">TIMESTAMPTZ</text>
+  <line x1="1831" y1="259" x2="2259" y2="259" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="263" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1851.0" y="273.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="274" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">finished_at</text>
+  <text x="2250" y="274" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">TIMESTAMPTZ</text>
+  <rect x="1831" y="281" width="428" height="21" rx="4" fill="#f8fafc"/>
+  <line x1="1831" y1="281" x2="2259" y2="281" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="1840" y="296" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748b">CHECK: 2 | EXCLUDE: 1</text>
+  <g filter="url(#cardShadow)"><rect x="1830" y="331" width="430" height="188" rx="6" fill="#ffffff" stroke="#5d3587" stroke-width="1.35"/></g>
+  <rect x="1830" y="331" width="430" height="34" rx="6" fill="#f4ecfa" stroke="#5d3587" stroke-width="1.35"/>
+  <rect x="1831" y="359" width="428" height="6" fill="#f4ecfa"/>
+  <line x1="1830" y1="365" x2="2260" y2="365" stroke="#5d3587" stroke-width="1.1"/>
+  <text x="1842" y="353" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="bold" fill="#0f172a">equipment_assignment</text>
+  <text x="2248" y="352" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#5d3587">6 cols</text>
+  <rect x="1838" y="369" width="26" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+  <text x="1851.0" y="379.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#b45309">PK</text>
+  <text x="1934" y="380" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">id</text>
+  <text x="2250" y="380" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1831" y1="387" x2="2259" y2="387" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="391" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="1851.0" y="401.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="1867" y="391" width="26" height="14" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="0.6"/>
+  <text x="1880.0" y="401.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#6d28d9">UQ</text>
+  <rect x="1896" y="391" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1909.0" y="401.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="402" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">service_order_id</text>
+  <text x="2250" y="402" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1831" y1="409" x2="2259" y2="409" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="413" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="1851.0" y="423.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="1867" y="413" width="26" height="14" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="0.6"/>
+  <text x="1880.0" y="423.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#6d28d9">UQ</text>
+  <rect x="1896" y="413" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1909.0" y="423.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="424" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">equipment_id</text>
+  <text x="2250" y="424" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1831" y1="431" x2="2259" y2="431" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="435" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1851.0" y="445.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="446" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">assigned_from</text>
+  <text x="2250" y="446" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">TIMESTAMPTZ</text>
+  <line x1="1831" y1="453" x2="2259" y2="453" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="457" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1851.0" y="467.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="468" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">assigned_to</text>
+  <text x="2250" y="468" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">TIMESTAMPTZ</text>
+  <line x1="1831" y1="475" x2="2259" y2="475" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="479" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1851.0" y="489.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="490" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">engine_hours_used</text>
+  <text x="2250" y="490" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">NUMERIC(6,2)</text>
+  <rect x="1831" y="497" width="428" height="21" rx="4" fill="#f8fafc"/>
+  <line x1="1831" y1="497" x2="2259" y2="497" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="1840" y="512" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748b">CHECK: 2 | EXCLUDE: 1</text>
+  <g filter="url(#cardShadow)"><rect x="1830" y="547" width="430" height="254" rx="6" fill="#ffffff" stroke="#5d3587" stroke-width="1.35"/></g>
+  <rect x="1830" y="547" width="430" height="34" rx="6" fill="#f4ecfa" stroke="#5d3587" stroke-width="1.35"/>
+  <rect x="1831" y="575" width="428" height="6" fill="#f4ecfa"/>
+  <line x1="1830" y1="581" x2="2260" y2="581" stroke="#5d3587" stroke-width="1.1"/>
+  <text x="1842" y="569" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="bold" fill="#0f172a">delay_incident</text>
+  <text x="2248" y="568" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#5d3587">9 cols</text>
+  <rect x="1838" y="585" width="26" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+  <text x="1851.0" y="595.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#b45309">PK</text>
+  <text x="1934" y="596" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">id</text>
+  <text x="2250" y="596" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1831" y1="603" x2="2259" y2="603" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="607" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="1851.0" y="617.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="1867" y="607" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1880.0" y="617.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="618" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">turnaround_id</text>
+  <text x="2250" y="618" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1831" y1="625" x2="2259" y2="625" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="629" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="1851.0" y="639.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <text x="1934" y="640" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">service_order_id</text>
+  <text x="2250" y="640" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1831" y1="647" x2="2259" y2="647" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="651" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="1851.0" y="661.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="1867" y="651" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1880.0" y="661.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="662" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">delay_code_id</text>
+  <text x="2250" y="662" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1831" y1="669" x2="2259" y2="669" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="673" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="1851.0" y="683.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="1867" y="673" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1880.0" y="683.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="684" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">reported_by_id</text>
+  <text x="2250" y="684" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1831" y1="691" x2="2259" y2="691" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="695" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1851.0" y="705.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="706" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">delay_minutes</text>
+  <text x="2250" y="706" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">SMALLINT</text>
+  <line x1="1831" y1="713" x2="2259" y2="713" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="717" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1851.0" y="727.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="728" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">responsible_party</text>
+  <text x="2250" y="728" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(30)</text>
+  <line x1="1831" y1="735" x2="2259" y2="735" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="739" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1851.0" y="749.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="750" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">reported_at</text>
+  <text x="2250" y="750" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">TIMESTAMPTZ</text>
+  <line x1="1831" y1="757" x2="2259" y2="757" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="1934" y="772" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">description</text>
+  <text x="2250" y="772" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">TEXT</text>
+  <rect x="1831" y="779" width="428" height="21" rx="4" fill="#f8fafc"/>
+  <line x1="1831" y1="779" x2="2259" y2="779" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="1840" y="794" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748b">CHECK: 2</text>
+  <g filter="url(#cardShadow)"><rect x="1830" y="829" width="430" height="254" rx="6" fill="#ffffff" stroke="#5d3587" stroke-width="1.35"/></g>
+  <rect x="1830" y="829" width="430" height="34" rx="6" fill="#f4ecfa" stroke="#5d3587" stroke-width="1.35"/>
+  <rect x="1831" y="857" width="428" height="6" fill="#f4ecfa"/>
+  <line x1="1830" y1="863" x2="2260" y2="863" stroke="#5d3587" stroke-width="1.1"/>
+  <text x="1842" y="851" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="bold" fill="#0f172a">invoice</text>
+  <text x="2248" y="850" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#5d3587">9 cols</text>
+  <rect x="1838" y="867" width="26" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+  <text x="1851.0" y="877.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#b45309">PK</text>
+  <text x="1934" y="878" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">id</text>
+  <text x="2250" y="878" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1831" y1="885" x2="2259" y2="885" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="889" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="1851.0" y="899.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="1867" y="889" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1880.0" y="899.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="900" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">contract_id</text>
+  <text x="2250" y="900" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1831" y1="907" x2="2259" y2="907" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="911" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="1851.0" y="921.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="1867" y="911" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1880.0" y="921.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="922" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">issued_by_id</text>
+  <text x="2250" y="922" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1831" y1="929" x2="2259" y2="929" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="933" width="26" height="14" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="0.6"/>
+  <text x="1851.0" y="943.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#6d28d9">UQ</text>
+  <rect x="1867" y="933" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1880.0" y="943.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="944" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">invoice_number</text>
+  <text x="2250" y="944" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(40)</text>
+  <line x1="1831" y1="951" x2="2259" y2="951" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="955" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1851.0" y="965.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="966" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">issue_date</text>
+  <text x="2250" y="966" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">DATE</text>
+  <line x1="1831" y1="973" x2="2259" y2="973" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="977" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1851.0" y="987.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="988" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">due_date</text>
+  <text x="2250" y="988" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">DATE</text>
+  <line x1="1831" y1="995" x2="2259" y2="995" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="999" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1851.0" y="1009.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="1010" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">total_amount</text>
+  <text x="2250" y="1010" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">NUMERIC(14,2)</text>
+  <line x1="1831" y1="1017" x2="2259" y2="1017" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="1021" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1851.0" y="1031.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="1032" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">currency</text>
+  <text x="2250" y="1032" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(3)</text>
+  <line x1="1831" y1="1039" x2="2259" y2="1039" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="1043" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1851.0" y="1053.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="1054" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">status</text>
+  <text x="2250" y="1054" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">VARCHAR(20)</text>
+  <rect x="1831" y="1061" width="428" height="21" rx="4" fill="#f8fafc"/>
+  <line x1="1831" y1="1061" x2="2259" y2="1061" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="1840" y="1076" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748b">CHECK: 5</text>
+  <g filter="url(#cardShadow)"><rect x="1830" y="1111" width="430" height="210" rx="6" fill="#ffffff" stroke="#5d3587" stroke-width="1.35"/></g>
+  <rect x="1830" y="1111" width="430" height="34" rx="6" fill="#f4ecfa" stroke="#5d3587" stroke-width="1.35"/>
+  <rect x="1831" y="1139" width="428" height="6" fill="#f4ecfa"/>
+  <line x1="1830" y1="1145" x2="2260" y2="1145" stroke="#5d3587" stroke-width="1.1"/>
+  <text x="1842" y="1133" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="bold" fill="#0f172a">invoice_line</text>
+  <text x="2248" y="1132" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#5d3587">7 cols</text>
+  <rect x="1838" y="1149" width="26" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+  <text x="1851.0" y="1159.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#b45309">PK</text>
+  <text x="1934" y="1160" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">id</text>
+  <text x="2250" y="1160" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1831" y1="1167" x2="2259" y2="1167" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="1171" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="1851.0" y="1181.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="1867" y="1171" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1880.0" y="1181.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="1182" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">invoice_id</text>
+  <text x="2250" y="1182" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1831" y1="1189" x2="2259" y2="1189" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="1193" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="1851.0" y="1203.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="1867" y="1193" width="26" height="14" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="0.6"/>
+  <text x="1880.0" y="1203.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#6d28d9">UQ</text>
+  <rect x="1896" y="1193" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1909.0" y="1203.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="1204" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">service_order_id</text>
+  <text x="2250" y="1204" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1831" y1="1211" x2="2259" y2="1211" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="1215" width="26" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="1851.0" y="1225.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#1d4ed8">FK</text>
+  <rect x="1867" y="1215" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1880.0" y="1225.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="1226" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f172a">tariff_id</text>
+  <text x="2250" y="1226" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">BIGINT</text>
+  <line x1="1831" y1="1233" x2="2259" y2="1233" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="1237" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1851.0" y="1247.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="1248" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">quantity</text>
+  <text x="2250" y="1248" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">NUMERIC(10,2)</text>
+  <line x1="1831" y1="1255" x2="2259" y2="1255" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="1259" width="26" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.6"/>
+  <text x="1851.0" y="1269.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#475569">NN</text>
+  <text x="1934" y="1270" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">applied_unit_price</text>
+  <text x="2250" y="1270" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">NUMERIC(12,2)</text>
+  <line x1="1831" y1="1277" x2="2259" y2="1277" stroke="#e2e8f0" stroke-width="0.8"/>
+  <rect x="1838" y="1281" width="30" height="14" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="0.6"/>
+  <text x="1853.0" y="1291.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="bold" fill="#15803d">GEN</text>
+  <text x="1934" y="1292" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="normal" fill="#0f172a">line_amount</text>
+  <text x="2250" y="1292" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">NUMERIC(14,2)</text>
+  <rect x="1831" y="1299" width="428" height="21" rx="4" fill="#f8fafc"/>
+  <line x1="1831" y1="1299" x2="2259" y2="1299" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="1840" y="1314" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748b">CHECK: 2</text>
+  <circle cx="490.0" cy="376.0" r="3.6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.6"/>
+  <circle cx="650.0" cy="442.0" r="3.2" fill="#3b82f6"/>
+  <circle cx="490.0" cy="160.0" r="3.6" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+  <circle cx="650.0" cy="420.0" r="3.2" fill="#0f766e"/>
+  <circle cx="1080.0" cy="874.0" r="3.6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+  <circle cx="1830.0" cy="204.0" r="3.2" fill="#7c3aed"/>
+  <circle cx="1670.0" cy="962.0" r="3.6" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+  <circle cx="1830.0" cy="182.0" r="3.2" fill="#d97706"/>
+  <circle cx="1670.0" cy="1288.0" r="3.6" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+  <circle cx="1830.0" cy="658.0" r="3.2" fill="#0284c7"/>
+  <circle cx="1080.0" cy="874.0" r="3.6" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6"/>
+  <circle cx="1830.0" cy="680.0" r="3.2" fill="#4f46e5"/>
+  <circle cx="1670.0" cy="962.0" r="3.6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.6"/>
+  <circle cx="1830.0" cy="636.0" r="3.2" fill="#3b82f6"/>
+  <circle cx="1670.0" cy="636.0" r="3.6" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+  <circle cx="1830.0" cy="614.0" r="3.2" fill="#0f766e"/>
+  <circle cx="650.0" cy="874.0" r="3.6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+  <circle cx="650.0" cy="1156.0" r="3.2" fill="#7c3aed"/>
+  <circle cx="490.0" cy="914.0" r="3.6" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+  <circle cx="650.0" cy="1178.0" r="3.2" fill="#d97706"/>
+  <circle cx="490.0" cy="1192.0" r="3.6" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+  <circle cx="650.0" cy="1306.0" r="3.2" fill="#0284c7"/>
+  <circle cx="1080.0" cy="1284.0" r="3.6" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6"/>
+  <circle cx="1830.0" cy="420.0" r="3.2" fill="#4f46e5"/>
+  <circle cx="1670.0" cy="962.0" r="3.6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.6"/>
+  <circle cx="1830.0" cy="398.0" r="3.2" fill="#3b82f6"/>
+  <circle cx="1080.0" cy="1284.0" r="3.6" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+  <circle cx="1240.0" cy="420.0" r="3.2" fill="#0f766e"/>
+  <circle cx="1080.0" cy="874.0" r="3.6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+  <circle cx="1240.0" cy="442.0" r="3.2" fill="#7c3aed"/>
+  <circle cx="1080.0" cy="398.0" r="3.6" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+  <circle cx="1240.0" cy="658.0" r="3.2" fill="#d97706"/>
+  <circle cx="1080.0" cy="614.0" r="3.6" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+  <circle cx="1240.0" cy="680.0" r="3.2" fill="#0284c7"/>
+  <circle cx="490.0" cy="160.0" r="3.6" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6"/>
+  <circle cx="650.0" cy="182.0" r="3.2" fill="#4f46e5"/>
+  <circle cx="1080.0" cy="160.0" r="3.6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.6"/>
+  <circle cx="1830.0" cy="896.0" r="3.2" fill="#3b82f6"/>
+  <circle cx="1080.0" cy="874.0" r="3.6" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+  <circle cx="1830.0" cy="918.0" r="3.2" fill="#0f766e"/>
+  <circle cx="1830.0" cy="874.0" r="3.6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+  <circle cx="1830.0" cy="1178.0" r="3.2" fill="#7c3aed"/>
+  <circle cx="1670.0" cy="962.0" r="3.6" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+  <circle cx="1830.0" cy="1200.0" r="3.2" fill="#d97706"/>
+  <circle cx="1670.0" cy="160.0" r="3.6" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+  <circle cx="1830.0" cy="1222.0" r="3.2" fill="#0284c7"/>
+  <circle cx="1080.0" cy="874.0" r="3.6" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6"/>
+  <circle cx="1240.0" cy="1028.0" r="3.2" fill="#4f46e5"/>
+  <circle cx="1080.0" cy="1500.0" r="3.6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.6"/>
+  <circle cx="1240.0" cy="1006.0" r="3.2" fill="#3b82f6"/>
+  <circle cx="1240.0" cy="636.0" r="3.6" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+  <circle cx="1240.0" cy="984.0" r="3.2" fill="#0f766e"/>
+  <circle cx="1080.0" cy="1500.0" r="3.6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+  <circle cx="1240.0" cy="182.0" r="3.2" fill="#7c3aed"/>
+  <circle cx="490.0" cy="1064.0" r="3.6" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+  <circle cx="650.0" cy="1522.0" r="3.2" fill="#d97706"/>
+  <circle cx="490.0" cy="786.0" r="3.6" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+  <circle cx="650.0" cy="658.0" r="3.2" fill="#0284c7"/>
+  <circle cx="490.0" cy="614.0" r="3.6" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6"/>
+  <circle cx="650.0" cy="636.0" r="3.2" fill="#4f46e5"/>
+</svg>

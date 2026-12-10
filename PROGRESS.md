@@ -2,17 +2,21 @@
 
 > Цей файл оновлюється кожні ~10 хвилин та після кожної пройденої фази разом із комітом і пушем у `git@github-old:maybemsbcud/DB_CourseWork.git`.
 
-## Checkpoint #2 — 2026-12-10 23:50 (Фази 2–5 ЗАВЕРШЕНО та APPROVE; старт Фаз 6–7)
-- **Активна фаза:** Фаза 6 (Генератор і імпорт CSV-даних) + Фаза 7 (Тригери, процедури/функції, представлення).
-- **Що завершено й провалідовано (Фази 2–5 — `VERDICT: PASS` + `VERDICT: APPROVE`):**
-  - Фаза 2: `.env.example`, `docker-compose.yml` — контейнер `airport_gh_postgres` (`PostgreSQL 16.16`, `btree_gist 1.7`, порт `5433`, UTC, `healthy`).
-  - Фаза 3: `docs/04_relational_model.md` — Розділ 4 за ДСТУ 3008:2015 (Таблиці 4.1–4.26, 24 таблиці, 30 FK, 18 БП, 3НФ; застосовано P2-уточнення від `reviewer` про `pg_sequences` і `bpchar`).
-  - Фаза 4: `sql/01_schema.sql` — ідемпотентний DDL (24 таблиці, 30 FK, 25 послідовностей: 23 identity + `seq_contract_number` + `seq_invoice_number`, 5 `EXCLUDE USING gist`, `invoice_line.line_amount GENERATED ALWAYS AS ... STORED`). *(Примітка: `diagrams/db_schema.png` буде автозгенеровано з каталогу PostgreSQL).*
-  - Фаза 5: `sql/02_roles_and_grants.sql` — 5 системних ролей (`db_admin`, `handling_dispatcher`, `ramp_supervisor`, `billing_manager`, `analytics_viewer`), повний lockdown `PUBLIC`, column-level `UPDATE`, 1-в-1 до Таблиці 3.3.
-  - Тести: `tests/test_phases_2_5.py` — **29/29 тестів PASS** на живому PostgreSQL 16.
-  - Рев’ю: `reviewer` (`pro`) повернув **`VERDICT: APPROVE`** (0 P0, 0 P1).
-- **Що відбувається зараз (і чому):**
-  - Запущено `architect` (`pro`) для проєктування детального `SPEC` **Фаз 6 і 7**:
-    - Фаза 6: детермінований Python-генератор реалістичних авіаційних даних (`scripts/generate_seed_data.py`) на 5 000+ візитів і 30 000+ нарядів (для справжньої оптимізації в Фазі 8) + `sql/03_import_data.sql` (`\copy` із явними стовпцями без `line_amount` і синхронізацією всіх 25 sequences) + компактний `data/sample_import_data.csv` для Додатку + скрипт генерації фізичної діаграми `diagrams/db_schema.png` із каталогу PostgreSQL.
-    - Фаза 7: 7 тригерів (`sql/04_triggers.sql` з `SECURITY DEFINER` і `SET search_path = public, pg_temp`), 11 збережених процедур та функцій (`sql/05_functions_procedures.sql`), 4–5 представлень (`sql/06_views.sql`) + права ролей на представлення та функції.
-- **Наступний крок:** після отримання `SPEC` Фаз 6–7 запустити `writer` (`flash`) → `tester` (`flash`) → `reviewer` (`pro`), далі перейти до Фаз 8–9 (20+ запитів, `EXPLAIN ANALYZE` оптимізація, повні автотести) та Фази 10 (повна записка + презентація).
+## Checkpoint #3 — 2026-12-11 00:02 (Фази 6–7 протестовано: 13/13 PASS; триває Reviewer audit)
+- **Активна фаза:** Staff Code Review (`reviewer` `pro`) Фаз 6–7; підготовка переходу до Фази 8 (20+ SELECT-запитів та індексна оптимізація `EXPLAIN ANALYZE`).
+- **Що завершено й протестовано (`tester`: 13/13 PASS):**
+  - Фаза 6:
+    - `scripts/generate_seed_data.py` — детермінований генератор (`seed=2026`, 1.2 с) **126 534 рядків** у 24 таблицях (`flight_turnaround=6000`, `service_order=30798`, `crew_assignment=39595`, `equipment_assignment=23943`, `invoice=398`, `invoice_line=22988`), 0 конфліктів, 0 порушень `БП-1`–`БП-18`.
+    - `data/sample_import_data.csv` — 50 рядків `flight_turnaround` для Додатку В.
+    - `sql/03_import_data.sql` — ідемпотентний `\copy`-імпорт за ~6 с із синхронізацією всіх 25 sequences; підтверджено обидва порядки накатування (`03 → 04` та `04 → 03`).
+    - `scripts/generate_db_schema_diagram.py` + `diagrams/db_schema.svg` + `diagrams/db_schema.png` (3200 px, згенеровано з живого каталогу PostgreSQL).
+  - Фаза 7:
+    - `sql/04_triggers.sql` — **9 тригерів** на основі 8 `SECURITY DEFINER` функцій (`БП-3,5,6,7,8,10,12,14,15,16,17,18`).
+    - `sql/05_functions_procedures.sql` — **11 об’єктів** (6 функцій + 5 процедур) з ізольованими правами `GRANT EXECUTE`.
+    - `sql/06_views.sql` — **4 представлення** (3 `VIEW` + 1 `MATERIALIZED VIEW` `mv_delay_analytics_summary`) з рольовими `GRANT SELECT`.
+    - `tests/test_phases_6_7.py` — **13/13 інтеграційних тестів PASS** (включно з наскрізним бізнес-сценарієм та рольовими перевірками `SET LOCAL ROLE`).
+- **Чому комітимо зараз:** минуло 10 хв після попереднього коміту `b55823f`; зберігаємо повністю протестовані артефакти Фаз 6–7 у `origin main`, поки `reviewer` (`pro`) виконує Staff-аудит.
+- **Наступний крок:**
+  1. Отримати `VERDICT: APPROVE` від `reviewer` (`pro`) (або виправити знахідки `P0`/`P1`, якщо будуть).
+  2. Перейти до **Фази 8** (`architect` → `writer` → `tester` → `reviewer`): ≥20 `SELECT`-запитів (`sql/07_queries.sql`) + індекси й заміри `EXPLAIN (ANALYZE, BUFFERS)` до/після (`sql/08_indexes_optimization.sql`).
+  3. **Фаза 9** (зведений тест-раннер) і **Фаза 10** (повна пояснювальна записка `docs/coursework_full.docx` за ДСТУ 3008:2015 + презентація захисту ≤10 слайдів).
