@@ -46,8 +46,8 @@ BEGIN
             NEW.scheduled_arrival, NEW.scheduled_departure, v_min_turnaround_min, v_aircraft_wingspan;
     END IF;
 
-    -- БП-3: Перевірка стоянки, якщо вона призначена візиту
-    IF NEW.stand_id IS NOT NULL THEN
+    -- БП-3: Перевірка стоянки, якщо вона призначена нескасованому візиту
+    IF NEW.stand_id IS NOT NULL AND NEW.status <> 'Cancelled' THEN
         SELECT s.max_wingspan_category, s.status, s.stand_number
           INTO v_stand_wingspan, v_stand_status, v_stand_number
           FROM stand s

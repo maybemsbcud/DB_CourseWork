@@ -675,6 +675,12 @@ BEGIN
                 v_rec.service_type_id, v_rec.wingspan_category, v_rec.service_date;
         END IF;
 
+        IF v_tariff.currency <> v_currency THEN
+            RAISE EXCEPTION
+                '[БП-16, БП-17] Валюта тарифу (%) для service_type_id=% не збігається з валютою рахунку (%).',
+                v_tariff.currency, v_rec.service_type_id, v_currency;
+        END IF;
+
         INSERT INTO invoice_line (
             invoice_id,
             service_order_id,
