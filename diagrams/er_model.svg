@@ -1,0 +1,542 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="1700" viewBox="0 0 1720 1700">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f2f4f7" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+  <rect width="1720" height="1700" fill="#ffffff"/>
+  <rect width="1720" height="1700" fill="url(#grid)"/>
+  <polyline points="293.0,81.5 325.0,81.5 325.0,104.5 435.0,104.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="299" y1="75.5" x2="299" y2="87.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="304" y1="75.5" x2="304" y2="87.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="435" y1="98.0" x2="424" y2="104.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="435" y1="111.0" x2="424" y2="104.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="418" cy="104.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <polyline points="293.0,81.5 345.0,81.5 345.0,314.5 435.0,314.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="299" y1="75.5" x2="299" y2="87.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="304" y1="75.5" x2="304" y2="87.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="435" y1="308.0" x2="424" y2="314.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="435" y1="321.0" x2="424" y2="314.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="418" cy="314.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <polyline points="293.0,281.5 365.0,281.5 365.0,337.5 435.0,337.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="299" y1="275.5" x2="299" y2="287.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="304" y1="275.5" x2="304" y2="287.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="435" y1="331.0" x2="424" y2="337.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="435" y1="344.0" x2="424" y2="337.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="418" cy="337.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <polyline points="293.0,511.5 345.0,511.5 345.0,519.5 435.0,519.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="299" y1="505.5" x2="299" y2="517.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="304" y1="505.5" x2="304" y2="517.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="435" y1="513.0" x2="424" y2="519.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="435" y1="526.0" x2="424" y2="519.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="423" y1="513.0" x2="423" y2="526.0" stroke="#111" stroke-width="1.5"/>
+  <polyline points="293.0,666.5 370.0,666.5 370.0,542.5 435.0,542.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="299" y1="660.5" x2="299" y2="672.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="304" y1="660.5" x2="304" y2="672.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="435" y1="536.0" x2="424" y2="542.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="435" y1="549.0" x2="424" y2="542.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="418" cy="542.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <polyline points="293.0,806.5 355.0,806.5 355.0,764.5 435.0,764.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="299" y1="800.5" x2="299" y2="812.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="304" y1="800.5" x2="304" y2="812.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="435" y1="758.0" x2="424" y2="764.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="435" y1="771.0" x2="424" y2="764.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="423" y1="758.0" x2="423" y2="771.0" stroke="#111" stroke-width="1.5"/>
+  <polyline points="293.0,1206.5 355.0,1206.5 355.0,1194.5 435.0,1194.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="299" y1="1200.5" x2="299" y2="1212.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="304" y1="1200.5" x2="304" y2="1212.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="435" y1="1188.0" x2="424" y2="1194.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="435" y1="1201.0" x2="424" y2="1194.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="418" cy="1194.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <polyline points="293.0,1536.5 355.0,1536.5 355.0,1669.5 435.0,1669.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="299" y1="1530.5" x2="299" y2="1542.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="304" y1="1530.5" x2="304" y2="1542.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="435" y1="1663.0" x2="424" y2="1669.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="435" y1="1676.0" x2="424" y2="1669.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="418" cy="1669.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <polyline points="435.0,741.5 400.0,741.5 400.0,969.5 435.0,969.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="429" y1="735.5" x2="429" y2="747.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="424" y1="735.5" x2="424" y2="747.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="435" y1="963.0" x2="424" y2="969.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="435" y1="976.0" x2="424" y2="969.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="423" y1="963.0" x2="423" y2="976.0" stroke="#111" stroke-width="1.5"/>
+  <polyline points="435.0,1371.5 400.0,1371.5 400.0,1646.5 435.0,1646.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="429" y1="1365.5" x2="429" y2="1377.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="424" y1="1365.5" x2="424" y2="1377.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="435" y1="1640.0" x2="424" y2="1646.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="435" y1="1653.0" x2="424" y2="1646.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="423" y1="1640.0" x2="423" y2="1653.0" stroke="#111" stroke-width="1.5"/>
+  <polyline points="683.0,291.5 715.0,291.5 715.0,304.5 890.0,304.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="689" y1="285.5" x2="689" y2="297.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="694" y1="285.5" x2="694" y2="297.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="890" y1="298.0" x2="879" y2="304.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="890" y1="311.0" x2="879" y2="304.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="873" cy="304.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <polyline points="683.0,496.5 738.0,496.5 738.0,327.5 890.0,327.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="689" y1="490.5" x2="689" y2="502.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="697.5" cy="496.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <line x1="890" y1="321.0" x2="879" y2="327.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="890" y1="334.0" x2="879" y2="327.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="873" cy="327.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <polyline points="683.0,741.5 738.0,741.5 738.0,652.5 890.0,652.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="689" y1="735.5" x2="689" y2="747.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="694" y1="735.5" x2="694" y2="747.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="890" y1="646.0" x2="879" y2="652.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="890" y1="659.0" x2="879" y2="652.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="873" cy="652.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <polyline points="683.0,1171.5 725.0,1171.5 725.0,1032.5 890.0,1032.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="689" y1="1165.5" x2="689" y2="1177.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="694" y1="1165.5" x2="694" y2="1177.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="890" y1="1026.0" x2="879" y2="1032.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="890" y1="1039.0" x2="879" y2="1032.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="873" cy="1032.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <polyline points="683.0,1171.5 748.0,1171.5 748.0,1224.5 890.0,1224.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="689" y1="1165.5" x2="689" y2="1177.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="694" y1="1165.5" x2="694" y2="1177.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="890" y1="1218.0" x2="879" y2="1224.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="890" y1="1231.0" x2="879" y2="1224.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="873" cy="1224.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <polyline points="683.0,1371.5 772.0,1371.5 772.0,675.5 890.0,675.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="689" y1="1365.5" x2="689" y2="1377.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="694" y1="1365.5" x2="694" y2="1377.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="890" y1="669.0" x2="879" y2="675.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="890" y1="682.0" x2="879" y2="675.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="873" cy="675.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <polyline points="683.0,1371.5 796.0,1371.5 796.0,1247.5 890.0,1247.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="689" y1="1365.5" x2="689" y2="1377.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="694" y1="1365.5" x2="694" y2="1377.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="890" y1="1241.0" x2="879" y2="1247.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="890" y1="1254.0" x2="879" y2="1247.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="873" cy="1247.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <polyline points="683.0,1371.5 820.0,1371.5 820.0,1477.5 890.0,1477.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="689" y1="1365.5" x2="689" y2="1377.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="694" y1="1365.5" x2="694" y2="1377.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="890" y1="1471.0" x2="879" y2="1477.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="890" y1="1484.0" x2="879" y2="1477.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="873" cy="1477.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <polyline points="890.0,281.5 854.0,281.5 854.0,629.5 890.0,629.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="884" y1="275.5" x2="884" y2="287.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="879" y1="275.5" x2="879" y2="287.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="890" y1="623.0" x2="879" y2="629.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="890" y1="636.0" x2="879" y2="629.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="873" cy="629.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <polyline points="890.0,606.5 844.0,606.5 844.0,1009.5 890.0,1009.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="884" y1="600.5" x2="884" y2="612.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="879" y1="600.5" x2="879" y2="612.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="890" y1="1003.0" x2="879" y2="1009.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="890" y1="1016.0" x2="879" y2="1009.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="873" cy="1009.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <polyline points="890.0,606.5 864.0,606.5 864.0,1454.5 890.0,1454.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="884" y1="600.5" x2="884" y2="612.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="879" y1="600.5" x2="879" y2="612.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="890" y1="1448.0" x2="879" y2="1454.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="890" y1="1461.0" x2="879" y2="1454.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="873" cy="1454.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <polyline points="683.0,81.5 1185.0,81.5 1185.0,104.5 1365.0,104.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="689" y1="75.5" x2="689" y2="87.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="694" y1="75.5" x2="694" y2="87.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="1365" y1="98.0" x2="1354" y2="104.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="1365" y1="111.0" x2="1354" y2="104.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="1348" cy="104.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <polyline points="683.0,946.5 715.0,946.5 715.0,902.0 1205.0,902.0 1205.0,520.5 1365.0,520.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="689" y1="940.5" x2="689" y2="952.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="694" y1="940.5" x2="694" y2="952.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="1365" y1="514.0" x2="1354" y2="520.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="1365" y1="527.0" x2="1354" y2="520.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="1348" cy="520.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <polyline points="683.0,1371.5 820.0,1371.5 820.0,1640.0 1675.0,1640.0 1675.0,127.5 1613.0,127.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="689" y1="1365.5" x2="689" y2="1377.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="694" y1="1365.5" x2="694" y2="1377.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="1613" y1="121.0" x2="1624" y2="127.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="1613" y1="134.0" x2="1624" y2="127.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="1630" cy="127.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <polyline points="683.0,1371.5 820.0,1371.5 820.0,1595.0 1280.0,1595.0 1280.0,1043.5 1365.0,1043.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="689" y1="1365.5" x2="689" y2="1377.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="694" y1="1365.5" x2="694" y2="1377.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="1365" y1="1037.0" x2="1354" y2="1043.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="1365" y1="1050.0" x2="1354" y2="1043.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="1348" cy="1043.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <polyline points="1138.0,599.5 1230.0,599.5 1230.0,497.5 1365.0,497.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="1144" y1="593.5" x2="1144" y2="605.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="1149" y1="593.5" x2="1149" y2="605.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="1359" y1="491.5" x2="1359" y2="503.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="1350.5" cy="497.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <polyline points="1138.0,281.5 1255.0,281.5 1255.0,974.5 1365.0,974.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="1144" y1="275.5" x2="1144" y2="287.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="1149" y1="275.5" x2="1149" y2="287.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="1365" y1="968.0" x2="1354" y2="974.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="1365" y1="981.0" x2="1354" y2="974.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="1348" cy="974.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <polyline points="1138.0,613.5 1305.0,613.5 1305.0,997.5 1365.0,997.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="1144" y1="607.5" x2="1144" y2="619.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="1152.5" cy="613.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <line x1="1365" y1="991.0" x2="1354" y2="997.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="1365" y1="1004.0" x2="1354" y2="997.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="1348" cy="997.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <polyline points="1613.0,81.5 1648.0,81.5 1648.0,474.5 1613.0,474.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="1619" y1="75.5" x2="1619" y2="87.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="1624" y1="75.5" x2="1624" y2="87.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="1613" y1="468.0" x2="1624" y2="474.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="1613" y1="481.0" x2="1624" y2="474.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="1625" y1="468.0" x2="1625" y2="481.0" stroke="#111" stroke-width="1.5"/>
+  <polyline points="1613.0,766.5 1648.0,766.5 1648.0,1020.5 1613.0,1020.5" fill="none" stroke="#222222" stroke-width="1.35" stroke-linejoin="miter"/>
+  <line x1="1619" y1="760.5" x2="1619" y2="772.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="1624" y1="760.5" x2="1624" y2="772.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="1613" y1="1014.0" x2="1624" y2="1020.5" stroke="#111" stroke-width="1.5"/>
+  <line x1="1613" y1="1027.0" x2="1624" y2="1020.5" stroke="#111" stroke-width="1.5"/>
+  <circle cx="1630" cy="1020.5" r="4.2" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+  <rect x="45" y="40" width="248" height="168" fill="#ffffff" stroke="#5b84b1" stroke-width="1.5"/>
+  <rect x="45" y="40" width="248" height="30" fill="#dae8fc" stroke="#5b84b1" stroke-width="1.5"/>
+  <text x="169.0" y="60" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">Airline</text>
+  <text x="53" y="86" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">Id (PK)</text>
+  <line x1="45" y1="93" x2="293" y2="93" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="53" y="109" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">IataCode</text>
+  <line x1="45" y1="116" x2="293" y2="116" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="53" y="132" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">IcaoCode</text>
+  <line x1="45" y1="139" x2="293" y2="139" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="53" y="155" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Name</text>
+  <line x1="45" y1="162" x2="293" y2="162" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="53" y="178" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Country</text>
+  <line x1="45" y1="185" x2="293" y2="185" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="53" y="201" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">ContactInfo</text>
+  <rect x="45" y="240" width="248" height="191" fill="#ffffff" stroke="#5b84b1" stroke-width="1.5"/>
+  <rect x="45" y="240" width="248" height="30" fill="#dae8fc" stroke="#5b84b1" stroke-width="1.5"/>
+  <text x="169.0" y="260" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">AircraftType</text>
+  <text x="53" y="286" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">Id (PK)</text>
+  <line x1="45" y1="293" x2="293" y2="293" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="53" y="309" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">IcaoCode</text>
+  <line x1="45" y1="316" x2="293" y2="316" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="53" y="332" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">ModelName</text>
+  <line x1="45" y1="339" x2="293" y2="339" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="53" y="355" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">WingspanCategory</text>
+  <line x1="45" y1="362" x2="293" y2="362" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="53" y="378" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">MtowTons</text>
+  <line x1="45" y1="385" x2="293" y2="385" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="53" y="401" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">MaxPassengers</text>
+  <line x1="45" y1="408" x2="293" y2="408" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="53" y="424" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">MinTurnaroundMin</text>
+  <rect x="45" y="470" width="248" height="122" fill="#ffffff" stroke="#5b84b1" stroke-width="1.5"/>
+  <rect x="45" y="470" width="248" height="30" fill="#dae8fc" stroke="#5b84b1" stroke-width="1.5"/>
+  <text x="169.0" y="490" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">Terminal</text>
+  <text x="53" y="516" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">Id (PK)</text>
+  <line x1="45" y1="523" x2="293" y2="523" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="53" y="539" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Code</text>
+  <line x1="45" y1="546" x2="293" y2="546" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="53" y="562" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Name</text>
+  <line x1="45" y1="569" x2="293" y2="569" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="53" y="585" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Description</text>
+  <rect x="45" y="625" width="248" height="76" fill="#ffffff" stroke="#5b84b1" stroke-width="1.5"/>
+  <rect x="45" y="625" width="248" height="30" fill="#dae8fc" stroke="#5b84b1" stroke-width="1.5"/>
+  <text x="169.0" y="645" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">StandType</text>
+  <text x="53" y="671" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">Id (PK)</text>
+  <line x1="45" y1="678" x2="293" y2="678" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="53" y="694" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Name</text>
+  <rect x="45" y="765" width="248" height="76" fill="#ffffff" stroke="#5b84b1" stroke-width="1.5"/>
+  <rect x="45" y="765" width="248" height="30" fill="#dae8fc" stroke="#5b84b1" stroke-width="1.5"/>
+  <text x="169.0" y="785" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">ServiceCategory</text>
+  <text x="53" y="811" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">Id (PK)</text>
+  <line x1="45" y1="818" x2="293" y2="818" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="53" y="834" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Name</text>
+  <rect x="45" y="1165" width="248" height="99" fill="#ffffff" stroke="#5b84b1" stroke-width="1.5"/>
+  <rect x="45" y="1165" width="248" height="30" fill="#dae8fc" stroke="#5b84b1" stroke-width="1.5"/>
+  <text x="169.0" y="1185" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">EquipmentType</text>
+  <text x="53" y="1211" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">Id (PK)</text>
+  <line x1="45" y1="1218" x2="293" y2="1218" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="53" y="1234" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Name</text>
+  <line x1="45" y1="1241" x2="293" y2="1241" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="53" y="1257" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">RequiredPermitCategory</text>
+  <rect x="45" y="1495" width="248" height="99" fill="#ffffff" stroke="#5b84b1" stroke-width="1.5"/>
+  <rect x="45" y="1495" width="248" height="30" fill="#dae8fc" stroke="#5b84b1" stroke-width="1.5"/>
+  <text x="169.0" y="1515" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">Role</text>
+  <text x="53" y="1541" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">Id (PK)</text>
+  <line x1="45" y1="1548" x2="293" y2="1548" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="53" y="1564" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Name</text>
+  <line x1="45" y1="1571" x2="293" y2="1571" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="53" y="1587" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Description</text>
+  <rect x="435" y="40" width="248" height="191" fill="#ffffff" stroke="#5b84b1" stroke-width="1.5"/>
+  <rect x="435" y="40" width="248" height="30" fill="#dae8fc" stroke="#5b84b1" stroke-width="1.5"/>
+  <text x="559.0" y="60" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">HandlingContract</text>
+  <text x="443" y="86" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">Id (PK)</text>
+  <line x1="435" y1="93" x2="683" y2="93" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="109" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">AirlineId (FK)</text>
+  <line x1="435" y1="116" x2="683" y2="116" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="132" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">ContractNumber</text>
+  <line x1="435" y1="139" x2="683" y2="139" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="155" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">ValidFrom</text>
+  <line x1="435" y1="162" x2="683" y2="162" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="178" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">ValidTo</text>
+  <line x1="435" y1="185" x2="683" y2="185" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="201" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">PaymentTermsDays</text>
+  <line x1="435" y1="208" x2="683" y2="208" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="224" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Status</text>
+  <rect x="435" y="250" width="248" height="168" fill="#ffffff" stroke="#5b84b1" stroke-width="1.5"/>
+  <rect x="435" y="250" width="248" height="30" fill="#dae8fc" stroke="#5b84b1" stroke-width="1.5"/>
+  <text x="559.0" y="270" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">Aircraft</text>
+  <text x="443" y="296" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">Id (PK)</text>
+  <line x1="435" y1="303" x2="683" y2="303" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="319" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">AirlineId (FK)</text>
+  <line x1="435" y1="326" x2="683" y2="326" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="342" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">AircraftTypeId (FK)</text>
+  <line x1="435" y1="349" x2="683" y2="349" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="365" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">RegistrationNumber</text>
+  <line x1="435" y1="372" x2="683" y2="372" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="388" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">ManufactureYear</text>
+  <line x1="435" y1="395" x2="683" y2="395" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="411" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Status</text>
+  <rect x="435" y="455" width="248" height="214" fill="#ffffff" stroke="#5b84b1" stroke-width="1.5"/>
+  <rect x="435" y="455" width="248" height="30" fill="#dae8fc" stroke="#5b84b1" stroke-width="1.5"/>
+  <text x="559.0" y="475" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">Stand</text>
+  <text x="443" y="501" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">Id (PK)</text>
+  <line x1="435" y1="508" x2="683" y2="508" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="524" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">TerminalId (FK)</text>
+  <line x1="435" y1="531" x2="683" y2="531" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="547" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">StandTypeId (FK)</text>
+  <line x1="435" y1="554" x2="683" y2="554" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="570" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">StandNumber</text>
+  <line x1="435" y1="577" x2="683" y2="577" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="593" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">MaxWingspanCategory</text>
+  <line x1="435" y1="600" x2="683" y2="600" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="616" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">HasFixedPower</text>
+  <line x1="435" y1="623" x2="683" y2="623" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="639" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">HasFuelHydrant</text>
+  <line x1="435" y1="646" x2="683" y2="646" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="662" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Status</text>
+  <rect x="435" y="700" width="248" height="168" fill="#ffffff" stroke="#5b84b1" stroke-width="1.5"/>
+  <rect x="435" y="700" width="248" height="30" fill="#dae8fc" stroke="#5b84b1" stroke-width="1.5"/>
+  <text x="559.0" y="720" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">ServiceType</text>
+  <text x="443" y="746" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">Id (PK)</text>
+  <line x1="435" y1="753" x2="683" y2="753" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="769" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">ServiceCategoryId (FK)</text>
+  <line x1="435" y1="776" x2="683" y2="776" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="792" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Code</text>
+  <line x1="435" y1="799" x2="683" y2="799" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="815" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Name</text>
+  <line x1="435" y1="822" x2="683" y2="822" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="838" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">MeasurementUnit</text>
+  <line x1="435" y1="845" x2="683" y2="845" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="861" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">StandardDurationMin</text>
+  <rect x="435" y="905" width="248" height="191" fill="#ffffff" stroke="#5b84b1" stroke-width="1.5"/>
+  <rect x="435" y="905" width="248" height="30" fill="#dae8fc" stroke="#5b84b1" stroke-width="1.5"/>
+  <text x="559.0" y="925" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">ServiceTariff</text>
+  <text x="443" y="951" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">Id (PK)</text>
+  <line x1="435" y1="958" x2="683" y2="958" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="974" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">ServiceTypeId (FK)</text>
+  <line x1="435" y1="981" x2="683" y2="981" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="997" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">WingspanCategory</text>
+  <line x1="435" y1="1004" x2="683" y2="1004" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="1020" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">UnitPrice</text>
+  <line x1="435" y1="1027" x2="683" y2="1027" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="1043" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Currency</text>
+  <line x1="435" y1="1050" x2="683" y2="1050" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="1066" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">ValidFrom</text>
+  <line x1="435" y1="1073" x2="683" y2="1073" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="1089" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">ValidTo</text>
+  <rect x="435" y="1130" width="248" height="168" fill="#ffffff" stroke="#5b84b1" stroke-width="1.5"/>
+  <rect x="435" y="1130" width="248" height="30" fill="#dae8fc" stroke="#5b84b1" stroke-width="1.5"/>
+  <text x="559.0" y="1150" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">Equipment</text>
+  <text x="443" y="1176" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">Id (PK)</text>
+  <line x1="435" y1="1183" x2="683" y2="1183" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="1199" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">EquipmentTypeId (FK)</text>
+  <line x1="435" y1="1206" x2="683" y2="1206" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="1222" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">InventoryNumber</text>
+  <line x1="435" y1="1229" x2="683" y2="1229" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="1245" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Model</text>
+  <line x1="435" y1="1252" x2="683" y2="1252" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="1268" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">ManufactureYear</text>
+  <line x1="435" y1="1275" x2="683" y2="1275" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="1291" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Status</text>
+  <rect x="435" y="1330" width="248" height="237" fill="#ffffff" stroke="#5b84b1" stroke-width="1.5"/>
+  <rect x="435" y="1330" width="248" height="30" fill="#dae8fc" stroke="#5b84b1" stroke-width="1.5"/>
+  <text x="559.0" y="1350" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">Employee</text>
+  <text x="443" y="1376" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">Id (PK)</text>
+  <line x1="435" y1="1383" x2="683" y2="1383" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="1399" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">PersonnelNumber</text>
+  <line x1="435" y1="1406" x2="683" y2="1406" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="1422" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">FullName</text>
+  <line x1="435" y1="1429" x2="683" y2="1429" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="1445" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Position</text>
+  <line x1="435" y1="1452" x2="683" y2="1452" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="1468" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">RampPermitNumber</text>
+  <line x1="435" y1="1475" x2="683" y2="1475" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="1491" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">PermitCategory</text>
+  <line x1="435" y1="1498" x2="683" y2="1498" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="1514" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">PermitValidUntil</text>
+  <line x1="435" y1="1521" x2="683" y2="1521" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="1537" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Phone</text>
+  <line x1="435" y1="1544" x2="683" y2="1544" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="1560" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Status</text>
+  <rect x="435" y="1605" width="248" height="76" fill="#ffffff" stroke="#5b84b1" stroke-width="1.5"/>
+  <rect x="435" y="1605" width="248" height="30" fill="#dae8fc" stroke="#5b84b1" stroke-width="1.5"/>
+  <text x="559.0" y="1625" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">EmployeeRole</text>
+  <text x="443" y="1651" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">EmployeeId (PK, FK)</text>
+  <line x1="435" y1="1658" x2="683" y2="1658" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="443" y="1674" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">RoleId (PK, FK)</text>
+  <rect x="890" y="240" width="248" height="283" fill="#ffffff" stroke="#5b84b1" stroke-width="1.5"/>
+  <rect x="890" y="240" width="248" height="30" fill="#dae8fc" stroke="#5b84b1" stroke-width="1.5"/>
+  <text x="1014.0" y="260" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">FlightTurnaround</text>
+  <text x="898" y="286" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">Id (PK)</text>
+  <line x1="890" y1="293" x2="1138" y2="293" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="309" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">AircraftId (FK)</text>
+  <line x1="890" y1="316" x2="1138" y2="316" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="332" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">StandId (FK)</text>
+  <line x1="890" y1="339" x2="1138" y2="339" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="355" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">ArrivalFlightNumber</text>
+  <line x1="890" y1="362" x2="1138" y2="362" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="378" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">DepartureFlightNumber</text>
+  <line x1="890" y1="385" x2="1138" y2="385" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="401" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">ScheduledArrival</text>
+  <line x1="890" y1="408" x2="1138" y2="408" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="424" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">ActualArrival</text>
+  <line x1="890" y1="431" x2="1138" y2="431" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="447" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">ScheduledDeparture</text>
+  <line x1="890" y1="454" x2="1138" y2="454" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="470" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">ActualDeparture</text>
+  <line x1="890" y1="477" x2="1138" y2="477" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="493" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">FlightCategory</text>
+  <line x1="890" y1="500" x2="1138" y2="500" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="516" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Status</text>
+  <rect x="890" y="565" width="248" height="283" fill="#ffffff" stroke="#5b84b1" stroke-width="1.5"/>
+  <rect x="890" y="565" width="248" height="30" fill="#dae8fc" stroke="#5b84b1" stroke-width="1.5"/>
+  <text x="1014.0" y="585" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">ServiceOrder</text>
+  <text x="898" y="611" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">Id (PK)</text>
+  <line x1="890" y1="618" x2="1138" y2="618" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="634" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">TurnaroundId (FK)</text>
+  <line x1="890" y1="641" x2="1138" y2="641" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="657" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">ServiceTypeId (FK)</text>
+  <line x1="890" y1="664" x2="1138" y2="664" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="680" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">DispatcherId (FK)</text>
+  <line x1="890" y1="687" x2="1138" y2="687" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="703" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">PlannedStart</text>
+  <line x1="890" y1="710" x2="1138" y2="710" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="726" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">PlannedEnd</text>
+  <line x1="890" y1="733" x2="1138" y2="733" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="749" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">ActualStart</text>
+  <line x1="890" y1="756" x2="1138" y2="756" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="772" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">ActualEnd</text>
+  <line x1="890" y1="779" x2="1138" y2="779" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="795" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Quantity</text>
+  <line x1="890" y1="802" x2="1138" y2="802" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="818" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Status</text>
+  <line x1="890" y1="825" x2="1138" y2="825" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="841" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Notes</text>
+  <rect x="890" y="945" width="248" height="168" fill="#ffffff" stroke="#5b84b1" stroke-width="1.5"/>
+  <rect x="890" y="945" width="248" height="30" fill="#dae8fc" stroke="#5b84b1" stroke-width="1.5"/>
+  <text x="1014.0" y="965" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">EquipmentAssignment</text>
+  <text x="898" y="991" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">Id (PK)</text>
+  <line x1="890" y1="998" x2="1138" y2="998" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="1014" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">ServiceOrderId (FK)</text>
+  <line x1="890" y1="1021" x2="1138" y2="1021" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="1037" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">EquipmentId (FK)</text>
+  <line x1="890" y1="1044" x2="1138" y2="1044" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="1060" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">AssignedFrom</text>
+  <line x1="890" y1="1067" x2="1138" y2="1067" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="1083" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">AssignedTo</text>
+  <line x1="890" y1="1090" x2="1138" y2="1090" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="1106" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">EngineHoursUsed</text>
+  <rect x="890" y="1160" width="248" height="191" fill="#ffffff" stroke="#5b84b1" stroke-width="1.5"/>
+  <rect x="890" y="1160" width="248" height="30" fill="#dae8fc" stroke="#5b84b1" stroke-width="1.5"/>
+  <text x="1014.0" y="1180" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">EquipmentInspection</text>
+  <text x="898" y="1206" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">Id (PK)</text>
+  <line x1="890" y1="1213" x2="1138" y2="1213" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="1229" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">EquipmentId (FK)</text>
+  <line x1="890" y1="1236" x2="1138" y2="1236" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="1252" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">InspectorId (FK)</text>
+  <line x1="890" y1="1259" x2="1138" y2="1259" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="1275" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">InspectionDate</text>
+  <line x1="890" y1="1282" x2="1138" y2="1282" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="1298" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">ValidUntil</text>
+  <line x1="890" y1="1305" x2="1138" y2="1305" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="1321" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Result</text>
+  <line x1="890" y1="1328" x2="1138" y2="1328" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="1344" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Notes</text>
+  <rect x="890" y="1390" width="248" height="168" fill="#ffffff" stroke="#5b84b1" stroke-width="1.5"/>
+  <rect x="890" y="1390" width="248" height="30" fill="#dae8fc" stroke="#5b84b1" stroke-width="1.5"/>
+  <text x="1014.0" y="1410" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">CrewAssignment</text>
+  <text x="898" y="1436" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">Id (PK)</text>
+  <line x1="890" y1="1443" x2="1138" y2="1443" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="1459" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">ServiceOrderId (FK)</text>
+  <line x1="890" y1="1466" x2="1138" y2="1466" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="1482" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">EmployeeId (FK)</text>
+  <line x1="890" y1="1489" x2="1138" y2="1489" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="1505" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">AssignmentRole</text>
+  <line x1="890" y1="1512" x2="1138" y2="1512" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="1528" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">StartedAt</text>
+  <line x1="890" y1="1535" x2="1138" y2="1535" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="898" y="1551" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">FinishedAt</text>
+  <rect x="1365" y="40" width="248" height="237" fill="#ffffff" stroke="#5b84b1" stroke-width="1.5"/>
+  <rect x="1365" y="40" width="248" height="30" fill="#dae8fc" stroke="#5b84b1" stroke-width="1.5"/>
+  <text x="1489.0" y="60" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">Invoice</text>
+  <text x="1373" y="86" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">Id (PK)</text>
+  <line x1="1365" y1="93" x2="1613" y2="93" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="1373" y="109" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">ContractId (FK)</text>
+  <line x1="1365" y1="116" x2="1613" y2="116" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="1373" y="132" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">IssuedById (FK)</text>
+  <line x1="1365" y1="139" x2="1613" y2="139" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="1373" y="155" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">InvoiceNumber</text>
+  <line x1="1365" y1="162" x2="1613" y2="162" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="1373" y="178" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">IssueDate</text>
+  <line x1="1365" y1="185" x2="1613" y2="185" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="1373" y="201" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">DueDate</text>
+  <line x1="1365" y1="208" x2="1613" y2="208" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="1373" y="224" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">TotalAmount</text>
+  <line x1="1365" y1="231" x2="1613" y2="231" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="1373" y="247" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Currency</text>
+  <line x1="1365" y1="254" x2="1613" y2="254" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="1373" y="270" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Status</text>
+  <rect x="1365" y="410" width="248" height="191" fill="#ffffff" stroke="#5b84b1" stroke-width="1.5"/>
+  <rect x="1365" y="410" width="248" height="30" fill="#dae8fc" stroke="#5b84b1" stroke-width="1.5"/>
+  <text x="1489.0" y="430" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">InvoiceLine</text>
+  <text x="1373" y="456" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">Id (PK)</text>
+  <line x1="1365" y1="463" x2="1613" y2="463" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="1373" y="479" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">InvoiceId (FK)</text>
+  <line x1="1365" y1="486" x2="1613" y2="486" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="1373" y="502" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">ServiceOrderId (FK)</text>
+  <line x1="1365" y1="509" x2="1613" y2="509" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="1373" y="525" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">TariffId (FK)</text>
+  <line x1="1365" y1="532" x2="1613" y2="532" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="1373" y="548" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Quantity</text>
+  <line x1="1365" y1="555" x2="1613" y2="555" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="1373" y="571" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">AppliedUnitPrice</text>
+  <line x1="1365" y1="578" x2="1613" y2="578" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="1373" y="594" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">LineAmount</text>
+  <rect x="1365" y="725" width="248" height="122" fill="#ffffff" stroke="#5b84b1" stroke-width="1.5"/>
+  <rect x="1365" y="725" width="248" height="30" fill="#dae8fc" stroke="#5b84b1" stroke-width="1.5"/>
+  <text x="1489.0" y="745" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">DelayCode</text>
+  <text x="1373" y="771" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">Id (PK)</text>
+  <line x1="1365" y1="778" x2="1613" y2="778" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="1373" y="794" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">IataCode</text>
+  <line x1="1365" y1="801" x2="1613" y2="801" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="1373" y="817" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Name</text>
+  <line x1="1365" y1="824" x2="1613" y2="824" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="1373" y="840" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">DefaultResponsibleParty</text>
+  <rect x="1365" y="910" width="248" height="237" fill="#ffffff" stroke="#5b84b1" stroke-width="1.5"/>
+  <rect x="1365" y="910" width="248" height="30" fill="#dae8fc" stroke="#5b84b1" stroke-width="1.5"/>
+  <text x="1489.0" y="930" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">DelayIncident</text>
+  <text x="1373" y="956" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">Id (PK)</text>
+  <line x1="1365" y1="963" x2="1613" y2="963" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="1373" y="979" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">TurnaroundId (FK)</text>
+  <line x1="1365" y1="986" x2="1613" y2="986" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="1373" y="1002" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">ServiceOrderId (FK)</text>
+  <line x1="1365" y1="1009" x2="1613" y2="1009" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="1373" y="1025" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">DelayCodeId (FK)</text>
+  <line x1="1365" y1="1032" x2="1613" y2="1032" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="1373" y="1048" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1a1a1a">ReportedById (FK)</text>
+  <line x1="1365" y1="1055" x2="1613" y2="1055" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="1373" y="1071" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">DelayMinutes</text>
+  <line x1="1365" y1="1078" x2="1613" y2="1078" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="1373" y="1094" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">ResponsibleParty</text>
+  <line x1="1365" y1="1101" x2="1613" y2="1101" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="1373" y="1117" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">ReportedAt</text>
+  <line x1="1365" y1="1124" x2="1613" y2="1124" stroke="#c8d6e5" stroke-width="0.9"/>
+  <text x="1373" y="1140" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1a1a1a">Description</text>
+  <rect x="802.6" y="661.0" width="50.8" height="15" rx="2" fill="#ffffff" stroke="#d0d7de" stroke-width="0.7"/>
+  <text x="828" y="672" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#1a1a1a">формує</text>
+  <rect x="794.4" y="1234.0" width="71.2" height="15" rx="2" fill="#ffffff" stroke="#d0d7de" stroke-width="0.7"/>
+  <text x="830" y="1245" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#1a1a1a">перевіряє</text>
+  <rect x="807.2" y="1457.0" width="57.6" height="15" rx="2" fill="#ffffff" stroke="#d0d7de" stroke-width="0.7"/>
+  <text x="836" y="1468" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#1a1a1a">виконує</text>
+  <rect x="1602.4" y="97.0" width="71.2" height="15" rx="2" fill="#ffffff" stroke="#d0d7de" stroke-width="0.7"/>
+  <text x="1638" y="108" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#1a1a1a">виставляє</text>
+  <rect x="1290.6" y="1025.0" width="50.8" height="15" rx="2" fill="#ffffff" stroke="#d0d7de" stroke-width="0.7"/>
+  <text x="1316" y="1036" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#1a1a1a">фіксує</text>
+</svg>
