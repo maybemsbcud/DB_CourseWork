@@ -1,17 +1,17 @@
 # Журнал прогресу курсової роботи (Checkpoint Log)
 
-> Цей файл оновлюється кожні ~10 хвилин та після кожної пройденої фази разом із комітом і пушем у `git@github-old:maybemsbcud/DB_CourseWork.git`.
-
-## Checkpoint #6 — 2026-12-11 00:22 (Фаза 10 зібрана: повна записка `coursework_full.docx` + 10-слайдова презентація + Q&A; триває фінальна верифікація)
-- **Активна фаза:** Фінальне тестування (`tester` `flash` — `tests/test_phase_10_docs.py`) та Staff-аудит (`reviewer` `pro`) Фази 10.
-- **Що завершено на цей момент:**
-  - Уся БД-частина (Фази 2–9): **49/49 автотестів PASS**, `reviewer`: `VERDICT: APPROVE`.
-  - Текстові розділи записки за ДСТУ 3008:2015 / ДСТУ 8302:2015 (0 порушень):
-    - `docs/00_intro_and_analogs.md` (Вступ, 1.2 Аналіз `INFORM GroundStar` / `SITA Airport Management` / `Amadeus AODB`, Висновки 1, Розділ 2);
-    - `docs/02_domain_description.md` (точковий патч `[1]`–`[3]`);
-    - `docs/05_implementation_and_roles.md` (Розділ 5 із `db_schema.png` і 126 534 рядками + Розділ 6 по 5 ролях);
-    - `docs/06_sql_work_and_optimization.md` (Розділ 7: 22 запити, 11 функцій/процедур, 9 тригерів, 4 представлення, 9 індексів + `EXPLAIN ANALYZE`, 49/49 тестів);
-    - `docs/07_conclusions_and_refs.md` (Загальні висновки + 12 реальних джерел `[1]`–`[12]`, 0 висячих посилань).
-  - Повна пояснювальна записка: `scripts/build_full_docx.py` → `docs/coursework_full.docx` (**2.08 МБ**, 835 абзаців, 85 таблиць, Додатки А, Б, В, вбудований аудит ДСТУ: **PASS**).
-  - Матеріали захисту: `presentation/defense_slides.md` (10 слайдів, 4 хв 20 с), `presentation/qa_cheatsheet.md` (14 питань + 5 перевірених на БД живих SQL-правок), `scripts/build_pptx.py` → `presentation/defense_presentation.pptx` (1.89 МБ, 10 слайдів, вбудовані діаграми та Speaker Notes).
-- **Наступний крок:** отримати `PASS` від `tester` по Фазі 10 та `APPROVE` від `reviewer` (`pro`), вимкнути 10-хвилинний таймер і передати готовий результат студенту.
+## FINAL — 2026-12-11 00:27 (УСІ ФАЗИ 0–10 ЗАВЕРШЕНО, ПРОТЕСТОВАНО ТА СХВАЛЕНО!)
+- **Статус проєкту:** ✅ **COMPLETE — готово до здачі та захисту**
+- **Результати автоматизованого тестування (`54/54 PASS`, `0 failed`, `0 skipped`):**
+  - `tests/test_phases_2_5.py`: **29/29 PASS** (PostgreSQL 16 Docker, `btree_gist`, 24 таблиці, 30 FK, 25 послідовностей, 5 `EXCLUDE USING gist`, `GENERATED ALWAYS`, 5 системних ролей).
+  - `tests/test_phases_6_7.py`: **13/13 PASS** (126 534 рядки, обидва порядки `03→04` та `04→03`, 9 тригерів, 6 функцій, 5 процедур, 4 представлення, ізоляція ролей).
+  - `tests/test_phases_8_9.py`: **7/7 PASS** (P0/P2 регресія, 22 аналітичні запити `Q01`–`Q22`, 9 вторинних індексів, чесний `EXPLAIN (ANALYZE, BUFFERS)` бенчмарк `1.41x–13.35x`, знімок результатів).
+  - `tests/test_phase_10_docs.py`: **5/5 PASS** (повний ДСТУ-аудит `docs/coursework_full.docx`, аудит 10-слайдової `presentation/defense_presentation.pptx`, перевірка 5 живих SQL-правок із `presentation/qa_cheatsheet.md` на живому PostgreSQL 16).
+- **Staff Code Review (`reviewer` `pro`):** **`VERDICT: APPROVE`** на всі фази (2–5, 6–7, 8–9, 10) + застосовано фінальні P2-полірування (`pg_sequences` у Розділі 5, підводка `7.2`, роль `billing_manager` у питанні #14 `qa_cheatsheet.md`).
+- **Локальні бінарні артефакти (не комітяться в Git згідно з `.gitignore`, перезбираються однією командою):**
+  - `docs/coursework_part1.docx` (Частина 1: титулка + Розд. 1.1 + Розд. 3)
+  - `docs/coursework_full.docx` (Повна пояснювальна записка за ДСТУ 3008:2015 / ДСТУ 8302:2015 + Додатки А–В, ~2.08 МБ)
+  - `presentation/defense_presentation.pptx` (10 слайдів, 16:9, діаграми + таблиця бенчмарку + Speaker Notes 4 хв 20 с, ~1.89 МБ)
+- **Ручні кроки студента перед друком / захистом:**
+  1. Відкрити `docs/coursework_full.docx` у Word/LibreOffice, дозволити оновлення полів (`ЗМІСТ` — права кнопка → Оновити поле), вписати своє по батькові та ПІБ/посаду керівника на титульній сторінці й листі завдання.
+  2. Переглянути `presentation/defense_presentation.pptx` і `presentation/qa_cheatsheet.md` перед виступом.
