@@ -103,11 +103,7 @@ echo "Крок 4 завершено за $(( $(date +%s) - T4 )) с."
 T5="$(date +%s)"
 log_step "5. Знімок результатів (scripts/capture_query_results.py) та перевірка Фаз 8–9"
 python3 scripts/capture_query_results.py
-if [[ -f "tests/test_phases_8_9.py" ]]; then
-    python3 tests/test_phases_8_9.py
-else
-    echo "Примітка: tests/test_phases_8_9.py ще не створено — крок тестування пропущено."
-fi
+python3 tests/test_phases_8_9.py
 echo "Крок 5 завершено за $(( $(date +%s) - T5 )) с."
 
 # 6. Підсумковий контроль стану БД

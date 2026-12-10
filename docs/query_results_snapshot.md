@@ -1,6 +1,6 @@
 # Знімок результатів запитів, функцій, представлень та процедур (Фаза 9)
 
-**Згенеровано:** `2026-12-10 22:11:47 UTC`  
+**Згенеровано:** `2026-12-10 22:16:06 UTC`  
 **БД:** `airport_ground_handling` (`PostgreSQL 16`)  
 **Примітка:** У таблицях показано перші до 10 рядків; `row_count` відображає точну кількість рядків результату. Виклики процедур виконано в атомарній транзакції з `ROLLBACK` без зміни еталонних 126 534 рядків.
 
@@ -150,7 +150,7 @@
 ### Q07: Працівники з навантаженням вище середнього за посадою
 
 - **Бізнес-правила:** БП-7, БП-8, БП-9
-- **Опис:** Перелік перонного персоналу, чия кількість призначень у IV кварталі 2026 року перевищує середній показник по відповідній посаді (корельований підзапит у WHERE).
+- **Опис:** Перелік перонного персоналу, чия кількість призначень у IV кварталі 2026 року перевищує середній показник по відповідній посаді (корельований підзапит у HAVING).
 - **Кількість рядків (`row_count`):** `18`
 
 | employee_id | personnel_number | full_name | position | permit_category | assigned_roles | q4_assignments_count |
@@ -526,16 +526,16 @@
 
 | equipment_id | inventory_number | equipment_type_name | assignments_count | total_assigned_hours | total_engine_hours | utilization_pct |
 | --- | --- | --- | --- | --- | --- | --- |
-| 55 | GSE-07-055 | Fuel Hydrant Dispenser / Bowse | 0 | 336.00 | 0.00 | 100.00 |
-| 56 | GSE-08-056 | De-icing / Anti-icing Truck | 0 | 336.00 | 0.00 | 100.00 |
-| 57 | GSE-01-057 | Baggage Tractor | 0 | 336.00 | 0.00 | 100.00 |
-| 58 | GSE-02-058 | Belt Loader | 0 | 336.00 | 0.00 | 100.00 |
-| 59 | GSE-03-059 | Passenger Stairs | 0 | 336.00 | 0.00 | 100.00 |
-| 60 | GSE-05-060 | Aircraft Pushback Tractor | 0 | 336.00 | 0.00 | 100.00 |
 | 51 | GSE-03-051 | Passenger Stairs | 9 | 4.85 | 4.12 | 1.44 |
 | 27 | GSE-03-027 | Passenger Stairs | 9 | 4.70 | 3.99 | 1.40 |
 | 11 | GSE-03-011 | Passenger Stairs | 9 | 4.58 | 3.89 | 1.36 |
 | 12 | GSE-04-012 | Ground Power Unit (GPU) | 8 | 4.58 | 3.91 | 1.36 |
+| 44 | GSE-04-044 | Ground Power Unit (GPU) | 7 | 4.50 | 3.82 | 1.34 |
+| 20 | GSE-04-020 | Ground Power Unit (GPU) | 7 | 4.40 | 3.73 | 1.31 |
+| 28 | GSE-04-028 | Ground Power Unit (GPU) | 7 | 4.32 | 3.67 | 1.28 |
+| 19 | GSE-03-019 | Passenger Stairs | 8 | 4.28 | 3.64 | 1.27 |
+| 4 | GSE-04-004 | Ground Power Unit (GPU) | 7 | 4.25 | 3.61 | 1.26 |
+| 35 | GSE-03-035 | Passenger Stairs | 9 | 4.05 | 3.45 | 1.21 |
 
 ---
 
@@ -615,10 +615,10 @@
 
 | step_no | procedure_name | returned_values | db_verification |
 | --- | --- | --- | --- |
-| 1 | sp_schedule_turnaround | p_turnaround_id=6001 | flight_turnaround створено (aircraft_id=1) |
-| 2 | sp_create_service_order_with_resources | p_service_order_id=30799 | service_order + crew_assignment(emp=20) + equipment_assignment(eq=1) |
-| 3 | sp_complete_service_order | p_service_order_id=30799 | status=Completed, engine_hours=0.45 |
-| 4 | sp_register_delay_incident | p_incident_id=1801 | auto responsible_party=Airline |
-| 5 | sp_generate_invoice_for_contract | p_invoice_id=399 | contract_id=13, lines=97, total_amount=46226.29 |
+| 1 | sp_schedule_turnaround | p_turnaround_id=6003 | flight_turnaround створено (aircraft_id=1) |
+| 2 | sp_create_service_order_with_resources | p_service_order_id=30801 | service_order + crew_assignment(emp=20) + equipment_assignment(eq=1) |
+| 3 | sp_complete_service_order | p_service_order_id=30801 | status=Completed, engine_hours=0.45 |
+| 4 | sp_register_delay_incident | p_incident_id=1802 | auto responsible_party=Airline |
+| 5 | sp_generate_invoice_for_contract | p_invoice_id=401 | contract_id=13, lines=97, total_amount=46226.29 |
 
 - **Перевірка відкату (`ROLLBACK`):** у `flight_turnaround` після завершення транзакції залишилось `6000` рядків.

@@ -294,12 +294,12 @@ BEGIN
                         0,
                         EXTRACT(EPOCH FROM (LEAST(ea.assigned_to, p_date_to) - GREATEST(ea.assigned_from, p_date_from))) / 3600.0
                     )
-                ),
+                ) FILTER (WHERE ea.id IS NOT NULL),
                 0
             ),
             2
         )::NUMERIC(10,2) AS total_assigned_hours,
-        ROUND(COALESCE(SUM(ea.engine_hours_used), 0), 2)::NUMERIC(10,2) AS total_engine_hours,
+        ROUND(COALESCE(SUM(ea.engine_hours_used) FILTER (WHERE ea.id IS NOT NULL), 0), 2)::NUMERIC(10,2) AS total_engine_hours,
         ROUND(
             LEAST(
                 100.00,
@@ -310,7 +310,7 @@ BEGIN
                                 0,
                                 EXTRACT(EPOCH FROM (LEAST(ea.assigned_to, p_date_to) - GREATEST(ea.assigned_from, p_date_from))) / 3600.0
                             )
-                        ),
+                        ) FILTER (WHERE ea.id IS NOT NULL),
                         0
                     ) / v_period_hours
                 ) * 100.0

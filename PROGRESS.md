@@ -2,18 +2,15 @@
 
 > Цей файл оновлюється кожні ~10 хвилин та після кожної пройденої фази разом із комітом і пушем у `git@github-old:maybemsbcud/DB_CourseWork.git`.
 
-## Checkpoint #4 — 2026-12-11 00:12 (Фази 8–9 реалізовано; триває фінальний звіт `tester`)
-- **Активна фаза:** Завершення тестування Фаз 8–9 (`tester` `flash` прогнав `tests/test_phases_8_9.py` і `./scripts/run_full_pipeline.sh`).
-- **Що завершено на цей момент:**
-  - Фази 6–7 отримали **`VERDICT: APPROVE`** від `reviewer` (`pro`), внесено обидва P2-покращення (`04_triggers.sql`: скасування візиту на стоянці в ремонті; `05_functions_procedures.sql`: перевірка валюти тарифу в `sp_generate_invoice_for_contract`).
-  - Фаза 8:
-    - `sql/07_queries.sql`: **22 аналітичні `SELECT`-запити** (`Q01`–`Q22`, усі ≥2 таблиць, 7 підзапитів, CTE, віконні функції `RANK`/`DENSE_RANK`/`SUM OVER`/`LAG`), усі повертають непусті результати.
-    - `sql/08_indexes_optimization.sql`: **9 вторинних індексів** (часткові покривні, складені покривні, FK-покривні, функціональний; разом 58 індексів у `pg_indexes`).
-    - `scripts/benchmark_optimization.py` → `docs/optimization_report.md` та `data/benchmark_results.json`: реальне прискорення `Q03` **13.04×** (`−88.3%` I/O), `Q16` **6.35×** (`−55.2%`), `Q11` **2.91×** (`−93.2%`), `Q04` **2.01×** (`−74.5%`), `Q08` **1.40×** (`−42.9%`).
-  - Фаза 9:
-    - `scripts/capture_query_results.py` → `docs/query_results_snapshot.md` (знімок результатів усіх 22 запитів, 6 функцій, 4 представлень та rolled-back 5 процедур).
-    - `scripts/run_full_pipeline.sh` — повне розгортання БД з нуля та прогін усіх 3 тест-сьютів однією командою.
-- **Чому комітимо зараз:** 10-хвилинний чекпоінт (iteration 4); усі SQL/Python/Bash артефакти Фаз 8–9 та звіти бенчмарку вже готові й зберігаються в `origin main`.
-- **Наступний крок:**
-  1. Отримати фінальний `VERDICT: PASS` від `tester`, закомітити `tests/test_phases_8_9.py`, провести Staff-аудит `reviewer` (`pro`) для Фаз 8–9.
-  2. Перейти до **Фази 10** (повна пояснювальна записка `docs/coursework_full.docx` за ДСТУ 3008:2015 + ДСТУ 8302:2015 + презентація захисту ≤10 слайдів та шпаргалка Q&A).
+## Checkpoint #5 — 2026-12-11 00:18 (Фази 8–9 ЗАВЕРШЕНО та APPROVE; активна Фаза 10)
+- **Активна фаза:** Фаза 10 (Повна пояснювальна записка `docs/coursework_full.docx` за ДСТУ 3008:2015 / ДСТУ 8302:2015 + презентація захисту ≤ 10 слайдів + шпаргалка Q&A).
+- **Що завершено й схвалено (Фази 8–9 — `tester`: 49/49 PASS, `reviewer`: `VERDICT: APPROVE`):**
+  - Виправлено `P0`-баг у `fn_equipment_utilization_rate` (`FILTER (WHERE ea.id IS NOT NULL)` — усунуто хибні `336.00` год / `100.00%` для 6 неробочих одиниць техніки), додано регресійний тест у `tests/test_phases_8_9.py` (7/7 PASS; сумарно 29 + 13 + 7 = **49/49 PASS**).
+  - Внесено P2-уточнення (`Q07` коментар `у HAVING`, безумовний запуск `test_phases_8_9.py` у `run_full_pipeline.sh`), перегенеровано `docs/query_results_snapshot.md`.
+  - Уся БД-частина курсової роботи (**Фази 2–9**) повністю завершена, протестована та схвалена.
+- **Що відбувається зараз (і чому):**
+  - За `SPEC` Фази 10 від `architect` (`pro`) паралельно працюють 3 `writer` (`flash`):
+    1. `docs/00_intro_and_analogs.md`, `docs/05_implementation_and_roles.md`, `docs/07_conclusions_and_refs.md` + `[1]`–`[3]` у `docs/02_domain_description.md`;
+    2. `docs/06_sql_work_and_optimization.md` (Розділ 7);
+    3. `presentation/defense_slides.md`, `presentation/qa_cheatsheet.md`, `scripts/build_pptx.py` → `presentation/defense_presentation.pptx`, `scripts/build_full_docx.py`.
+- **Наступний крок:** зібрати `docs/coursework_full.docx`, прогнати `tester` (автоаудит ДСТУ + презентації + регресія) та фінальний `reviewer` (`pro`), зробити фінальний коміт і push.
