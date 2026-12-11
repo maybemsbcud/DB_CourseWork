@@ -224,12 +224,12 @@ def render_markdown_report(
     generated_at: str,
 ) -> str:
     """Формує docs/optimization_report.md зі зведеною таблицею та планами До/Після."""
+    _ = generated_at
     lines: list[str] = [
         "# Звіт про оптимізацію продуктивності запитів (Фаза 8)",
         "",
-        f"**Згенеровано:** `{generated_at}`  ",
-        "**СКБД:** PostgreSQL 16 (`EXPLAIN (ANALYZE, BUFFERS)`, медіана з 3 вимірів після 1 warm-up прогону)  ",
-        "**Методика:** Етап «До» — без 9 вторинних індексів + `VACUUM ANALYZE`; Етап «Після» — із 9 індексами з `sql/08_indexes_optimization.sql` + `VACUUM ANALYZE`.",
+        "СКБД: PostgreSQL 16 (EXPLAIN (ANALYZE, BUFFERS), медіана з 3 вимірів після 1 warm-up прогону)  ",
+        "Методика: Етап «До» – без 9 вторинних індексів + VACUUM ANALYZE; Етап «Після» – із 9 індексами з sql/08_indexes_optimization.sql + VACUUM ANALYZE.",
         "",
         "## Зведена таблиця порівняння «До / Після»",
         "",
@@ -248,14 +248,14 @@ def render_markdown_report(
         b_scans = ", ".join(b_prior[:2]) if b_prior else "-"
         a_scans = ", ".join(a_prior[:2]) if a_prior else "-"
         lines.append(
-            f"| **{code}** | `{b_scans}` | `{a_scans}` | "
+            f"| {code} | {b_scans} | {a_scans} | "
             f"{b['median_execution_time_ms']:.3f} | {a['median_execution_time_ms']:.3f} | "  # type: ignore[index]
-            f"**{item['speedup_x']:.2f}x** | "
+            f"{item['speedup_x']:.2f}x | "
             f"{b['median_shared_buffers_total']:,} | {a['median_shared_buffers_total']:,} | "  # type: ignore[index]
-            f"**{item['buffer_reduction_pct']:.1f}%** |"
+            f"{item['buffer_reduction_pct']:.1f}% |"
         )
 
-    lines.extend(["", "## Детальні плани виконання `EXPLAIN (ANALYZE, BUFFERS)`", ""])
+    lines.extend(["", "## Детальні плани виконання EXPLAIN (ANALYZE, BUFFERS)", ""])
 
     for item in results:
         code = item["code"]
@@ -264,9 +264,9 @@ def render_markdown_report(
         lines.extend([
             f"### {code}: {item['purpose']}",
             "",
-            f"- **Бізнес-правила:** {item['rules'] or '—'}",
-            f"- **Прискорення:** `{item['speedup_x']:.2f}x` (`{b['median_execution_time_ms']:.3f} мс` → `{a['median_execution_time_ms']:.3f} мс`)",  # type: ignore[index]
-            f"- **Зменшення буферів:** `{item['buffer_reduction_pct']:.1f}%` (`{b['median_shared_buffers_total']:,}` → `{a['median_shared_buffers_total']:,}` блоків)",  # type: ignore[index]
+            f"- Бізнес-правила: {item['rules'] or '–'}",
+            f"- Прискорення: {item['speedup_x']:.2f}x ({b['median_execution_time_ms']:.3f} мс → {a['median_execution_time_ms']:.3f} мс)",  # type: ignore[index]
+            f"- Зменшення буферів: {item['buffer_reduction_pct']:.1f}% ({b['median_shared_buffers_total']:,} → {a['median_shared_buffers_total']:,} блоків)",  # type: ignore[index]
             "",
             "#### План ДО оптимізації",
             "```text",

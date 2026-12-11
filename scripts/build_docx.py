@@ -1,26 +1,44 @@
 #!/usr/bin/env python3
 """
-Генератор фінального Word-документа (coursework/coursework_part1.docx)
-за ДСТУ 3008:2015 та методичкою КПІ (усі зауваження аудиту виправлено):
+Генератор першої частини пояснювальної записки (docs/coursework_part1.docx)
+за ДСТУ 3008:2015 та методичкою КПІ (сувора безколірність, без заливок та зайвого жирного):
 - Титульний аркуш (1 сторінка, без перенесення ліній підкреслення)
-- Розділ 1.1 Опис предметного середовища (прямий шрифт без зайвого жирного, єдине тире –, Таблиця 1.1 з «Продовження таблиці 1.1»)
-- Розділ 3 Побудова ER-моделі (Таблиці 3.1 і 3.2 з «Продовження таблиці», без розриву слів; Рисунок 3.1 на альбомній сторінці з прямим підписом на тій самій сторінці; Таблиця 3.3 без розриву слів)
+- Розділ 1.1 Опис предметного середовища (прямий шрифт без жирного у прозі/таблицях, єдине тире –)
+- Розділ 3 Побудова ER-моделі (Таблиці 3.1–3.3, Рисунок 3.1 на альбомній сторінці)
+- Вбудований пост-генераційний аудит ДСТУ 3008:2015
 """
+
+from __future__ import annotations
 
 import os
 import re
+import zipfile
+from pathlib import Path
+
 from docx import Document
-from docx.shared import Pt, Cm, Mm, RGBColor
+from docx.enum.section import WD_ORIENT, WD_SECTION
+from docx.enum.table import WD_ALIGN_VERTICAL, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.enum.table import WD_TABLE_ALIGNMENT, WD_ALIGN_VERTICAL
-from docx.enum.section import WD_SECTION, WD_ORIENT
 from docx.oxml import OxmlElement, parse_xml
-from docx.oxml.ns import qn, nsdecls
+from docx.oxml.ns import nsdecls, qn
+from docx.shared import Cm, Mm, Pt, RGBColor
 
 
-def set_cell_shading(cell, fill_hex):
-    shading = parse_xml(f'<w:shd {nsdecls("w")} w:fill="{fill_hex}"/>')
-    cell._tc.get_or_add_tcPr().append(shading)
+def set_run_font(run, font_name: str = "Times New Roman", size_pt: float = 14.0,
+                 bold: bool = False, italic: bool = False, underline: bool = False) -> None:
+    run.font.name = font_name
+    run.font.size = Pt(size_pt)
+    run.bold = bold
+    run.italic = italic
+    run.underline = underline
+    run.font.color.rgb = RGBColor(0, 0, 0)
+    rPr = run._r.get_or_add_rPr()
+    rFonts = rPr.find(qn("w:rFonts"))
+    if rFonts is None:
+        rFonts = OxmlElement("w:rFonts")
+        rPr.insert(0, rFonts)
+    for attr in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
+        rFonts.set(qn(attr), font_name)
 
 
 def set_cell_margins(cell, top=50, bottom=50, left=80, right=80):
@@ -44,7 +62,7 @@ def set_table_borders(table, color="000000", sz="4"):
         f'<w:right w:val="single" w:sz="{sz}" w:space="0" w:color="{color}"/>'
         f'<w:insideH w:val="single" w:sz="{sz}" w:space="0" w:color="{color}"/>'
         f'<w:insideV w:val="single" w:sz="{sz}" w:space="0" w:color="{color}"/>'
-        f'</w:tblBorders>'
+        f"</w:tblBorders>"
     )
     tblPr.append(borders)
 
@@ -59,7 +77,7 @@ def remove_table_borders(table):
         f'<w:right w:val="none" w:sz="0" w:space="0" w:color="auto"/>'
         f'<w:insideH w:val="none" w:sz="0" w:space="0" w:color="auto"/>'
         f'<w:insideV w:val="none" w:sz="0" w:space="0" w:color="auto"/>'
-        f'</w:tblBorders>'
+        f"</w:tblBorders>"
     )
     tblPr.append(borders)
 
@@ -87,8 +105,7 @@ def add_page_number_to_header(section, suppress_first=False):
 
     for fld_type, instr in [("begin", None), (None, "PAGE"), ("separate", None), ("end", None)]:
         run = p.add_run()
-        run.font.name = "Times New Roman"
-        run.font.size = Pt(14)
+        set_run_font(run, "Times New Roman", 14.0)
         if fld_type:
             fc = OxmlElement("w:fldChar")
             fc.set(qn("w:fldCharType"), fld_type)
@@ -101,24 +118,12 @@ def add_page_number_to_header(section, suppress_first=False):
 
 
 def add_formatted_runs(p, text, font_size=14, base_bold=False, base_italic=False):
-    """Парсить **bold** (для ключів PK/FK у табл. 3.1) та гарантовано видаляє всі зворотні апострофи `."""
-    clean_text = text.replace("`", "")
-    token_re = re.compile(r"(\*\*[^*]+\*\*)")
-    parts = token_re.split(clean_text)
-    for part in parts:
-        if not part:
-            continue
-        bold = base_bold
-        content = part
-        if part.startswith("**") and part.endswith("**"):
-            bold = True
-            content = part[2:-2]
-        r = p.add_run(content)
-        r.font.name = "Times New Roman"
-        r.font.size = Pt(font_size)
-        r.bold = bold
-        r.italic = base_italic
-        r.font.color.rgb = RGBColor(0, 0, 0)
+    """Очищує ** та ` і замінює — на –, рендерячи без напівжирного у прозі/таблицях."""
+    clean_text = text.replace("`", "").replace("**", "").replace("—", "–")
+    if not clean_text:
+        return
+    r = p.add_run(clean_text)
+    set_run_font(r, "Times New Roman", float(font_size), bold=base_bold, italic=base_italic)
 
 
 def add_body_paragraph(doc, text, indent=True, align=WD_ALIGN_PARAGRAPH.JUSTIFY, space_after=0, space_before=0):
@@ -129,12 +134,12 @@ def add_body_paragraph(doc, text, indent=True, align=WD_ALIGN_PARAGRAPH.JUSTIFY,
     pf.space_before = Pt(space_before)
     pf.space_after = Pt(space_after)
     pf.first_line_indent = Cm(1.25) if indent else Cm(0)
-    add_formatted_runs(p, text, font_size=14)
+    add_formatted_runs(p, text, font_size=14, base_bold=False)
     return p
 
 
 def add_chapter_heading(doc, text, page_break=True):
-    p = doc.add_paragraph()
+    p = doc.add_paragraph(style="Heading 1")
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     pf = p.paragraph_format
     pf.line_spacing = 1.5
@@ -143,16 +148,13 @@ def add_chapter_heading(doc, text, page_break=True):
     pf.first_line_indent = Cm(0)
     pf.page_break_before = page_break
     pf.keep_with_next = True
-    r = p.add_run(text.upper())
-    r.font.name = "Times New Roman"
-    r.font.size = Pt(14)
-    r.bold = True
-    r.font.color.rgb = RGBColor(0, 0, 0)
+    r = p.add_run(text.replace("`", "").replace("**", "").replace("—", "–").upper())
+    set_run_font(r, "Times New Roman", 14.0, bold=True)
     return p
 
 
 def add_sub_heading(doc, text):
-    p = doc.add_paragraph()
+    p = doc.add_paragraph(style="Heading 2")
     p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     pf = p.paragraph_format
     pf.line_spacing = 1.5
@@ -160,16 +162,13 @@ def add_sub_heading(doc, text):
     pf.space_after = Pt(6)
     pf.first_line_indent = Cm(1.25)
     pf.keep_with_next = True
-    r = p.add_run(text)
-    r.font.name = "Times New Roman"
-    r.font.size = Pt(14)
-    r.bold = True
-    r.font.color.rgb = RGBColor(0, 0, 0)
+    r = p.add_run(text.replace("`", "").replace("**", "").replace("—", "–"))
+    set_run_font(r, "Times New Roman", 14.0, bold=True)
     return p
 
 
 def add_sub_sub_heading(doc, text):
-    p = doc.add_paragraph()
+    p = doc.add_paragraph(style="Heading 3")
     p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     pf = p.paragraph_format
     pf.line_spacing = 1.5
@@ -177,12 +176,50 @@ def add_sub_sub_heading(doc, text):
     pf.space_after = Pt(4)
     pf.first_line_indent = Cm(1.25)
     pf.keep_with_next = True
-    r = p.add_run(text)
-    r.font.name = "Times New Roman"
-    r.font.size = Pt(14)
-    r.bold = True
-    r.font.color.rgb = RGBColor(0, 0, 0)
+    r = p.add_run(text.replace("`", "").replace("**", "").replace("—", "–"))
+    set_run_font(r, "Times New Roman", 14.0, bold=True)
     return p
+
+
+def configure_dstu_styles(doc):
+    normal = doc.styles["Normal"]
+    normal.font.name = "Times New Roman"
+    normal.font.size = Pt(14)
+    normal.font.color.rgb = RGBColor(0, 0, 0)
+    rPr_n = normal.element.get_or_add_rPr()
+    rFonts_n = rPr_n.find(qn("w:rFonts"))
+    if rFonts_n is None:
+        rFonts_n = OxmlElement("w:rFonts")
+        rPr_n.insert(0, rFonts_n)
+    for attr in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
+        rFonts_n.set(qn(attr), "Times New Roman")
+
+    for style_name, align, sb, sa, ind, pbb in (
+        ("Heading 1", WD_ALIGN_PARAGRAPH.CENTER, 0, 12, 0.0, True),
+        ("Heading 2", WD_ALIGN_PARAGRAPH.LEFT, 12, 6, 1.25, False),
+        ("Heading 3", WD_ALIGN_PARAGRAPH.LEFT, 8, 4, 1.25, False),
+    ):
+        st = doc.styles[style_name]
+        st.font.name = "Times New Roman"
+        st.font.size = Pt(14)
+        st.font.bold = True
+        st.font.italic = False
+        st.font.color.rgb = RGBColor(0, 0, 0)
+        rPr = st.element.get_or_add_rPr()
+        rFonts = rPr.find(qn("w:rFonts"))
+        if rFonts is None:
+            rFonts = OxmlElement("w:rFonts")
+            rPr.insert(0, rFonts)
+        for attr in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
+            rFonts.set(qn(attr), "Times New Roman")
+        pf = st.paragraph_format
+        pf.alignment = align
+        pf.line_spacing = 1.5
+        pf.space_before = Pt(sb)
+        pf.space_after = Pt(sa)
+        pf.first_line_indent = Cm(ind)
+        pf.page_break_before = pbb
+        pf.keep_with_next = True
 
 
 def add_title_page(doc):
@@ -196,11 +233,7 @@ def add_title_page(doc):
         pf.space_after = Pt(space_after)
         pf.first_line_indent = Cm(0)
         r = p.add_run(text)
-        r.font.name = "Times New Roman"
-        r.font.size = Pt(size)
-        r.bold = bold
-        r.underline = underline
-        r.font.color.rgb = RGBColor(0, 0, 0)
+        set_run_font(r, "Times New Roman", float(size), bold=bold, underline=underline)
         return p
 
     tp_line("НАЦІОНАЛЬНИЙ ТЕХНІЧНИЙ УНІВЕРСИТЕТ УКРАЇНИ", size=14)
@@ -219,12 +252,9 @@ def add_title_page(doc):
     p_disc.paragraph_format.line_spacing = 1.1
     p_disc.paragraph_format.space_after = Pt(0)
     r1 = p_disc.add_run("з дисципліни ")
-    r1.font.name = "Times New Roman"
-    r1.font.size = Pt(14)
+    set_run_font(r1, "Times New Roman", 14)
     r2 = p_disc.add_run("«Бази даних»")
-    r2.font.name = "Times New Roman"
-    r2.font.size = Pt(14)
-    r2.underline = True
+    set_run_font(r2, "Times New Roman", 14, underline=True)
     tp_line("(назва дисципліни)", size=10, space_after=12)
 
     p_topic = doc.add_paragraph()
@@ -232,13 +262,9 @@ def add_title_page(doc):
     p_topic.paragraph_format.line_spacing = 1.2
     p_topic.paragraph_format.space_after = Pt(18)
     r_lbl = p_topic.add_run("на тему: ")
-    r_lbl.font.name = "Times New Roman"
-    r_lbl.font.size = Pt(14)
+    set_run_font(r_lbl, "Times New Roman", 14)
     r_val = p_topic.add_run("База даних наземного обслуговування повітряних суден в аеропорту")
-    r_val.font.name = "Times New Roman"
-    r_val.font.size = Pt(14)
-    r_val.bold = True
-    r_val.underline = True
+    set_run_font(r_val, "Times New Roman", 14, bold=False, underline=True)
 
     # Правий блок: студент, керівник, оцінка
     t_info = doc.add_table(rows=1, cols=2)
@@ -258,10 +284,7 @@ def add_title_page(doc):
         p.paragraph_format.space_after = Pt(space_after)
         for txt, sz, u, b in parts:
             r = p.add_run(txt)
-            r.font.name = "Times New Roman"
-            r.font.size = Pt(sz)
-            r.underline = u
-            r.bold = b
+            set_run_font(r, "Times New Roman", float(sz), bold=False, underline=u)
 
     add_right_line([("Студента ", 13, False, False), (" 2 ", 13, True, False), (" курсу ", 13, False, False), (" ІП-56 ", 13, True, False), (" групи", 13, False, False)])
     add_right_line([("спеціальності ", 13, False, False), ("121 «Інженерія програмного забезпечення»", 13, True, False)])
@@ -292,31 +315,21 @@ def add_title_page(doc):
         p0 = row.cells[0].paragraphs[0]
         p0.paragraph_format.line_spacing = 1.05
         p0.paragraph_format.space_after = Pt(2)
-        r0 = p0.add_run("Члени комісії" if i == 0 else "")
-        r0.font.name = "Times New Roman"
-        r0.font.size = Pt(13)
+        set_run_font(p0.add_run("Члени комісії" if i == 0 else ""), "Times New Roman", 13)
 
         p1 = row.cells[1].paragraphs[0]
         p1.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p1.paragraph_format.line_spacing = 1.05
         p1.paragraph_format.space_after = Pt(2)
-        r1a = p1.add_run("______________\n")
-        r1a.font.name = "Times New Roman"
-        r1a.font.size = Pt(12)
-        r1b = p1.add_run("(підпис)")
-        r1b.font.name = "Times New Roman"
-        r1b.font.size = Pt(9)
+        set_run_font(p1.add_run("______________\n"), "Times New Roman", 12)
+        set_run_font(p1.add_run("(підпис)"), "Times New Roman", 9)
 
         p2 = row.cells[2].paragraphs[0]
         p2.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p2.paragraph_format.line_spacing = 1.05
         p2.paragraph_format.space_after = Pt(2)
-        r2a = p2.add_run("________________________\n")
-        r2a.font.name = "Times New Roman"
-        r2a.font.size = Pt(12)
-        r2b = p2.add_run("(вчене звання, науковий ступінь, прізвище та ініціали)")
-        r2b.font.name = "Times New Roman"
-        r2b.font.size = Pt(9)
+        set_run_font(p2.add_run("________________________\n"), "Times New Roman", 12)
+        set_run_font(p2.add_run("(вчене звання, науковий ступінь, прізвище та ініціали)"), "Times New Roman", 9)
 
     tp_line("Київ – 2026 рік", size=14, space_before=24)
 
@@ -335,14 +348,13 @@ def add_single_table(doc, headers, rows, col_widths_cm=None, font_size=10.5, cen
         if col_widths_cm:
             cell.width = Cm(col_widths_cm[j])
         cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
-        set_cell_shading(cell, "E8EEF5")
         set_cell_margins(cell, top=50, bottom=50, left=60, right=60)
         p = cell.paragraphs[0]
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.line_spacing = 1.05
         p.paragraph_format.space_before = Pt(0)
         p.paragraph_format.space_after = Pt(0)
-        add_formatted_runs(p, h_text, font_size=font_size, base_bold=True)
+        add_formatted_runs(p, h_text, font_size=font_size, base_bold=False)
 
     for r_vals in rows:
         row = tbl.add_row()
@@ -361,14 +373,14 @@ def add_single_table(doc, headers, rows, col_widths_cm=None, font_size=10.5, cen
             p.paragraph_format.line_spacing = 1.05
             p.paragraph_format.space_before = Pt(0)
             p.paragraph_format.space_after = Pt(0)
-            add_formatted_runs(p, val, font_size=font_size)
+            add_formatted_runs(p, val, font_size=font_size, base_bold=False)
     return tbl
 
 
 def add_dstu_table(doc, caption_text, table_num, headers, rows, cfg):
     """
-    Вставляє таблицю за ДСТУ 3008:2015.
-    Якщо задано chunk_sizes, розбиває таблицю по сторінках із написом «Продовження таблиці X.Y»!
+    Вставляє таблицю за ДСТУ 3008:2015 без заливок та жирного шрифту.
+    Якщо задано chunk_sizes, розбиває таблицю із написом «Продовження таблиці X.Y».
     """
     widths = cfg["widths"]
     font_size = cfg.get("font_size", 10.5)
@@ -376,7 +388,6 @@ def add_dstu_table(doc, caption_text, table_num, headers, rows, cfg):
     chunks = cfg.get("chunks")
     start_new_page = cfg.get("start_new_page", False)
 
-    # Перший підпис таблиці
     p_cap = doc.add_paragraph()
     p_cap.alignment = WD_ALIGN_PARAGRAPH.LEFT
     p_cap.paragraph_format.line_spacing = 1.5
@@ -385,7 +396,7 @@ def add_dstu_table(doc, caption_text, table_num, headers, rows, cfg):
     p_cap.paragraph_format.first_line_indent = Cm(1.25)
     p_cap.paragraph_format.page_break_before = start_new_page
     p_cap.paragraph_format.keep_with_next = True
-    add_formatted_runs(p_cap, caption_text, font_size=14)
+    add_formatted_runs(p_cap, caption_text, font_size=14, base_bold=False)
 
     if not chunks:
         add_single_table(doc, headers, rows, widths, font_size, center_cols)
@@ -405,12 +416,8 @@ def add_dstu_table(doc, caption_text, table_num, headers, rows, cfg):
                 p_cont.paragraph_format.first_line_indent = Cm(1.25)
                 p_cont.paragraph_format.page_break_before = True
                 p_cont.paragraph_format.keep_with_next = True
-                add_formatted_runs(p_cont, f"Продовження таблиці {table_num}", font_size=14)
+                add_formatted_runs(p_cont, f"Продовження таблиці {table_num}", font_size=14, base_bold=False)
             add_single_table(doc, headers, slice_rows, widths, font_size, center_cols)
-
-    p_after = doc.add_paragraph()
-    p_after.paragraph_format.space_before = Pt(0)
-    p_after.paragraph_format.space_after = Pt(6)
 
 
 def add_landscape_figure(doc, img_path, caption_text):
@@ -432,7 +439,6 @@ def add_landscape_figure(doc, img_path, caption_text):
     p_img.paragraph_format.first_line_indent = Cm(0)
     p_img.paragraph_format.keep_with_next = True
     run = p_img.add_run()
-    # Висота 15.6 см ідеально вміщує діаграму (1720x1700 -> ~15.8 см шириною) + підпис на 1 альбомній сторінці!
     run.add_picture(img_path, height=Cm(15.6))
 
     p_cap = doc.add_paragraph()
@@ -441,10 +447,8 @@ def add_landscape_figure(doc, img_path, caption_text):
     p_cap.paragraph_format.space_before = Pt(2)
     p_cap.paragraph_format.space_after = Pt(0)
     p_cap.paragraph_format.first_line_indent = Cm(0)
-    # За ДСТУ 3008:2015 підпис рисунка прямим шрифтом (не курсивом!), по центру, без крапки в кінці
-    add_formatted_runs(p_cap, caption_text, font_size=13, base_italic=False)
+    add_formatted_runs(p_cap, caption_text, font_size=13, base_bold=False, base_italic=False)
 
-    # Повертаємо книжкову орієнтацію для наступного підрозділу
     sec_port = doc.add_section(WD_SECTION.NEW_PAGE)
     sec_port.orientation = WD_ORIENT.PORTRAIT
     sec_port.page_width = Mm(210)
@@ -486,12 +490,10 @@ def parse_and_render_markdown(doc, md_path, img_dir, table_configs):
             i += 1
             continue
 
-        # Зображення + наступний рядок підпису -> на альбомну сторінку
         if line.startswith("!["):
             m = re.match(r"!\[([^\]]*)\]\(([^)]+)\)", line)
             img_file = os.path.join(img_dir, m.group(2)) if m else None
             i += 1
-            # Шукаємо підпис Рисунок ...
             cap_text = ""
             while i < len(lines) and not lines[i].strip():
                 i += 1
@@ -502,7 +504,6 @@ def parse_and_render_markdown(doc, md_path, img_dir, table_configs):
                 add_landscape_figure(doc, img_file, cap_text)
             continue
 
-        # Підпис таблиці (Таблиця X.Y – ...)
         if line.startswith("Таблиця "):
             pending_table_caption = line
             m_num = re.match(r"Таблиця\s+([\d.]+)", line)
@@ -510,7 +511,6 @@ def parse_and_render_markdown(doc, md_path, img_dir, table_configs):
             i += 1
             continue
 
-        # Markdown-таблиця
         if line.startswith("|"):
             tbl_lines = []
             while i < len(lines) and lines[i].strip().startswith("|"):
@@ -555,15 +555,60 @@ def parse_and_render_markdown(doc, md_path, img_dir, table_configs):
         add_body_paragraph(doc, " ".join(para_parts), indent=True)
 
 
+def run_dstu_audit(docx_path: str) -> None:
+    """Перевіряє безколірність, відсутність заливок, білий список bold та ДСТУ-форматування."""
+    with zipfile.ZipFile(docx_path, "r") as zf:
+        doc_xml = zf.read("word/document.xml").decode("utf-8")
+
+    errors: list[str] = []
+    if "<w:shd" in doc_xml:
+        errors.append("Знайдено заборонену фонову заливку <w:shd> у word/document.xml")
+
+    bad_colors = [
+        c for c in re.findall(r'<w:color\s+w:val="([^"]+)"', doc_xml)
+        if c.lower() not in ("000000", "auto")
+    ]
+    if bad_colors:
+        errors.append(f"Знайдено нечорні кольори тексту в document.xml: {sorted(set(bad_colors))}")
+
+    doc = Document(docx_path)
+    allowed_bold_texts = {"КУРСОВА РОБОТА"}
+
+    for p in doc.paragraphs:
+        txt = p.text
+        for bad_tok, label in (("`", "`"), ("**", "**"), ("—", "—")):
+            if bad_tok in txt:
+                errors.append(f"Знайдено {label} у параграфі: {txt[:80]}")
+        if txt.lstrip().startswith("##"):
+            errors.append(f"Знайдено markdown-заголовок: {txt[:80]}")
+        is_heading = p.style.name in ("Heading 1", "Heading 2", "Heading 3")
+        if not is_heading and txt.strip() not in allowed_bold_texts:
+            if any(r.bold for r in p.runs):
+                errors.append(f"Заборонений bold у параграфі: {txt[:80]}")
+
+    for tbl in doc.tables:
+        for row in tbl.rows:
+            for cell in row.cells:
+                ctxt = cell.text
+                for bad_tok, label in (("`", "`"), ("**", "**"), ("—", "—")):
+                    if bad_tok in ctxt:
+                        errors.append(f"Знайдено {label} у таблиці: {ctxt[:80]}")
+                for p in cell.paragraphs:
+                    if any(r.bold for r in p.runs):
+                        errors.append(f"Заборонений bold у комірці таблиці: {ctxt[:80]}")
+
+    if errors:
+        raise AssertionError("Аудит ДСТУ провалено:\n" + "\n".join("  - " + e for e in errors[:20]))
+    print(f"DSTU Part1 audit PASSED: {len(doc.paragraphs)} paragraphs, {len(doc.tables)} tables, 0 <w:shd>, 0 non-black, 0 forbidden bold.")
+
+
 def main():
     root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     docs_dir = os.path.join(root_dir, "docs")
     out_path = os.path.join(docs_dir, "coursework_part1.docx")
 
     doc = Document()
-    normal = doc.styles["Normal"]
-    normal.font.name = "Times New Roman"
-    normal.font.size = Pt(14)
+    configure_dstu_styles(doc)
 
     section = doc.sections[0]
     section.page_width = Mm(210)
@@ -587,7 +632,7 @@ def main():
                 "widths": [3.3, 4.2, 3.5, 7.0],
                 "font_size": 10.5,
                 "chunks": [8, 6],
-                "start_new_page": True,
+                "start_new_page": False,
             },
         },
     )
@@ -598,23 +643,20 @@ def main():
         os.path.join(docs_dir, "03_er_model_section.md"),
         docs_dir,
         table_configs={
-            # Таблиця 3.1 (24 сутності -> 8 + 8 + 8 з «Продовження таблиці 3.1»)
             0: {
                 "widths": [1.0, 3.6, 5.9, 7.5],
                 "font_size": 10.5,
                 "center_cols": {0},
                 "chunks": [8, 8, 8],
-                "start_new_page": True,
+                "start_new_page": False,
             },
-            # Таблиця 3.2 (30 зв'язків -> 10 + 10 + 10 з «Продовження таблиці 3.2», колонка Зв'язок 5.5 см)
             1: {
                 "widths": [0.9, 5.5, 2.0, 2.2, 7.4],
                 "font_size": 10.0,
                 "center_cols": {0, 2, 3},
                 "chunks": [10, 10, 10],
-                "start_new_page": True,
+                "start_new_page": False,
             },
-            # Таблиця 3.3 (15 рядків, шрифт 9.5 pt, жодне слово не рветься!)
             2: {
                 "widths": [5.4, 2.0, 3.0, 2.6, 2.5, 2.5],
                 "font_size": 9.5,
@@ -627,6 +669,7 @@ def main():
 
     doc.save(out_path)
     print(f"Successfully generated: {out_path}")
+    run_dstu_audit(out_path)
 
 
 if __name__ == "__main__":

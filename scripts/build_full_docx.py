@@ -1,22 +1,23 @@
 #!/usr/bin/env python3
 """
 Генератор повної пояснювальної записки (docs/coursework_full.docx) за ДСТУ 3008:2015,
-ДСТУ 8302:2015 та методичними вказівками КПІ (2023).
+ДСТУ 8302:2015 та методичними вказівками КПІ (2023) — сувора безколірність, без заливок та зайвого жирного.
 Не змінює scripts/build_docx.py та docs/coursework_part1.docx.
 Включає:
 - Титульний аркуш (Додаток А) + Лист завдання з календарним планом (Додаток Б, Секція 1 без нумерації)
 - Секція 2 з наскрізною нумерацією (PAGE зверху справа): ЗМІСТ (Word TOC), ВСТУП, Розділи 1–7,
   ВИСНОВКИ, СПИСОК ВИКОРИСТАНОЇ ЛІТЕРАТУРИ, ДОДАТОК А, ДОДАТОК Б, ДОДАТОК В
-- Fenced code blocks (Courier New), пропорційні альбомні діаграми (IHDR), переноси таблиць
-- Автоматичний пост-генераційний аудит ДСТУ 3008:2015
+- Компактний Додаток Б (зведені таблиці Б.1/Б.2 + слоти під скриншоти)
+- Автоматичний пост-генераційний аудит ДСТУ 3008:2015 (0 <w:shd>, 0 кольорів, 0 забороненого bold, БП-19)
 """
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import struct
-import sys
+import zipfile
 from pathlib import Path
 
 from docx import Document
@@ -29,18 +30,17 @@ from docx.shared import Cm, Mm, Pt, RGBColor
 
 
 # ---------------------------------------------------------------------------
-# Допоміжні XML-функції форматування Word
+# Допоміжні XML-функції форматування Word (строго безколірні, 0 <w:shd>)
 # ---------------------------------------------------------------------------
 
 def set_run_font(run, font_name: str = "Times New Roman", size_pt: float = 14.0,
-                 bold: bool = False, italic: bool = False, underline: bool = False,
-                 color: RGBColor = RGBColor(0, 0, 0)) -> None:
+                 bold: bool = False, italic: bool = False, underline: bool = False) -> None:
     run.font.name = font_name
     run.font.size = Pt(size_pt)
     run.bold = bold
     run.italic = italic
     run.underline = underline
-    run.font.color.rgb = color
+    run.font.color.rgb = RGBColor(0, 0, 0)
     rPr = run._r.get_or_add_rPr()
     rFonts = rPr.find(qn("w:rFonts"))
     if rFonts is None:
@@ -48,11 +48,6 @@ def set_run_font(run, font_name: str = "Times New Roman", size_pt: float = 14.0,
         rPr.insert(0, rFonts)
     for attr in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
         rFonts.set(qn(attr), font_name)
-
-
-def set_cell_shading(cell, fill_hex: str) -> None:
-    shading = parse_xml(f'<w:shd {nsdecls("w")} w:fill="{fill_hex}"/>')
-    cell._tc.get_or_add_tcPr().append(shading)
 
 
 def set_cell_margins(cell, top: int = 45, bottom: int = 45, left: int = 75, right: int = 75) -> None:
@@ -106,16 +101,21 @@ def set_row_header(row) -> None:
     trPr.append(OxmlElement("w:tblHeader"))
 
 
-def set_paragraph_shading_and_border(p, fill_hex: str = "F7F9FC", border_color: str = "CBD5E1") -> None:
+def set_row_min_height(row, height_cm: float) -> None:
+    trPr = row._tr.get_or_add_trPr()
+    trHeight = OxmlElement("w:trHeight")
+    trHeight.set(qn("w:val"), str(int(round(height_cm * 567.0))))
+    trHeight.set(qn("w:hRule"), "atLeast")
+    trPr.append(trHeight)
+
+
+def set_code_left_border(p) -> None:
+    """Тонка чорна ліва лінія для блоку коду (без заливки та кольорів)."""
     pPr = p._p.get_or_add_pPr()
-    pPr.append(parse_xml(f'<w:shd {nsdecls("w")} w:val="clear" w:color="auto" w:fill="{fill_hex}"/>'))
     pPr.append(
         parse_xml(
             f'<w:pBdr {nsdecls("w")}>'
-            f'<w:top w:val="single" w:sz="4" w:space="4" w:color="{border_color}"/>'
-            f'<w:left w:val="single" w:sz="8" w:space="6" w:color="2B6CB0"/>'
-            f'<w:bottom w:val="single" w:sz="4" w:space="4" w:color="{border_color}"/>'
-            f'<w:right w:val="single" w:sz="4" w:space="6" w:color="{border_color}"/>'
+            f'<w:left w:val="single" w:sz="4" w:space="6" w:color="000000"/>'
             f"</w:pBdr>"
         )
     )
@@ -158,7 +158,7 @@ def add_page_number_to_header(section, show_number: bool = True) -> None:
 
 
 def configure_dstu_styles(doc: Document) -> None:
-    """Налаштовує стилі Normal, Heading 1, Heading 2, Heading 3 за ДСТУ 3008:2015."""
+    """Налаштовує стилі Normal, Heading 1, Heading 2, Heading 3 за ДСТУ 3008:2015 (строго чорні)."""
     normal = doc.styles["Normal"]
     normal.font.name = "Times New Roman"
     normal.font.size = Pt(14)
@@ -200,26 +200,18 @@ def configure_dstu_styles(doc: Document) -> None:
 
 
 def sanitize_prose(text: str) -> str:
-    """Прибирає inline-бектики ` та замінює довге тире — на середнє – у прозі й таблицях."""
-    return text.replace("`", "").replace("—", "–")
+    """Прибирає ` та ** і замінює довге тире — на середнє –."""
+    return text.replace("`", "").replace("**", "").replace("—", "–")
 
 
-def add_formatted_runs(p, text: str, font_size: float = 14.0, base_bold: bool = False, base_italic: bool = False) -> None:
-    """Парсить **bold** (зокрема PK/FK у табл. 3.1) і гарантовано видаляє ` та —."""
+def add_formatted_runs(p, text: str, font_size: float = 14.0,
+                       base_bold: bool = False, base_italic: bool = False) -> None:
+    """Додає текст без напівжирного у прозі/таблицях та без ` / ** / —."""
     clean_text = sanitize_prose(text)
-    parts = re.split(r"(\*\*[^*]+\*\*)", clean_text)
-    for part in parts:
-        if not part:
-            continue
-        bold = base_bold
-        content = part
-        if part.startswith("**") and part.endswith("**"):
-            bold = True
-            content = part[2:-2]
-        # Видаляємо будь-які поодинокі залишки **
-        content = content.replace("**", "")
-        r = p.add_run(content)
-        set_run_font(r, "Times New Roman", font_size, bold=bold, italic=base_italic)
+    if not clean_text:
+        return
+    r = p.add_run(clean_text)
+    set_run_font(r, "Times New Roman", font_size, bold=base_bold, italic=base_italic)
 
 
 def add_body_paragraph(doc: Document, text: str, indent: bool = True,
@@ -232,7 +224,7 @@ def add_body_paragraph(doc: Document, text: str, indent: bool = True,
     pf.space_before = Pt(space_before)
     pf.space_after = Pt(space_after)
     pf.first_line_indent = Cm(1.25) if indent else Cm(0)
-    add_formatted_runs(p, text, font_size=14.0)
+    add_formatted_runs(p, text, font_size=14.0, base_bold=False)
     return p
 
 
@@ -246,7 +238,7 @@ def add_chapter_heading(doc: Document, text: str, page_break: bool = True):
     pf.first_line_indent = Cm(0)
     pf.page_break_before = page_break
     pf.keep_with_next = True
-    r = p.add_run(sanitize_prose(text).replace("**", "").upper())
+    r = p.add_run(sanitize_prose(text).upper())
     set_run_font(r, "Times New Roman", 14.0, bold=True)
     return p
 
@@ -260,7 +252,7 @@ def add_sub_heading(doc: Document, text: str):
     pf.space_after = Pt(6)
     pf.first_line_indent = Cm(1.25)
     pf.keep_with_next = True
-    r = p.add_run(sanitize_prose(text).replace("**", ""))
+    r = p.add_run(sanitize_prose(text))
     set_run_font(r, "Times New Roman", 14.0, bold=True)
     return p
 
@@ -274,26 +266,28 @@ def add_sub_sub_heading(doc: Document, text: str):
     pf.space_after = Pt(4)
     pf.first_line_indent = Cm(1.25)
     pf.keep_with_next = True
-    r = p.add_run(sanitize_prose(text).replace("**", ""))
+    r = p.add_run(sanitize_prose(text))
     set_run_font(r, "Times New Roman", 14.0, bold=True)
     return p
 
 
-def add_code_block(doc: Document, code_lines: list[str], font_size: float = 9.5) -> None:
-    """Рендерить fenced code block шрифтом Courier New без бектиків."""
-    text = "\n".join(code_lines).rstrip("\n")
+def add_code_block(doc: Document, code_lines: list[str], font_size: float = 9.5,
+                   line_spacing: float = 1.0, left_indent_cm: float = 1.25) -> None:
+    """Рендерить блок коду чисто чорним Courier New без фонової заливки та бектиків."""
+    cleaned_lines = [ln.replace("—", "–") for ln in code_lines]
+    text = "\n".join(cleaned_lines).rstrip("\n")
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     pf = p.paragraph_format
-    pf.line_spacing = 1.0
-    pf.space_before = Pt(4)
-    pf.space_after = Pt(6)
+    pf.line_spacing = line_spacing
+    pf.space_before = Pt(3)
+    pf.space_after = Pt(5)
     pf.first_line_indent = Cm(0)
-    pf.left_indent = Cm(1.25)
+    pf.left_indent = Cm(left_indent_cm)
     pf.right_indent = Cm(0.2)
-    set_paragraph_shading_and_border(p)
+    set_code_left_border(p)
     r = p.add_run(text)
-    set_run_font(r, "Courier New", font_size, bold=False, color=RGBColor(0x11, 0x18, 0x27))
+    set_run_font(r, "Courier New", font_size, bold=False)
 
 
 # ---------------------------------------------------------------------------
@@ -331,20 +325,19 @@ def add_title_page(doc: Document) -> None:
     p_disc.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_disc.paragraph_format.line_spacing = 1.1
     p_disc.paragraph_format.space_after = Pt(0)
-    r1 = p_disc.add_run("з дисципліни ")
-    set_run_font(r1, "Times New Roman", 14)
-    r2 = p_disc.add_run("«Бази даних»")
-    set_run_font(r2, "Times New Roman", 14, underline=True)
+    set_run_font(p_disc.add_run("з дисципліни "), "Times New Roman", 14)
+    set_run_font(p_disc.add_run("«Бази даних»"), "Times New Roman", 14, underline=True)
     tp_line("(назва дисципліни)", 10, space_after=12)
 
     p_topic = doc.add_paragraph()
     p_topic.alignment = WD_ALIGN_PARAGRAPH.LEFT
     p_topic.paragraph_format.line_spacing = 1.2
     p_topic.paragraph_format.space_after = Pt(18)
-    r_lbl = p_topic.add_run("на тему: ")
-    set_run_font(r_lbl, "Times New Roman", 14)
-    r_val = p_topic.add_run("База даних наземного обслуговування повітряних суден в аеропорту")
-    set_run_font(r_val, "Times New Roman", 14, bold=True, underline=True)
+    set_run_font(p_topic.add_run("на тему: "), "Times New Roman", 14)
+    set_run_font(
+        p_topic.add_run("База даних наземного обслуговування повітряних суден в аеропорту"),
+        "Times New Roman", 14, bold=False, underline=True,
+    )
 
     t_info = doc.add_table(rows=1, cols=2)
     t_info.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -361,9 +354,8 @@ def add_title_page(doc: Document) -> None:
         p.paragraph_format.line_spacing = 1.12
         p.paragraph_format.space_before = Pt(0)
         p.paragraph_format.space_after = Pt(space_after)
-        for txt, sz, u, b in parts:
-            r = p.add_run(txt)
-            set_run_font(r, "Times New Roman", sz, bold=b, underline=u)
+        for txt, sz, u, _ in parts:
+            set_run_font(p.add_run(txt), "Times New Roman", sz, bold=False, underline=u)
 
     add_right_line([("Студента ", 13, False, False), (" 2 ", 13, True, False), (" курсу ", 13, False, False), (" ІП-56 ", 13, True, False), (" групи", 13, False, False)])
     add_right_line([("спеціальності ", 13, False, False), ("121 «Інженерія програмного забезпечення»", 13, True, False)])
@@ -442,19 +434,19 @@ def add_task_sheet(doc: Document) -> None:
     ts_line("ЗАВДАННЯ НА КУРСОВУ РОБОТУ", 14, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=4)
     ts_line("з дисципліни «Бази даних»", 12, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=8)
 
-    ts_line("Студенту 2 курсу групи ІП-56 Левченку Данилу (спеціальність 121 «ІПЗ»)", 12, bold=True, space_after=4)
+    ts_line("Студенту 2 курсу групи ІП-56 Левченку Данилу (спеціальність 121 «ІПЗ»)", 12, bold=False, space_after=4)
     ts_line("1. Тема роботи: База даних наземного обслуговування повітряних суден в аеропорту (Варіант 9).", 12, space_after=4)
     ts_line("2. Термін здачі студентом закінченої роботи: «____» грудня 2026 р.", 12, space_after=4)
     ts_line("3. Вихідні дані до роботи: галузеві стандарти IATA AHM, IATA SGHA, ICAO Annex 14; СКБД PostgreSQL 16 (Docker); вимоги ДСТУ 3008:2015 та методичні вказівки КПІ.", 12, space_after=4)
-    ts_line("4. Перелік питань, які потрібно розробити:", 12, bold=True, space_after=2)
+    ts_line("4. Перелік питань, які потрібно розробити:", 12, bold=False, space_after=2)
     questions = [
         "– аналіз предметного середовища наземного обслуговування ПС та порівняння існуючих аналогів;",
-        "– формулювання 18 бізнес-правил, побудова концептуальної ER-моделі (24 сутності, 30 зв’язків);",
+        "– формулювання 19 бізнес-правил, побудова концептуальної ER-моделі (24 сутності, 30 зв’язків);",
         "– перетворення ER-моделі у реляційну схему 3НФ та створення фізичної БД у PostgreSQL 16;",
         "– налаштування 5-рольової моделі безпеки (db_admin, handling_dispatcher, ramp_supervisor, billing_manager, analytics_viewer);",
         "– детермінована генерація та імпорт узгодженого датасету (126 534 рядки);",
         "– реалізація 9 тригерів, 6 функцій, 5 процедур, 4 представлень, 22 аналітичних запитів і 9 індексів оптимізації;",
-        "– автоматизоване інтеграційне тестування (49 тестів) та оцінка ефективності оптимізації.",
+        "– автоматизоване інтеграційне тестування та оцінка ефективності оптимізації.",
     ]
     for q in questions:
         ts_line(q, 11.5, indent_cm=0.6, space_after=1.5)
@@ -462,7 +454,6 @@ def add_task_sheet(doc: Document) -> None:
     ts_line("5. Перелік графічного (ілюстративного) матеріалу: Рисунок 3.1 – Концептуальна ER-модель предметної області (Crow’s Foot); Рисунок 5.1 – Фізична схема бази даних у PostgreSQL 16.", 12, space_before=4, space_after=4)
     ts_line("6. Дата видачі завдання: «01» жовтня 2026 р.", 12, space_after=6)
 
-    # Сторінка 2 Листа завдання: Календарний план
     ts_line("КАЛЕНДАРНИЙ ПЛАН", 13, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=6, page_break=True)
     cal_headers = ["№ з/п", "Найменування етапу курсової роботи", "Термін виконання", "Примітка"]
     cal_rows = [
@@ -489,7 +480,7 @@ def add_task_sheet(doc: Document) -> None:
 
 
 def add_toc_page(doc: Document) -> None:
-    """Додає сторінку ЗМІСТ із динамічним полем Word TOC."""
+    """Додає сторінку ЗМІСТ із динамічним полем Word TOC (строго чорним, без сірого)."""
     p_hdr = doc.add_paragraph()
     p_hdr.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_hdr.paragraph_format.line_spacing = 1.5
@@ -526,7 +517,7 @@ def add_toc_page(doc: Document) -> None:
             run._r.append(it)
 
     r_hint = p_toc.add_run("Оновіть поле змісту (F9 / Оновити таблицю) у Microsoft Word або LibreOffice для відображення номерів сторінок.")
-    set_run_font(r_hint, "Times New Roman", 12.0, italic=True, color=RGBColor(0x47, 0x55, 0x69))
+    set_run_font(r_hint, "Times New Roman", 12.0, bold=False, italic=False)
 
     run_end = p_toc.add_run()
     set_run_font(run_end, "Times New Roman", 14.0)
@@ -536,14 +527,14 @@ def add_toc_page(doc: Document) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Таблиці та рисунки ДСТУ 3008:2015
+# Таблиці, слоти під скриншоти та рисунки ДСТУ 3008:2015
 # ---------------------------------------------------------------------------
 
 def add_single_table(doc: Document, headers: list[str], rows: list[list[str]],
                      col_widths_cm: list[float] | None = None,
                      font_size: float = 10.5,
                      center_cols: set[int] | None = None,
-                     cell_pad_v: int = 45,
+                     cell_pad_v: int = 40,
                      line_spacing: float = 1.05):
     tbl = doc.add_table(rows=1, cols=len(headers))
     tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -558,14 +549,13 @@ def add_single_table(doc: Document, headers: list[str], rows: list[list[str]],
         if col_widths_cm:
             cell.width = Cm(col_widths_cm[j])
         cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
-        set_cell_shading(cell, "E8EEF5")
         set_cell_margins(cell, top=cell_pad_v, bottom=cell_pad_v, left=60, right=60)
         p = cell.paragraphs[0]
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.line_spacing = line_spacing
         p.paragraph_format.space_before = Pt(0)
         p.paragraph_format.space_after = Pt(0)
-        add_formatted_runs(p, h_text, font_size=font_size, base_bold=True)
+        add_formatted_runs(p, h_text, font_size=font_size, base_bold=False)
 
     for r_vals in rows:
         row = tbl.add_row()
@@ -581,7 +571,7 @@ def add_single_table(doc: Document, headers: list[str], rows: list[list[str]],
             p.paragraph_format.line_spacing = line_spacing
             p.paragraph_format.space_before = Pt(0)
             p.paragraph_format.space_after = Pt(0)
-            add_formatted_runs(p, val, font_size=font_size)
+            add_formatted_runs(p, val, font_size=font_size, base_bold=False)
     return tbl
 
 
@@ -604,72 +594,72 @@ def compute_auto_widths(headers: list[str], rows: list[list[str]], total_cm: flo
 
 
 def resolve_table_config(table_num: str | None, headers: list[str], rows: list[list[str]]) -> dict[str, object]:
-    """Повертає конфігурацію таблиці за її номером або автоналаштуванням."""
+    """Повертає конфігурацію таблиці за її номером або автоналаштуванням (без примусових розривів)."""
     if table_num == "1.1":
-        return {"widths": [3.3, 4.2, 3.5, 7.0], "font_size": 10.5, "chunks": [8, 6], "start_new_page": True}
+        return {"widths": [3.3, 4.2, 3.5, 7.0], "font_size": 10.0, "chunks": [8, 6], "start_new_page": False}
     if table_num == "3.1":
-        return {"widths": [1.0, 3.6, 5.9, 7.5], "font_size": 10.5, "center_cols": {0}, "chunks": [8, 8, 8], "start_new_page": True}
+        return {"widths": [1.0, 3.6, 5.9, 7.5], "font_size": 10.0, "center_cols": {0}, "chunks": [8, 8, 8], "start_new_page": False}
     if table_num == "3.2":
-        return {"widths": [0.9, 5.5, 2.0, 2.2, 7.4], "font_size": 10.0, "center_cols": {0, 2, 3}, "chunks": [10, 10, 10], "start_new_page": True}
+        return {"widths": [0.9, 5.5, 2.0, 2.2, 7.4], "font_size": 9.5, "center_cols": {0, 2, 3}, "chunks": [10, 10, 10], "start_new_page": False}
     if table_num == "3.3":
         return {"widths": [5.4, 2.0, 3.0, 2.6, 2.5, 2.5], "font_size": 9.5, "center_cols": {1, 2, 3, 4, 5}, "chunks": None, "start_new_page": False}
     if table_num == "4.1":
-        return {"widths": [0.9, 3.2, 3.0, 3.3, 2.4, 5.2], "font_size": 9.5, "center_cols": {0}, "chunks": [12, 12], "start_new_page": True}
+        return {"widths": [0.9, 3.2, 3.0, 3.3, 2.4, 5.2], "font_size": 9.5, "center_cols": {0}, "chunks": [12, 12], "start_new_page": False}
     if table_num and re.match(r"^4\.([2-9]|1\d|2[0-5])$", table_num):
         return {
             "widths": [3.3, 2.2, 1.7, 2.2, 8.6],
-            "font_size": 9.5,
+            "font_size": 9.0,
             "center_cols": {2},
             "chunks": None,
             "start_new_page": False,
-            "cell_pad_v": 25,
+            "cell_pad_v": 18,
             "line_spacing": 1.0,
         }
     if table_num == "4.26":
-        return {"widths": [1.6, 8.2, 8.2], "font_size": 9.5, "center_cols": {0}, "chunks": [9, 9], "start_new_page": False}
+        return {"widths": [1.6, 8.2, 8.2], "font_size": 9.5, "center_cols": {0}, "chunks": [10, 9], "start_new_page": False}
     if table_num == "5.1":
-        return {"widths": [1.0, 4.5, 9.5, 3.0], "font_size": 10.0, "center_cols": {0, 3}, "chunks": [13, 12], "start_new_page": True}
+        return {"widths": [1.0, 4.5, 9.5, 3.0], "font_size": 9.5, "center_cols": {0, 3}, "chunks": [13, 12], "start_new_page": False}
 
     widths = compute_auto_widths(headers, rows, total_cm=18.0)
-    font_sz = 9.0 if len(headers) >= 7 else 10.0
+    font_sz = 9.0 if len(headers) >= 7 else 9.5
     chunks = None
-    if table_num and len(rows) > 16:
-        chunks = [14] * ((len(rows) + 13) // 14)
+    if table_num and len(rows) > 18:
+        chunks = [16] * ((len(rows) + 15) // 16)
     return {
         "widths": widths,
         "font_size": font_sz,
         "center_cols": set(),
         "chunks": chunks,
         "start_new_page": False,
-        "cell_pad_v": 35,
-        "line_spacing": 1.05,
+        "cell_pad_v": 30,
+        "line_spacing": 1.0,
     }
 
 
 def add_dstu_table(doc: Document, caption_text: str | None, table_num: str | None,
                    headers: list[str], rows: list[list[str]], cfg: dict[str, object]) -> None:
-    """Вставляє таблицю за ДСТУ 3008:2015 із підтримкою «Продовження таблиці X.Y»."""
+    """Вставляє таблицю за ДСТУ 3008:2015 без зайвих порожніх абзаців після таблиці."""
     widths: list[float] = cfg.get("widths") or []  # type: ignore[assignment]
     center_cols: set[int] = cfg.get("center_cols", set())  # type: ignore[assignment]
     if len(widths) != len(headers):
         widths = compute_auto_widths(headers, rows, total_cm=18.0)
         center_cols = {c for c in center_cols if c < len(headers)}
-    font_size = float(cfg.get("font_size", 10.0))  # type: ignore[arg-type]
+    font_size = float(cfg.get("font_size", 9.5))  # type: ignore[arg-type]
     chunks: list[int] | None = cfg.get("chunks")  # type: ignore[assignment]
     start_new_page = bool(cfg.get("start_new_page", False))
-    cell_pad_v = int(cfg.get("cell_pad_v", 45))  # type: ignore[arg-type]
-    line_spacing = float(cfg.get("line_spacing", 1.05))  # type: ignore[arg-type]
+    cell_pad_v = int(cfg.get("cell_pad_v", 35))  # type: ignore[arg-type]
+    line_spacing = float(cfg.get("line_spacing", 1.0))  # type: ignore[arg-type]
 
     if caption_text:
         p_cap = doc.add_paragraph()
         p_cap.alignment = WD_ALIGN_PARAGRAPH.LEFT
         p_cap.paragraph_format.line_spacing = 1.5
-        p_cap.paragraph_format.space_before = Pt(0 if start_new_page else 8)
-        p_cap.paragraph_format.space_after = Pt(4)
+        p_cap.paragraph_format.space_before = Pt(0 if start_new_page else 6)
+        p_cap.paragraph_format.space_after = Pt(3)
         p_cap.paragraph_format.first_line_indent = Cm(1.25)
         p_cap.paragraph_format.page_break_before = start_new_page
         p_cap.paragraph_format.keep_with_next = True
-        add_formatted_runs(p_cap, caption_text, font_size=14.0)
+        add_formatted_runs(p_cap, caption_text, font_size=14.0, base_bold=False)
 
     if not chunks:
         add_single_table(doc, headers, rows, widths, font_size, center_cols, cell_pad_v, line_spacing)
@@ -685,16 +675,42 @@ def add_dstu_table(doc: Document, caption_text: str | None, table_num: str | Non
                 p_cont.alignment = WD_ALIGN_PARAGRAPH.LEFT
                 p_cont.paragraph_format.line_spacing = 1.5
                 p_cont.paragraph_format.space_before = Pt(0)
-                p_cont.paragraph_format.space_after = Pt(4)
+                p_cont.paragraph_format.space_after = Pt(3)
                 p_cont.paragraph_format.first_line_indent = Cm(1.25)
                 p_cont.paragraph_format.page_break_before = True
                 p_cont.paragraph_format.keep_with_next = True
-                add_formatted_runs(p_cont, f"Продовження таблиці {table_num}", font_size=14.0)
+                add_formatted_runs(p_cont, f"Продовження таблиці {table_num}", font_size=14.0, base_bold=False)
             add_single_table(doc, headers, slice_rows, widths, font_size, center_cols, cell_pad_v, line_spacing)
 
-    p_after = doc.add_paragraph()
-    p_after.paragraph_format.space_before = Pt(0)
-    p_after.paragraph_format.space_after = Pt(6)
+
+def add_screenshot_placeholder(doc: Document, caption_text: str, placeholder_hint: str) -> None:
+    """Додає чисту безколірну рамку-слот для скриншота (18.0 x 4.5 см) із прямим підписом."""
+    tbl = doc.add_table(rows=1, cols=1)
+    tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+    tbl.autofit = False
+    set_table_borders(tbl, color="000000", sz="4")
+    row = tbl.rows[0]
+    set_row_cant_split(row)
+    set_row_min_height(row, 4.5)
+    cell = row.cells[0]
+    cell.width = Cm(18.0)
+    cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+    set_cell_margins(cell, top=60, bottom=60, left=100, right=100)
+    p = cell.paragraphs[0]
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.line_spacing = 1.15
+    p.paragraph_format.space_before = Pt(0)
+    p.paragraph_format.space_after = Pt(0)
+    p.paragraph_format.keep_with_next = True
+    set_run_font(p.add_run(placeholder_hint), "Times New Roman", 12.0, bold=False, italic=False)
+
+    p_cap = doc.add_paragraph()
+    p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_cap.paragraph_format.line_spacing = 1.15
+    p_cap.paragraph_format.space_before = Pt(3)
+    p_cap.paragraph_format.space_after = Pt(8)
+    p_cap.paragraph_format.first_line_indent = Cm(0)
+    add_formatted_runs(p_cap, caption_text.rstrip("."), font_size=13.0, base_bold=False, base_italic=False)
 
 
 def read_png_size(path: Path) -> tuple[int, int]:
@@ -738,7 +754,7 @@ def add_landscape_figure(doc: Document, img_path: Path, caption_text: str) -> No
     p_cap.paragraph_format.space_before = Pt(2)
     p_cap.paragraph_format.space_after = Pt(0)
     p_cap.paragraph_format.first_line_indent = Cm(0)
-    add_formatted_runs(p_cap, caption_text.rstrip("."), font_size=13.0, base_italic=False)
+    add_formatted_runs(p_cap, caption_text.rstrip("."), font_size=13.0, base_bold=False, base_italic=False)
 
     sec_port = doc.add_section(WD_SECTION.NEW_PAGE)
     sec_port.orientation = WD_ORIENT.PORTRAIT
@@ -770,7 +786,6 @@ def render_markdown_lines(doc: Document, lines: list[str], img_base_dir: Path,
             i += 1
             continue
 
-        # Fenced code block ```...```
         if line.startswith("```"):
             i += 1
             code_lines: list[str] = []
@@ -807,7 +822,6 @@ def render_markdown_lines(doc: Document, lines: list[str], img_base_dir: Path,
             i += 1
             continue
 
-        # Зображення + підпис Рисунок X.Y
         if line.startswith("!["):
             m = re.match(r"!\[([^\]]*)\]\(([^)]+)\)", line)
             img_file = (img_base_dir / m.group(2)).resolve() if m else None
@@ -822,7 +836,6 @@ def render_markdown_lines(doc: Document, lines: list[str], img_base_dir: Path,
                 add_landscape_figure(doc, img_file, cap_text)
             continue
 
-        # Підпис таблиці (Таблиця X.Y – ...)
         if line.startswith("Таблиця "):
             pending_table_caption = line
             m_num = re.match(r"Таблиця\s+([\d.]+)", line)
@@ -830,7 +843,6 @@ def render_markdown_lines(doc: Document, lines: list[str], img_base_dir: Path,
             i += 1
             continue
 
-        # Markdown-таблиця
         if line.startswith("|"):
             tbl_lines: list[str] = []
             while i < len(lines) and lines[i].strip().startswith("|"):
@@ -840,7 +852,6 @@ def render_markdown_lines(doc: Document, lines: list[str], img_base_dir: Path,
                 headers = [c.strip() for c in tbl_lines[0].strip("|").split("|")]
                 rows: list[list[str]] = []
                 for tl in tbl_lines[2:]:
-                    # Підтримка екранованих \| у клітинках
                     cells = [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", tl.strip("|"))]
                     while len(cells) < len(headers):
                         cells.append("")
@@ -861,7 +872,6 @@ def render_markdown_lines(doc: Document, lines: list[str], img_base_dir: Path,
             i += 1
             continue
 
-        # Звичайний абзац
         para_parts = [line]
         i += 1
         while i < len(lines):
@@ -912,11 +922,11 @@ def read_domain_without_interim_conclusions(path_02: Path) -> list[str]:
 
 
 # ---------------------------------------------------------------------------
-# Автоматичні Додатки А, Б, В
+# Компактні Додатки А, Б, В
 # ---------------------------------------------------------------------------
 
 def append_appendix_a(doc: Document, sql_dir: Path) -> None:
-    """ДОДАТОК А: Повні тексти SQL-скриптів sql/01..08."""
+    """ДОДАТОК А: Повні лістинги SQL-скриптів sql/01..08 (без декоративних ліній -- =====)."""
     add_chapter_heading(doc, "ДОДАТОК А\nПовні лістинги SQL-скриптів бази даних", page_break=True)
     sql_files = [
         ("А.1 Файл sql/01_schema.sql (DDL схеми БД, 24 таблиці, 30 FK, 25 послідовностей)", "01_schema.sql"),
@@ -928,53 +938,230 @@ def append_appendix_a(doc: Document, sql_dir: Path) -> None:
         ("А.7 Файл sql/07_queries.sql (22 аналітичних запити Q01–Q22)", "07_queries.sql"),
         ("А.8 Файл sql/08_indexes_optimization.sql (9 вторинних індексів оптимізації)", "08_indexes_optimization.sql"),
     ]
+    divider_re = re.compile(r"^--\s*={5,}\s*$")
     for title, fname in sql_files:
         fpath = sql_dir / fname
         if not fpath.exists():
             raise FileNotFoundError(f"Не знайдено {fpath}")
         add_sub_heading(doc, title)
-        add_code_block(doc, fpath.read_text(encoding="utf-8").splitlines(), font_size=8.5)
+        filtered_sql = [
+            ln for ln in fpath.read_text(encoding="utf-8").splitlines()
+            if not divider_re.match(ln.strip())
+        ]
+        add_code_block(doc, filtered_sql, font_size=8.0, line_spacing=0.95, left_indent_cm=0.5)
 
 
-def append_appendix_b(doc: Document, docs_dir: Path) -> None:
-    """ДОДАТОК Б: Повний знімок результатів виконання та звіт оптимізації."""
+def build_snapshot_summary_rows(snap_path: Path) -> list[list[str]]:
+    """Парсить docs/query_results_snapshot.md у компактний зведений реєстр Таблиці Б.1."""
+    lines = snap_path.read_text(encoding="utf-8").splitlines()
+    rows: list[list[str]] = []
+
+    # 1. Запити Q01–Q22 (із зведеної таблиці секції 1 + 1-й приклад із секції ### QXX)
+    q_first_row: dict[str, str] = {}
+    cur_code: str | None = None
+    in_sample_tbl = False
+    sample_headers: list[str] = []
+    for ln in lines:
+        s = ln.strip()
+        m_q = re.match(r"^###\s+(Q\d{2}):", s)
+        if m_q:
+            cur_code = m_q.group(1)
+            in_sample_tbl = False
+            sample_headers = []
+            continue
+        if s.startswith("## 2."):
+            cur_code = None
+            break
+        if cur_code and s.startswith("|"):
+            if not in_sample_tbl:
+                sample_headers = [c.strip() for c in s.strip("|").split("|")]
+                in_sample_tbl = True
+            elif not set(s.replace("|", "").replace("-", "").strip()) <= {""}:
+                vals = [c.strip() for c in s.strip("|").split("|")]
+                pairs = [f"{h}={v}" for h, v in zip(sample_headers[:3], vals[:3]) if v]
+                q_first_row[cur_code] = ", ".join(pairs)
+                cur_code = None
+
+    for ln in lines:
+        s = ln.strip()
+        m_sum = re.match(r"^\|\s*(?:\*\*)?(Q\d{2})(?:\*\*)?\s*\|\s*([^|]+)\|\s*([^|]+)\|\s*(\d+)\s*\|$", s)
+        if m_sum:
+            code, purpose, rules, cnt = [x.strip() for x in m_sum.groups()]
+            ex = q_first_row.get(code, "")
+            desc = f"{purpose} ({rules})"
+            if ex:
+                desc += f"; приклад: {ex}"
+            rows.append([code, cnt, desc])
+
+    # 2. Функції (6) та Представлення (4)
+    sec_mode = None
+    cur_obj: str | None = None
+    cur_cnt: str = "–"
+    obj_hdrs: list[str] = []
+    got_sample = False
+    for ln in lines:
+        s = ln.strip()
+        if s.startswith("## 2."):
+            sec_mode = "fn"
+            continue
+        if s.startswith("## 3."):
+            sec_mode = "vw"
+            continue
+        if s.startswith("## 4."):
+            break
+        if sec_mode in ("fn", "vw"):
+            m_obj = re.match(r"^###\s+`?([a-z0-9_]+)`?$", s)
+            if m_obj:
+                cur_obj = m_obj.group(1)
+                cur_cnt = "0"
+                obj_hdrs = []
+                got_sample = False
+                continue
+            m_cnt = re.search(r":\s*`?(\d+)`?\s*$", s)
+            if cur_obj and ("row_count" in s or "COUNT(*)" in s) and m_cnt:
+                cur_cnt = m_cnt.group(1)
+                continue
+            if cur_obj and not got_sample and s.startswith("|"):
+                if not obj_hdrs:
+                    obj_hdrs = [c.strip() for c in s.strip("|").split("|")]
+                elif not set(s.replace("|", "").replace("-", "").strip()) <= {""}:
+                    vals = [c.strip() for c in s.strip("|").split("|")]
+                    pairs = [f"{h}={v}" for h, v in zip(obj_hdrs[:3], vals[:3]) if v]
+                    kind = "Функція БД" if sec_mode == "fn" else "Представлення"
+                    rows.append([cur_obj, cur_cnt, f"{kind}; 1-й рядок: {', '.join(pairs)}"])
+                    got_sample = True
+
+    # 3. Збережені процедури (5 кроків у транзакції ROLLBACK)
+    in_proc = False
+    for ln in lines:
+        s = ln.strip()
+        if s.startswith("## 4."):
+            in_proc = True
+            continue
+        if in_proc and s.startswith("|"):
+            cells = [c.strip() for c in s.strip("|").split("|")]
+            if cells and cells[0].isdigit() and len(cells) >= 4:
+                rows.append([cells[1], "1 (ROLLBACK)", f"{cells[2]}; {cells[3]}"])
+
+    return rows
+
+
+def append_appendix_b(doc: Document, docs_dir: Path, data_dir: Path) -> None:
+    """ДОДАТОК Б: Компактні зведені таблиці Б.1, Б.2 та чисті рамки-слоти під скриншоти."""
     add_chapter_heading(
         doc,
         "ДОДАТОК Б\nРезультати виконання запитів, програмних об’єктів та оптимізації продуктивності",
         page_break=True,
     )
     snap_path = docs_dir / "query_results_snapshot.md"
-    opt_path = docs_dir / "optimization_report.md"
+    bench_json_path = data_dir / "benchmark_results.json"
+    if not snap_path.exists():
+        raise FileNotFoundError(f"Не знайдено {snap_path}")
+    if not bench_json_path.exists():
+        raise FileNotFoundError(f"Не знайдено {bench_json_path}")
 
-    for label, fpath in (("Б.1 Знімок результатів запитів, функцій, представлень та процедур", snap_path),
-                         ("Б.2 Детальний звіт індексної оптимізації EXPLAIN (ANALYZE, BUFFERS)", opt_path)):
-        if not fpath.exists():
-            raise FileNotFoundError(f"Не знайдено {fpath}")
-        add_sub_heading(doc, label)
-        raw_lines = fpath.read_text(encoding="utf-8").splitlines()
-        # Пропускаємо дублюючий верхній заголовок # ..., перетворюємо ##/### на ### щоб уникнути сміття в ЗМІСТІ рівня 1–2
-        filtered: list[str] = []
-        in_code = False
-        for ln in raw_lines:
-            s = ln.strip()
-            if s.startswith("```"):
-                in_code = not in_code
-                filtered.append(ln)
-                continue
-            if in_code:
-                filtered.append(ln)
-                continue
-            if s.startswith("# "):
-                continue
-            if s.startswith("## "):
-                filtered.append("### " + s[3:])
-            elif s.startswith("### "):
-                filtered.append("### " + s[4:])
-            elif s.startswith("#### "):
-                filtered.append("### " + s[5:])
-            else:
-                filtered.append(ln)
-        render_markdown_lines(doc, filtered, docs_dir, code_font_size=8.5, chapter_page_break=False)
+    # Б.1: Компактний зведений реєстр + 4 слоти скриншотів
+    add_sub_heading(doc, "Б.1 Зведені результати виконання запитів, функцій, представлень та процедур")
+    add_body_paragraph(
+        doc,
+        "У таблиці Б.1 наведено зведені результати тестування всіх 22 аналітичних запитів Q01–Q22, 6 збережених функцій, 4 представлень та 5 збережених процедур (у відкатуваній транзакції BEGIN ... ROLLBACK без зміни еталонних 126 534 рядків БД).",
+        indent=True,
+    )
+    b1_rows = build_snapshot_summary_rows(snap_path)
+    if len(b1_rows) != 37:
+        raise RuntimeError(f"Очікувалося 37 рядків у Таблиці Б.1 (22 запити + 6 fn + 4 view + 5 sp), отримано {len(b1_rows)}")
+    b1_headers = ["Код / Об’єкт БД", "Кількість рядків", "Короткий опис та зафіксований результат"]
+    b1_chunks = [19, len(b1_rows) - 19]
+    add_dstu_table(
+        doc,
+        "Таблиця Б.1 – Зведений реєстр результатів виконання SQL-запитів, функцій, представлень та процедур",
+        "Б.1",
+        b1_headers,
+        b1_rows,
+        {
+            "widths": [4.2, 2.2, 11.6],
+            "font_size": 8.5,
+            "center_cols": {1},
+            "chunks": b1_chunks,
+            "start_new_page": False,
+            "cell_pad_v": 22,
+            "line_spacing": 1.0,
+        },
+    )
+
+    placeholders_b1 = [
+        ("Рисунок Б.1 – Скриншот виконання аналітичних запитів Q01–Q06 у psql / DBeaver",
+         "[Місце для вставки скриншота результатів виконання запитів Q01–Q06 у psql / DBeaver]"),
+        ("Рисунок Б.2 – Скриншот виконання запитів Q14, Q17, Q21 із віконними функціями",
+         "[Місце для вставки скриншота результатів виконання запитів Q14, Q17, Q21 у psql / DBeaver]"),
+        ("Рисунок Б.3 – Скриншот викликів збережених функцій та вибірки з представлень бази даних",
+         "[Місце для вставки скриншота результатів виконання функцій fn_* та представлень vw_*/mv_*]"),
+        ("Рисунок Б.4 – Скриншот виконання наскрізного сценарію збережених процедур у транзакції",
+         "[Місце для вставки скриншота виклику процедур sp_* у відкатуваній транзакції]"),
+    ]
+    for cap, hint in placeholders_b1:
+        add_screenshot_placeholder(doc, cap, hint)
+
+    # Б.2: Зведена таблиця бенчмарку EXPLAIN (ANALYZE, BUFFERS) + 2 слоти скриншотів
+    add_sub_heading(doc, "Б.2 Зведені результати індексної оптимізації EXPLAIN (ANALYZE, BUFFERS)")
+    add_body_paragraph(
+        doc,
+        "У таблиці Б.2 подано порівняльні метрики виконання 5 контрольних запитів до та після створення 9 вторинних індексів (медіана 3 вимірів після 1 warm-up прогону, після виконання VACUUM ANALYZE).",
+        indent=True,
+    )
+    bench_payload = json.loads(bench_json_path.read_text(encoding="utf-8"))
+    b2_headers = [
+        "Запит",
+        "Основний план До -> Після",
+        "Час До, мс",
+        "Час Після, мс",
+        "Прискор.",
+        "Буфери До -> Після",
+    ]
+    b2_rows: list[list[str]] = []
+    for item in bench_payload["results"]:
+        b = item["before"]
+        a = item["after"]
+        b_prior = [n for n in b["scan_nodes"] if n.startswith("Seq Scan")] or b["scan_nodes"]
+        a_prior = [n for n in a["scan_nodes"] if "idx_" in n] or [n for n in a["scan_nodes"] if "Index" in n] or a["scan_nodes"]
+        b_scan = ", ".join(b_prior[:2]) if b_prior else "Seq Scan"
+        a_scan = ", ".join(a_prior[:2]) if a_prior else "Index Scan"
+        b2_rows.append([
+            item["code"],
+            f"{b_scan} -> {a_scan}",
+            f"{b['median_execution_time_ms']:.3f}",
+            f"{a['median_execution_time_ms']:.3f}",
+            f"{item['speedup_x']:.2f}x",
+            f"{b['median_shared_buffers_total']} -> {a['median_shared_buffers_total']} (-{item['buffer_reduction_pct']:.1f}%)",
+        ])
+    if len(b2_rows) != 5:
+        raise RuntimeError(f"Очікувалося 5 рядків у Таблиці Б.2, отримано {len(b2_rows)}")
+
+    add_dstu_table(
+        doc,
+        "Таблиця Б.2 – Зведені результати індексної оптимізації EXPLAIN (ANALYZE, BUFFERS)",
+        "Б.2",
+        b2_headers,
+        b2_rows,
+        {
+            "widths": [1.4, 6.2, 2.0, 2.1, 1.9, 4.4],
+            "font_size": 9.0,
+            "center_cols": {0, 2, 3, 4, 5},
+            "chunks": None,
+            "start_new_page": False,
+            "cell_pad_v": 30,
+            "line_spacing": 1.0,
+        },
+    )
+
+    placeholders_b2 = [
+        ("Рисунок Б.5 – Скриншот плану виконання запиту Q03 до та після оптимізації",
+         "[Місце для вставки скриншота EXPLAIN (ANALYZE, BUFFERS) запиту Q03 до та після оптимізації]"),
+        ("Рисунок Б.6 – Скриншот планів виконання запитів Q11 та Q16 після оптимізації",
+         "[Місце для вставки скриншота Index Only Scan (Heap Fetches: 0) для запитів Q11 та Q16]"),
+    ]
+    for cap, hint in placeholders_b2:
+        add_screenshot_placeholder(doc, cap, hint)
 
 
 def append_appendix_v(doc: Document, sample_csv_path: Path) -> None:
@@ -991,58 +1178,78 @@ def append_appendix_v(doc: Document, sample_csv_path: Path) -> None:
         "Нижче наведено заголовок і перші 50 записів CSV-файлу імпортованих даних візитів повітряних суден (data/sample_import_data.csv).",
         indent=True,
     )
-    add_code_block(doc, sample_csv_path.read_text(encoding="utf-8").splitlines(), font_size=8.5)
+    add_code_block(
+        doc,
+        sample_csv_path.read_text(encoding="utf-8").splitlines(),
+        font_size=7.5,
+        line_spacing=0.95,
+        left_indent_cm=0.3,
+    )
 
 
 # ---------------------------------------------------------------------------
-# Вбудований пост-генераційний аудит ДСТУ 3008:2015
+# Вбудований пост-генераційний аудит ДСТУ 3008:2015 (сувора безколірність і bold)
 # ---------------------------------------------------------------------------
+
+ALLOWED_BOLD_EXACT = {
+    "ЗМІСТ",
+    "КУРСОВА РОБОТА",
+    "НАЦІОНАЛЬНИЙ ТЕХНІЧНИЙ УНІВЕРСИТЕТ УКРАЇНИ",
+    "«КИЇВСЬКИЙ ПОЛІТЕХНІЧНИЙ ІНСТИТУТ ІМЕНІ ІГОРЯ СІКОРСЬКОГО»",
+    "ЗАТВЕРДЖУЮ",
+    "ЗАВДАННЯ НА КУРСОВУ РОБОТУ",
+    "КАЛЕНДАРНИЙ ПЛАН",
+}
+
 
 def run_dstu_audit(docx_path: Path) -> None:
-    """Перевіряє згенерований .docx на відповідність усім вимогам ДСТУ 3008:2015 та SPEC."""
-    doc = Document(str(docx_path))
-
-    all_paragraphs: list[tuple[str, bool]] = []
-    for p in doc.paragraphs:
-        is_code = any(r.font.name == "Courier New" for r in p.runs)
-        all_paragraphs.append((p.text, is_code))
-
-    all_cells: list[str] = []
-    for tbl in doc.tables:
-        for row in tbl.rows:
-            for cell in row.cells:
-                all_cells.append(cell.text)
+    """Перевіряє .docx на 0 <w:shd>, 0 кольорів, 0 забороненого bold, 0 —/`/**, наявність БП-19 і [1]..[12]."""
+    with zipfile.ZipFile(str(docx_path), "r") as zf:
+        doc_xml = zf.read("word/document.xml").decode("utf-8")
 
     errors: list[str] = []
+    if "<w:shd" in doc_xml:
+        errors.append("Знайдено заборонену фонову заливку <w:shd> у word/document.xml")
 
-    for txt, _ in all_paragraphs:
-        if "`" in txt:
-            errors.append(f"Знайдено символ ` у параграфі: {txt[:80]}")
-        if "**" in txt:
-            errors.append(f"Знайдено ** у параграфі: {txt[:80]}")
+    bad_colors = [
+        c for c in re.findall(r'<w:color\s+w:val="([^"]+)"', doc_xml)
+        if c.lower() not in ("000000", "auto")
+    ]
+    if bad_colors:
+        errors.append(f"Знайдено нечорні кольори в document.xml: {sorted(set(bad_colors))}")
+
+    doc = Document(str(docx_path))
+    all_paragraphs: list[str] = []
+    for p in doc.paragraphs:
+        txt = p.text
+        all_paragraphs.append(txt)
+        for bad_tok in ("`", "**", "—"):
+            if bad_tok in txt:
+                errors.append(f"Знайдено '{bad_tok}' у параграфі: {txt[:80]}")
         if txt.lstrip().startswith("##"):
             errors.append(f"Знайдено неперетворений markdown-заголовок: {txt[:80]}")
 
-    for ctxt in all_cells:
-        if "`" in ctxt:
-            errors.append(f"Знайдено символ ` у таблиці: {ctxt[:80]}")
-        if "**" in ctxt:
-            errors.append(f"Знайдено ** у таблиці: {ctxt[:80]}")
-        if "—" in ctxt:
-            errors.append(f"Знайдено довге тире — у таблиці: {ctxt[:80]}")
+        is_heading = p.style.name in ("Heading 1", "Heading 2", "Heading 3")
+        if not is_heading and txt.strip() not in ALLOWED_BOLD_EXACT:
+            if any(r.bold for r in p.runs):
+                errors.append(f"Заборонений bold у параграфі: {txt[:80]}")
 
-    # Довге тире поза кодом
-    for txt, is_code in all_paragraphs:
-        if not is_code and "—" in txt:
-            errors.append(f"Знайдено довге тире — поза кодом: {txt[:80]}")
+    for tbl in doc.tables:
+        for row in tbl.rows:
+            for cell in row.cells:
+                ctxt = cell.text
+                for bad_tok in ("`", "**", "—"):
+                    if bad_tok in ctxt:
+                        errors.append(f"Знайдено '{bad_tok}' у таблиці: {ctxt[:80]}")
+                for p in cell.paragraphs:
+                    if any(r.bold for r in p.runs):
+                        errors.append(f"Заборонений bold у комірці таблиці: {ctxt[:80]}")
 
-    full_text = "\n".join(txt for txt, _ in all_paragraphs)
-    # Перевірка рівно 1 входження "Висновки до розділу 1"
+    full_text = "\n".join(all_paragraphs)
     cnt_v1 = len(re.findall(r"^Висновки до розділу 1\s*$", full_text, flags=re.MULTILINE))
     if cnt_v1 != 1:
         errors.append(f"Очікувалося рівно 1 входження 'Висновки до розділу 1', знайдено {cnt_v1}")
 
-    # Перевірка обов’язкових заголовків
     required_headings = [
         "ВСТУП",
         "1 АНАЛІЗ ОБ’ЄКТУ ДОСЛІДЖЕННЯ",
@@ -1062,7 +1269,9 @@ def run_dstu_audit(docx_path: Path) -> None:
         if rh not in full_text:
             errors.append(f"Відсутній обов’язковий заголовок: {rh}")
 
-    # Перевірка цитування всіх джерел [1]..[12] у основному тексті (до СПИСКУ ЛІТЕРАТУРИ)
+    if "БП-19" not in full_text:
+        errors.append("У тексті документа відсутнє бізнес-правило БП-19")
+
     lit_pos = full_text.find("СПИСОК ВИКОРИСТАНОЇ ЛІТЕРАТУРИ")
     body_before_lit = full_text[:lit_pos] if lit_pos != -1 else full_text
     for num in range(1, 13):
@@ -1078,7 +1287,7 @@ def run_dstu_audit(docx_path: Path) -> None:
 
     print(
         f"DSTU audit PASSED: {len(doc.paragraphs)} paragraphs, {len(doc.tables)} tables, "
-        f"0 backticks, 0 '**', 0 em-dashes in prose, all [1]..[12] cited."
+        f"0 <w:shd>, 0 non-black, 0 forbidden bold, 0 backticks/'**'/'—', БП-19 & [1]..[12] OK."
     )
 
 
@@ -1090,6 +1299,7 @@ def main() -> None:
     root_dir = Path(__file__).resolve().parent.parent
     docs_dir = root_dir / "docs"
     sql_dir = root_dir / "sql"
+    data_dir = root_dir / "data"
     out_path = docs_dir / "coursework_full.docx"
 
     required_docs = [
@@ -1140,12 +1350,10 @@ def main() -> None:
     intro_lines, rest_00_lines = split_intro_and_analogs(docs_dir / "00_intro_and_analogs.md")
     domain_11_lines = read_domain_without_interim_conclusions(docs_dir / "02_domain_description.md")
 
-    # ВСТУП -> 1.1 -> 1.2 + Висновки 1 + Розділ 2
     render_markdown_lines(doc, intro_lines, docs_dir, chapter_page_break=True)
     render_markdown_lines(doc, domain_11_lines, docs_dir, chapter_page_break=True)
     render_markdown_lines(doc, rest_00_lines, docs_dir, chapter_page_break=True)
 
-    # Розділи 3, 4, 5–6, 7, ВИСНОВКИ + ЛІТЕРАТУРА
     for md_name in (
         "03_er_model_section.md",
         "04_relational_model.md",
@@ -1156,10 +1364,9 @@ def main() -> None:
         lines = (docs_dir / md_name).read_text(encoding="utf-8").splitlines()
         render_markdown_lines(doc, lines, docs_dir, chapter_page_break=True)
 
-    # Додатки А, Б, В
     append_appendix_a(doc, sql_dir)
-    append_appendix_b(doc, docs_dir)
-    append_appendix_v(doc, root_dir / "data" / "sample_import_data.csv")
+    append_appendix_b(doc, docs_dir, data_dir)
+    append_appendix_v(doc, data_dir / "sample_import_data.csv")
 
     doc.save(str(out_path))
     print(f"Saved {out_path} ({out_path.stat().st_size:,} bytes)")

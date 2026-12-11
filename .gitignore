@@ -10,6 +10,7 @@ __pycache__/
 # Бінарні Word-документи та презентації (перезбираються скриптами scripts/build_full_docx.py та scripts/build_pptx.py;
 # приберіть ці рядки, якщо хочете зберігати .docx/.pptx у приватному репозиторії)
 docs/*.docx
+docs/backup/
 presentation/*.pptx
 
 # Якщо не хочете заливати тексти пояснювальної записки в Git, розкоментуйте:

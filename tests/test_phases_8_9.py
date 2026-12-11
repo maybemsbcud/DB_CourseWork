@@ -417,7 +417,7 @@ class Phase8And9Tests(unittest.TestCase):
 
         snap_text = (PROJECT_ROOT / "docs" / "query_results_snapshot.md").read_text(encoding="utf-8")
         m = re.search(
-            r"### `fn_equipment_utilization_rate`\s*(.*?)\n---",
+            r"### `?fn_equipment_utilization_rate`?\s*(.*?)\n---",
             snap_text,
             flags=re.DOTALL,
         )

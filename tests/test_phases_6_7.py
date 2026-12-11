@@ -601,26 +601,124 @@ class Phase7TriggersFunctionsProceduresViewsTests(unittest.TestCase):
             "  1, 100.00 FROM inv, ord;",
             "БП-18",
         )
+        # Trigger 8/9: БП-19 negative checks (tariff mismatched by service_type, wingspan, currency, or date)
+        base_inv_with_order = (
+            "WITH ord AS ("
+            "  SELECT so.id AS order_id, so.service_type_id, a.airline_id, at.wingspan_category,"
+            "         COALESCE((so.actual_end AT TIME ZONE 'UTC')::DATE, (so.planned_end AT TIME ZONE 'UTC')::DATE) AS service_date"
+            "  FROM service_order so "
+            "  JOIN flight_turnaround ft ON ft.id = so.turnaround_id "
+            "  JOIN aircraft a ON a.id = ft.aircraft_id "
+            "  JOIN aircraft_type at ON at.id = a.aircraft_type_id "
+            "  WHERE so.status = 'Completed' "
+            "    AND COALESCE((so.actual_end AT TIME ZONE 'UTC')::DATE, (so.planned_end AT TIME ZONE 'UTC')::DATE) >= DATE '2026-01-01' "
+            "    AND NOT EXISTS (SELECT 1 FROM invoice_line il WHERE il.service_order_id = so.id) "
+            "  LIMIT 1"
+            "), inv AS ("
+            "  INSERT INTO invoice (contract_id, issued_by_id, issue_date, due_date, currency, status) "
+            "  SELECT (SELECT hc.id FROM handling_contract hc, ord WHERE hc.airline_id = ord.airline_id AND hc.status = 'Active' LIMIT 1), "
+            "         (SELECT er.employee_id FROM employee_role er JOIN role r ON r.id = er.role_id WHERE r.name = 'BillingManager' LIMIT 1), "
+            "         '2026-12-10', '2027-01-10', 'USD', 'Draft' RETURNING id"
+            ") "
+        )
+        # BP-19 #1: mismatched service_type_id
+        self.assert_tx_fails(
+            base_inv_with_order
+            + "INSERT INTO invoice_line (invoice_id, service_order_id, tariff_id, quantity, applied_unit_price) "
+            "SELECT inv.id, ord.order_id, "
+            "  (SELECT st.id FROM service_tariff st "
+            "    WHERE st.service_type_id <> ord.service_type_id "
+            "      AND st.wingspan_category = ord.wingspan_category "
+            "      AND st.currency = 'USD' "
+            "      AND ord.service_date BETWEEN st.valid_from AND COALESCE(st.valid_to, DATE '9999-12-31') LIMIT 1), "
+            "  1, 100.00 FROM inv, ord;",
+            "вид послуги тарифу",
+        )
+        # BP-19 #2: mismatched wingspan_category
+        self.assert_tx_fails(
+            base_inv_with_order
+            + "INSERT INTO invoice_line (invoice_id, service_order_id, tariff_id, quantity, applied_unit_price) "
+            "SELECT inv.id, ord.order_id, "
+            "  (SELECT st.id FROM service_tariff st "
+            "    WHERE st.service_type_id = ord.service_type_id "
+            "      AND st.wingspan_category <> ord.wingspan_category "
+            "      AND st.currency = 'USD' "
+            "      AND ord.service_date BETWEEN st.valid_from AND COALESCE(st.valid_to, DATE '9999-12-31') LIMIT 1), "
+            "  1, 100.00 FROM inv, ord;",
+            "категорія розмаху крила тарифу",
+        )
+        # BP-19 #3: mismatched currency (EUR tariff vs USD invoice)
+        self.assert_tx_fails(
+            "WITH ord AS ("
+            "  SELECT so.id AS order_id, so.service_type_id, a.airline_id, at.wingspan_category, "
+            "         COALESCE((so.actual_end AT TIME ZONE 'UTC')::DATE, (so.planned_end AT TIME ZONE 'UTC')::DATE) AS service_date "
+            "  FROM service_order so "
+            "  JOIN flight_turnaround ft ON ft.id = so.turnaround_id "
+            "  JOIN aircraft a ON a.id = ft.aircraft_id "
+            "  JOIN aircraft_type at ON at.id = a.aircraft_type_id "
+            "  WHERE so.status = 'Completed' "
+            "    AND COALESCE((so.actual_end AT TIME ZONE 'UTC')::DATE, (so.planned_end AT TIME ZONE 'UTC')::DATE) >= DATE '2026-01-01' "
+            "    AND NOT EXISTS (SELECT 1 FROM invoice_line il WHERE il.service_order_id = so.id) "
+            "  LIMIT 1"
+            ") "
+            "UPDATE service_tariff st "
+            "   SET currency = 'EUR' "
+            "  FROM ord "
+            " WHERE st.service_type_id = ord.service_type_id "
+            "   AND st.wingspan_category = ord.wingspan_category "
+            "   AND ord.service_date BETWEEN st.valid_from AND COALESCE(st.valid_to, DATE '9999-12-31');\n"
+            + base_inv_with_order
+            + "INSERT INTO invoice_line (invoice_id, service_order_id, tariff_id, quantity, applied_unit_price) "
+            "SELECT inv.id, ord.order_id, "
+            "  (SELECT st.id FROM service_tariff st "
+            "    WHERE st.service_type_id = ord.service_type_id "
+            "      AND st.wingspan_category = ord.wingspan_category "
+            "      AND st.currency = 'EUR' "
+            "      AND ord.service_date BETWEEN st.valid_from AND COALESCE(st.valid_to, DATE '9999-12-31') LIMIT 1), "
+            "  1, 100.00 FROM inv, ord;",
+            "валюта тарифу",
+        )
+        # BP-19 #4: tariff effective period does NOT cover service order completion date (2024 tariff on 2026 order)
+        self.assert_tx_fails(
+            base_inv_with_order
+            + "INSERT INTO invoice_line (invoice_id, service_order_id, tariff_id, quantity, applied_unit_price) "
+            "SELECT inv.id, ord.order_id, "
+            "  (SELECT st.id FROM service_tariff st "
+            "    WHERE st.service_type_id = ord.service_type_id "
+            "      AND st.wingspan_category = ord.wingspan_category "
+            "      AND st.currency = 'USD' "
+            "      AND ord.service_date NOT BETWEEN st.valid_from AND COALESCE(st.valid_to, DATE '9999-12-31') LIMIT 1), "
+            "  1, 100.00 FROM inv, ord;",
+            "не діє на дату виконання наряду",
+        )
         # Trigger 9: INSERT / UPDATE / DELETE on invoice_line auto-recalculates invoice.total_amount (БП-16)
         out = self.assert_tx_ok(
             "WITH ord AS ("
-            "  SELECT so.id AS order_id, so.service_type_id, a.airline_id, at.wingspan_category "
+            "  SELECT so.id AS order_id, so.service_type_id, a.airline_id, at.wingspan_category, "
+            "         COALESCE((so.actual_end AT TIME ZONE 'UTC')::DATE, (so.planned_end AT TIME ZONE 'UTC')::DATE) AS service_date "
             "  FROM service_order so "
             "  JOIN flight_turnaround ft ON ft.id = so.turnaround_id "
             "  JOIN aircraft a ON a.id = ft.aircraft_id "
             "  JOIN aircraft_type at ON at.id = a.aircraft_type_id "
             "  WHERE so.status = 'Completed' "
             "    AND NOT EXISTS (SELECT 1 FROM invoice_line il WHERE il.service_order_id = so.id) "
+            "    AND EXISTS (SELECT 1 FROM handling_contract hc WHERE hc.airline_id = a.airline_id AND hc.status = 'Active') "
             "  LIMIT 1"
             ") "
-            "INSERT INTO invoice (id, contract_id, issued_by_id, issue_date, due_date, status) "
+            "INSERT INTO invoice (id, contract_id, issued_by_id, issue_date, due_date, currency, status) "
             "SELECT 999500, "
             "       (SELECT hc.id FROM handling_contract hc, ord WHERE hc.airline_id = ord.airline_id AND hc.status = 'Active' LIMIT 1), "
             "       (SELECT er.employee_id FROM employee_role er JOIN role r ON r.id = er.role_id WHERE r.name = 'BillingManager' LIMIT 1), "
-            "       '2026-12-10', '2027-01-10', 'Draft' FROM ord;\n"
+            "       '2026-12-10', '2027-01-10', 'USD', 'Draft' FROM ord;\n"
             "INSERT INTO invoice_line (id, invoice_id, service_order_id, tariff_id, quantity, applied_unit_price) "
             "SELECT 999501, 999500, so.id, "
-            "  (SELECT st.id FROM service_tariff st WHERE st.service_type_id = so.service_type_id AND st.wingspan_category = at.wingspan_category ORDER BY st.valid_from DESC LIMIT 1), "
+            "  (SELECT st.id FROM service_tariff st "
+            "    WHERE st.service_type_id = so.service_type_id "
+            "      AND st.wingspan_category = at.wingspan_category "
+            "      AND st.currency = 'USD' "
+            "      AND COALESCE((so.actual_end AT TIME ZONE 'UTC')::DATE, (so.planned_end AT TIME ZONE 'UTC')::DATE) "
+            "          BETWEEN st.valid_from AND COALESCE(st.valid_to, DATE '9999-12-31') "
+            "    ORDER BY st.valid_from DESC LIMIT 1), "
             "  2.00, 150.00 "
             "FROM service_order so "
             "JOIN flight_turnaround ft ON ft.id = so.turnaround_id "

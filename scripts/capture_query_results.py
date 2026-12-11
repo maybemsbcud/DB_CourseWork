@@ -14,7 +14,6 @@ import os
 import re
 import subprocess
 from dataclasses import dataclass
-from datetime import datetime, timezone
 from pathlib import Path
 
 QUERY_HEADER_RE = re.compile(r"^--\s*(Q\d{2})\s*\|\s*(.+)$")
@@ -146,7 +145,7 @@ def render_markdown_table(headers: list[str], rows: list[list[str]], max_rows: i
         "| " + " | ".join("---" for _ in headers) + " |",
     ]
     if not preview:
-        lines.append("| " + " | ".join("—" for _ in headers) + " |")
+        lines.append("| " + " | ".join("–" for _ in headers) + " |")
     else:
         for r in preview:
             padded = list(r) + [""] * max(0, len(headers) - len(r))
@@ -167,18 +166,15 @@ def main() -> None:
     if len(queries) != 22:
         raise RuntimeError(f"Очікувалося 22 запити Q01–Q22, знайдено {len(queries)}")
 
-    generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
-
     md: list[str] = [
         "# Знімок результатів запитів, функцій, представлень та процедур (Фаза 9)",
         "",
-        f"**Згенеровано:** `{generated_at}`  ",
-        "**БД:** `airport_ground_handling` (`PostgreSQL 16`)  ",
-        "**Примітка:** У таблицях показано перші до 10 рядків; `row_count` відображає точну кількість рядків результату. Виклики процедур виконано в атомарній транзакції з `ROLLBACK` без зміни еталонних 126 534 рядків.",
+        "БД: airport_ground_handling (PostgreSQL 16)  ",
+        "Примітка: У таблицях показано перші до 10 рядків; row_count відображає точну кількість рядків результату. Виклики процедур виконано в атомарній транзакції з ROLLBACK без зміни еталонних 126 534 рядків.",
         "",
         "---",
         "",
-        "## 1. Аналітичні запити `Q01`–`Q22` (`sql/07_queries.sql`)",
+        "## 1. Аналітичні запити Q01–Q22 (sql/07_queries.sql)",
         "",
     ]
 
@@ -189,14 +185,14 @@ def main() -> None:
     for q in queries:
         headers, rows = run_psql_csv(env, f"{q.sql};\n")
         cnt = len(rows)
-        summary_rows.append([q.code, q.purpose, q.rules or "—", str(cnt)])
+        summary_rows.append([q.code, q.purpose, q.rules or "–", str(cnt)])
 
         md.extend([
             f"### {q.code}: {q.purpose}",
             "",
-            f"- **Бізнес-правила:** {q.rules or '—'}",
-            f"- **Опис:** {q.description or '—'}",
-            f"- **Кількість рядків (`row_count`):** `{cnt}`",
+            f"- Бізнес-правила: {q.rules or '–'}",
+            f"- Опис: {q.description or '–'}",
+            f"- Кількість рядків (row_count): {cnt}",
             "",
             render_markdown_table(headers, rows, max_rows=10),
             "",
@@ -204,16 +200,16 @@ def main() -> None:
 
     # Вставляємо зведену таблицю одразу після заголовка розділу 1
     summary_md = [
-        "| Код | Призначення | Бізнес-правила | `row_count` |",
+        "| Код | Призначення | Бізнес-правила | row_count |",
         "|---|---|---|---:|",
-    ] + [f"| **{r[0]}** | {md_escape(r[1])} | {md_escape(r[2])} | {r[3]} |" for r in summary_rows] + [""]
-    insert_idx = md.index("## 1. Аналітичні запити `Q01`–`Q22` (`sql/07_queries.sql`)") + 2
+    ] + [f"| {r[0]} | {md_escape(r[1])} | {md_escape(r[2])} | {r[3]} |" for r in summary_rows] + [""]
+    insert_idx = md.index("## 1. Аналітичні запити Q01–Q22 (sql/07_queries.sql)") + 2
     md[insert_idx:insert_idx] = summary_md
 
     # -------------------------------------------------------------------------
     # 2. Збережені функції (6 функцій fn_*)
     # -------------------------------------------------------------------------
-    md.extend(["---", "", "## 2. Збережені функції (`sql/05_functions_procedures.sql`)", ""])
+    md.extend(["---", "", "## 2. Збережені функції (sql/05_functions_procedures.sql)", ""])
 
     functions_spec: list[tuple[str, str]] = [
         (
@@ -249,9 +245,9 @@ def main() -> None:
     for fn_name, fn_sql in functions_spec:
         headers, rows = run_psql_csv(env, fn_sql + "\n")
         md.extend([
-            f"### `{fn_name}`",
+            f"### {fn_name}",
             "",
-            f"- **Кількість рядків (`row_count`):** `{len(rows)}`",
+            f"- Кількість рядків (row_count): {len(rows)}",
             "",
             render_markdown_table(headers, rows, max_rows=10),
             "",
@@ -260,7 +256,7 @@ def main() -> None:
     # -------------------------------------------------------------------------
     # 3. Представлення (4 представлення: 3 VIEW + 1 MATERIALIZED VIEW)
     # -------------------------------------------------------------------------
-    md.extend(["---", "", "## 3. Представлення та матеріалізоване представлення (`sql/06_views.sql`)", ""])
+    md.extend(["---", "", "## 3. Представлення та матеріалізоване представлення (sql/06_views.sql)", ""])
 
     views_list = [
         "vw_active_turnaround_board",
@@ -273,9 +269,9 @@ def main() -> None:
         total_cnt = cnt_rows[0][0] if cnt_rows else "0"
         headers, rows = run_psql_csv(env, f"SELECT * FROM {v_name} LIMIT 10;\n")
         md.extend([
-            f"### `{v_name}`",
+            f"### {v_name}",
             "",
-            f"- **Загальна кількість рядків (`COUNT(*)`):** `{total_cnt}`",
+            f"- Загальна кількість рядків (COUNT(*)): {total_cnt}",
             "",
             render_markdown_table(headers, rows, max_rows=10),
             "",
@@ -287,7 +283,7 @@ def main() -> None:
     md.extend([
         "---",
         "",
-        "## 4. Збережені процедури (наскрізний сценарій у відкатуваній транзакції `BEGIN ... ROLLBACK`)",
+        "## 4. Збережені процедури (наскрізний сценарій у відкатуваній транзакції BEGIN ... ROLLBACK)",
         "",
     ])
 
@@ -443,7 +439,7 @@ ROLLBACK;
     md.append(render_markdown_table(sp_headers, sp_rows, max_rows=10))
     md.extend([
         "",
-        f"- **Перевірка відкату (`ROLLBACK`):** у `flight_turnaround` після завершення транзакції залишилось `{ft_cnt}` рядків.",
+        f"- Перевірка відкату (ROLLBACK): у flight_turnaround після завершення транзакції залишилось {ft_cnt} рядків.",
         "",
     ])
 

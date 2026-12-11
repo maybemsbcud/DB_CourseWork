@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10 22:13:43 UTC",
+  "generated_at": "2026-12-11 09:10:47 UTC",
   "queries": [
     "Q04",
     "Q08",
@@ -25,8 +25,8 @@
       "rules": "БП-6",
       "description": "Вузька селективна вибірка нарядів у статусах Planned, Assigned, InProgress на найближчі 72 години із прив'язкою до стоянки та борту (Benchmark #1).",
       "before": {
-        "median_execution_time_ms": 3.459,
-        "median_planning_time_ms": 2.55,
+        "median_execution_time_ms": 3.681,
+        "median_planning_time_ms": 3.033,
         "median_shared_hit_blocks": 558,
         "median_shared_read_blocks": 0,
         "median_shared_buffers_total": 558,
@@ -40,8 +40,8 @@
         ],
         "runs": [
           {
-            "execution_time_ms": 4.131,
-            "planning_time_ms": 2.511,
+            "execution_time_ms": 4.087,
+            "planning_time_ms": 3.033,
             "shared_hit_blocks": 558,
             "shared_read_blocks": 0,
             "shared_buffers_total": 558,
@@ -55,8 +55,8 @@
             ]
           },
           {
-            "execution_time_ms": 3.459,
-            "planning_time_ms": 2.55,
+            "execution_time_ms": 3.403,
+            "planning_time_ms": 3.38,
             "shared_hit_blocks": 558,
             "shared_read_blocks": 0,
             "shared_buffers_total": 558,
@@ -70,8 +70,8 @@
             ]
           },
           {
-            "execution_time_ms": 3.37,
-            "planning_time_ms": 3.262,
+            "execution_time_ms": 3.681,
+            "planning_time_ms": 2.443,
             "shared_hit_blocks": 558,
             "shared_read_blocks": 0,
             "shared_buffers_total": 558,
@@ -85,11 +85,11 @@
             ]
           }
         ],
-        "explain_text": "Sort  (cost=1248.57..1248.72 rows=63 width=92) (actual time=3.190..3.209 rows=626 loops=1)\n  Sort Key: so.planned_start, so.id\n  Sort Method: quicksort  Memory: 100kB\n  Buffers: shared hit=558\n  ->  Hash Left Join  (cost=1041.77..1246.68 rows=63 width=92) (actual time=2.569..3.009 rows=626 loops=1)\n        Hash Cond: (ft.stand_id = s.id)\n        Buffers: shared hit=552\n        ->  Hash Join  (cost=1040.10..1244.82 rows=63 width=96) (actual time=2.542..2.903 rows=626 loops=1)\n              Hash Cond: (so.service_type_id = stype.id)\n              Buffers: shared hit=551\n              ->  Hash Join  (cost=1038.64..1243.17 rows=63 width=68) (actual time=2.515..2.800 rows=626 loops=1)\n                    Hash Cond: (a.airline_id = al.id)\n                    Buffers: shared hit=550\n                    ->  Hash Join  (cost=1037.38..1241.68 rows=63 width=73) (actual time=2.487..2.702 rows=626 loops=1)\n                          Hash Cond: (ft.aircraft_id = a.id)\n                          Buffers: shared hit=549\n                          ->  Hash Join  (cost=1035.25..1239.38 rows=63 width=66) (actual time=2.457..2.597 rows=626 loops=1)\n                                Hash Cond: (ft.id = so.turnaround_id)\n                                Buffers: shared hit=548\n                                ->  Seq Scan on flight_turnaround ft  (cost=0.00..151.00 rows=6000 width=36) (actual time=0.005..0.291 rows=6000 loops=1)\n                                      Buffers: shared hit=91\n                                ->  Hash  (cost=1034.46..1034.46 rows=63 width=46) (actual time=1.887..1.887 rows=626 loops=1)\n                                      Buckets: 1024  Batches: 1  Memory Usage: 58kB\n                                      Buffers: shared hit=457\n                                      ->  Seq Scan on service_order so  (cost=0.00..1034.46 rows=63 width=46) (actual time=1.541..1.796 rows=626 loops=1)\n                                            Filter: ((planned_start >= '2026-12-10 00:00:00+00'::timestamp with time zone) AND (planned_start < '2026-12-13 00:00:00+00'::timestamp with time zone) AND ((status)::text = ANY ('{Planned,Assigned,InProgress}'::text[])))\n                                            Rows Removed by Filter: 30172\n                                            Buffers: shared hit=457\n                          ->  Hash  (cost=1.50..1.50 rows=50 width=23) (actual time=0.013..0.013 rows=50 loops=1)\n                                Buckets: 1024  Batches: 1  Memory Usage: 11kB\n                                Buffers: shared hit=1\n                                ->  Seq Scan on aircraft a  (cost=0.00..1.50 rows=50 width=23) (actual time=0.001..0.005 rows=50 loops=1)\n                                      Buffers: shared hit=1\n                    ->  Hash  (cost=1.12..1.12 rows=12 width=11) (actual time=0.014..0.014 rows=12 loops=1)\n                          Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                          Buffers: shared hit=1\n                          ->  Seq Scan on airline al  (cost=0.00..1.12 rows=12 width=11) (actual time=0.005..0.005 rows=12 loops=1)\n                                Buffers: shared hit=1\n              ->  Hash  (cost=1.20..1.20 rows=20 width=44) (actual time=0.015..0.015 rows=20 loops=1)\n                    Buckets: 1024  Batches: 1  Memory Usage: 10kB\n                    Buffers: shared hit=1\n                    ->  Seq Scan on service_type stype  (cost=0.00..1.20 rows=20 width=44) (actual time=0.003..0.004 rows=20 loops=1)\n                          Buffers: shared hit=1\n        ->  Hash  (cost=1.30..1.30 rows=30 width=12) (actual time=0.011..0.011 rows=30 loops=1)\n              Buckets: 1024  Batches: 1  Memory Usage: 10kB\n              Buffers: shared hit=1\n              ->  Seq Scan on stand s  (cost=0.00..1.30 rows=30 width=12) (actual time=0.002..0.004 rows=30 loops=1)\n                    Buffers: shared hit=1\nPlanning:\n  Buffers: shared hit=456\nPlanning Time: 2.497 ms\nExecution Time: 3.392 ms"
+        "explain_text": "Sort  (cost=1248.57..1248.72 rows=63 width=92) (actual time=3.179..3.199 rows=626 loops=1)\n  Sort Key: so.planned_start, so.id\n  Sort Method: quicksort  Memory: 100kB\n  Buffers: shared hit=558\n  ->  Hash Left Join  (cost=1041.77..1246.68 rows=63 width=92) (actual time=2.576..3.004 rows=626 loops=1)\n        Hash Cond: (ft.stand_id = s.id)\n        Buffers: shared hit=552\n        ->  Hash Join  (cost=1040.10..1244.82 rows=63 width=96) (actual time=2.550..2.901 rows=626 loops=1)\n              Hash Cond: (so.service_type_id = stype.id)\n              Buffers: shared hit=551\n              ->  Hash Join  (cost=1038.64..1243.17 rows=63 width=68) (actual time=2.525..2.800 rows=626 loops=1)\n                    Hash Cond: (a.airline_id = al.id)\n                    Buffers: shared hit=550\n                    ->  Hash Join  (cost=1037.38..1241.68 rows=63 width=73) (actual time=2.503..2.707 rows=626 loops=1)\n                          Hash Cond: (ft.aircraft_id = a.id)\n                          Buffers: shared hit=549\n                          ->  Hash Join  (cost=1035.25..1239.38 rows=63 width=66) (actual time=2.474..2.602 rows=626 loops=1)\n                                Hash Cond: (ft.id = so.turnaround_id)\n                                Buffers: shared hit=548\n                                ->  Seq Scan on flight_turnaround ft  (cost=0.00..151.00 rows=6000 width=36) (actual time=0.005..0.306 rows=6000 loops=1)\n                                      Buffers: shared hit=91\n                                ->  Hash  (cost=1034.46..1034.46 rows=63 width=46) (actual time=1.833..1.834 rows=626 loops=1)\n                                      Buckets: 1024  Batches: 1  Memory Usage: 58kB\n                                      Buffers: shared hit=457\n                                      ->  Seq Scan on service_order so  (cost=0.00..1034.46 rows=63 width=46) (actual time=1.498..1.741 rows=626 loops=1)\n                                            Filter: ((planned_start >= '2026-12-10 00:00:00+00'::timestamp with time zone) AND (planned_start < '2026-12-13 00:00:00+00'::timestamp with time zone) AND ((status)::text = ANY ('{Planned,Assigned,InProgress}'::text[])))\n                                            Rows Removed by Filter: 30172\n                                            Buffers: shared hit=457\n                          ->  Hash  (cost=1.50..1.50 rows=50 width=23) (actual time=0.013..0.013 rows=50 loops=1)\n                                Buckets: 1024  Batches: 1  Memory Usage: 11kB\n                                Buffers: shared hit=1\n                                ->  Seq Scan on aircraft a  (cost=0.00..1.50 rows=50 width=23) (actual time=0.002..0.005 rows=50 loops=1)\n                                      Buffers: shared hit=1\n                    ->  Hash  (cost=1.12..1.12 rows=12 width=11) (actual time=0.008..0.008 rows=12 loops=1)\n                          Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                          Buffers: shared hit=1\n                          ->  Seq Scan on airline al  (cost=0.00..1.12 rows=12 width=11) (actual time=0.002..0.003 rows=12 loops=1)\n                                Buffers: shared hit=1\n              ->  Hash  (cost=1.20..1.20 rows=20 width=44) (actual time=0.012..0.012 rows=20 loops=1)\n                    Buckets: 1024  Batches: 1  Memory Usage: 10kB\n                    Buffers: shared hit=1\n                    ->  Seq Scan on service_type stype  (cost=0.00..1.20 rows=20 width=44) (actual time=0.003..0.005 rows=20 loops=1)\n                          Buffers: shared hit=1\n        ->  Hash  (cost=1.30..1.30 rows=30 width=12) (actual time=0.011..0.011 rows=30 loops=1)\n              Buckets: 1024  Batches: 1  Memory Usage: 10kB\n              Buffers: shared hit=1\n              ->  Seq Scan on stand s  (cost=0.00..1.30 rows=30 width=12) (actual time=0.002..0.004 rows=30 loops=1)\n                    Buffers: shared hit=1\nPlanning:\n  Buffers: shared hit=459\nPlanning Time: 2.495 ms\nExecution Time: 3.376 ms"
       },
       "after": {
-        "median_execution_time_ms": 1.814,
-        "median_planning_time_ms": 3.166,
+        "median_execution_time_ms": 1.782,
+        "median_planning_time_ms": 3.365,
         "median_shared_hit_blocks": 142,
         "median_shared_read_blocks": 0,
         "median_shared_buffers_total": 142,
@@ -103,8 +103,8 @@
         ],
         "runs": [
           {
-            "execution_time_ms": 1.697,
-            "planning_time_ms": 3.166,
+            "execution_time_ms": 1.856,
+            "planning_time_ms": 3.273,
             "shared_hit_blocks": 142,
             "shared_read_blocks": 0,
             "shared_buffers_total": 142,
@@ -118,8 +118,8 @@
             ]
           },
           {
-            "execution_time_ms": 2.229,
-            "planning_time_ms": 3.098,
+            "execution_time_ms": 1.782,
+            "planning_time_ms": 3.365,
             "shared_hit_blocks": 142,
             "shared_read_blocks": 0,
             "shared_buffers_total": 142,
@@ -133,8 +133,8 @@
             ]
           },
           {
-            "execution_time_ms": 1.814,
-            "planning_time_ms": 3.673,
+            "execution_time_ms": 1.74,
+            "planning_time_ms": 3.381,
             "shared_hit_blocks": 142,
             "shared_read_blocks": 0,
             "shared_buffers_total": 142,
@@ -148,9 +148,9 @@
             ]
           }
         ],
-        "explain_text": "Sort  (cost=224.20..224.36 rows=63 width=92) (actual time=1.551..1.571 rows=626 loops=1)\n  Sort Key: so.planned_start, so.id\n  Sort Method: quicksort  Memory: 100kB\n  Buffers: shared hit=142\n  ->  Hash Left Join  (cost=17.40..222.32 rows=63 width=92) (actual time=0.944..1.369 rows=626 loops=1)\n        Hash Cond: (ft.stand_id = s.id)\n        Buffers: shared hit=136\n        ->  Hash Join  (cost=15.73..220.45 rows=63 width=96) (actual time=0.921..1.274 rows=626 loops=1)\n              Hash Cond: (so.service_type_id = stype.id)\n              Buffers: shared hit=135\n              ->  Hash Join  (cost=14.28..218.81 rows=63 width=68) (actual time=0.890..1.170 rows=626 loops=1)\n                    Hash Cond: (a.airline_id = al.id)\n                    Buffers: shared hit=134\n                    ->  Hash Join  (cost=13.01..217.31 rows=63 width=73) (actual time=0.868..1.076 rows=626 loops=1)\n                          Hash Cond: (ft.aircraft_id = a.id)\n                          Buffers: shared hit=133\n                          ->  Hash Join  (cost=10.88..215.01 rows=63 width=66) (actual time=0.840..0.975 rows=626 loops=1)\n                                Hash Cond: (ft.id = so.turnaround_id)\n                                Buffers: shared hit=132\n                                ->  Seq Scan on flight_turnaround ft  (cost=0.00..151.00 rows=6000 width=36) (actual time=0.006..0.279 rows=6000 loops=1)\n                                      Buffers: shared hit=91\n                                ->  Hash  (cost=10.10..10.10 rows=63 width=46) (actual time=0.277..0.277 rows=626 loops=1)\n                                      Buckets: 1024  Batches: 1  Memory Usage: 58kB\n                                      Buffers: shared hit=41\n                                      ->  Index Scan using idx_service_order_active_turnaround on service_order so  (cost=0.28..10.10 rows=63 width=46) (actual time=0.014..0.185 rows=626 loops=1)\n                                            Index Cond: ((planned_start >= '2026-12-10 00:00:00+00'::timestamp with time zone) AND (planned_start < '2026-12-13 00:00:00+00'::timestamp with time zone))\n                                            Buffers: shared hit=41\n                          ->  Hash  (cost=1.50..1.50 rows=50 width=23) (actual time=0.014..0.014 rows=50 loops=1)\n                                Buckets: 1024  Batches: 1  Memory Usage: 11kB\n                                Buffers: shared hit=1\n                                ->  Seq Scan on aircraft a  (cost=0.00..1.50 rows=50 width=23) (actual time=0.001..0.004 rows=50 loops=1)\n                                      Buffers: shared hit=1\n                    ->  Hash  (cost=1.12..1.12 rows=12 width=11) (actual time=0.010..0.010 rows=12 loops=1)\n                          Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                          Buffers: shared hit=1\n                          ->  Seq Scan on airline al  (cost=0.00..1.12 rows=12 width=11) (actual time=0.004..0.005 rows=12 loops=1)\n                                Buffers: shared hit=1\n              ->  Hash  (cost=1.20..1.20 rows=20 width=44) (actual time=0.017..0.018 rows=20 loops=1)\n                    Buckets: 1024  Batches: 1  Memory Usage: 10kB\n                    Buffers: shared hit=1\n                    ->  Seq Scan on service_type stype  (cost=0.00..1.20 rows=20 width=44) (actual time=0.003..0.004 rows=20 loops=1)\n                          Buffers: shared hit=1\n        ->  Hash  (cost=1.30..1.30 rows=30 width=12) (actual time=0.010..0.010 rows=30 loops=1)\n              Buckets: 1024  Batches: 1  Memory Usage: 10kB\n              Buffers: shared hit=1\n              ->  Seq Scan on stand s  (cost=0.00..1.30 rows=30 width=12) (actual time=0.001..0.003 rows=30 loops=1)\n                    Buffers: shared hit=1\nPlanning:\n  Buffers: shared hit=582\nPlanning Time: 3.316 ms\nExecution Time: 1.806 ms"
+        "explain_text": "Sort  (cost=224.20..224.36 rows=63 width=92) (actual time=2.296..2.318 rows=626 loops=1)\n  Sort Key: so.planned_start, so.id\n  Sort Method: quicksort  Memory: 100kB\n  Buffers: shared hit=142\n  ->  Hash Left Join  (cost=17.40..222.32 rows=63 width=92) (actual time=1.665..2.113 rows=626 loops=1)\n        Hash Cond: (ft.stand_id = s.id)\n        Buffers: shared hit=136\n        ->  Hash Join  (cost=15.73..220.45 rows=63 width=96) (actual time=1.623..1.996 rows=626 loops=1)\n              Hash Cond: (so.service_type_id = stype.id)\n              Buffers: shared hit=135\n              ->  Hash Join  (cost=14.28..218.81 rows=63 width=68) (actual time=1.583..1.875 rows=626 loops=1)\n                    Hash Cond: (a.airline_id = al.id)\n                    Buffers: shared hit=134\n                    ->  Hash Join  (cost=13.01..217.31 rows=63 width=73) (actual time=1.563..1.781 rows=626 loops=1)\n                          Hash Cond: (ft.aircraft_id = a.id)\n                          Buffers: shared hit=133\n                          ->  Hash Join  (cost=10.88..215.01 rows=63 width=66) (actual time=1.499..1.641 rows=626 loops=1)\n                                Hash Cond: (ft.id = so.turnaround_id)\n                                Buffers: shared hit=132\n                                ->  Seq Scan on flight_turnaround ft  (cost=0.00..151.00 rows=6000 width=36) (actual time=0.013..0.528 rows=6000 loops=1)\n                                      Buffers: shared hit=91\n                                ->  Hash  (cost=10.10..10.10 rows=63 width=46) (actual time=0.395..0.396 rows=626 loops=1)\n                                      Buckets: 1024  Batches: 1  Memory Usage: 58kB\n                                      Buffers: shared hit=41\n                                      ->  Index Scan using idx_service_order_active_turnaround on service_order so  (cost=0.28..10.10 rows=63 width=46) (actual time=0.028..0.215 rows=626 loops=1)\n                                            Index Cond: ((planned_start >= '2026-12-10 00:00:00+00'::timestamp with time zone) AND (planned_start < '2026-12-13 00:00:00+00'::timestamp with time zone))\n                                            Buffers: shared hit=41\n                          ->  Hash  (cost=1.50..1.50 rows=50 width=23) (actual time=0.044..0.044 rows=50 loops=1)\n                                Buckets: 1024  Batches: 1  Memory Usage: 11kB\n                                Buffers: shared hit=1\n                                ->  Seq Scan on aircraft a  (cost=0.00..1.50 rows=50 width=23) (actual time=0.002..0.009 rows=50 loops=1)\n                                      Buffers: shared hit=1\n                    ->  Hash  (cost=1.12..1.12 rows=12 width=11) (actual time=0.008..0.008 rows=12 loops=1)\n                          Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                          Buffers: shared hit=1\n                          ->  Seq Scan on airline al  (cost=0.00..1.12 rows=12 width=11) (actual time=0.001..0.003 rows=12 loops=1)\n                                Buffers: shared hit=1\n              ->  Hash  (cost=1.20..1.20 rows=20 width=44) (actual time=0.014..0.014 rows=20 loops=1)\n                    Buckets: 1024  Batches: 1  Memory Usage: 10kB\n                    Buffers: shared hit=1\n                    ->  Seq Scan on service_type stype  (cost=0.00..1.20 rows=20 width=44) (actual time=0.003..0.005 rows=20 loops=1)\n                          Buffers: shared hit=1\n        ->  Hash  (cost=1.30..1.30 rows=30 width=12) (actual time=0.020..0.020 rows=30 loops=1)\n              Buckets: 1024  Batches: 1  Memory Usage: 10kB\n              Buffers: shared hit=1\n              ->  Seq Scan on stand s  (cost=0.00..1.30 rows=30 width=12) (actual time=0.003..0.006 rows=30 loops=1)\n                    Buffers: shared hit=1\nPlanning:\n  Buffers: shared hit=585\nPlanning Time: 3.139 ms\nExecution Time: 2.500 ms"
       },
-      "speedup_x": 1.91,
+      "speedup_x": 2.07,
       "buffer_reduction_pct": 74.55,
       "scan_types": {
         "before": [
@@ -177,8 +177,8 @@
       "rules": "БП-8, БП-9",
       "description": "Кількість відпрацьованих нарядів та сумарна тривалість змін працівників за перший тиждень листопада 2026 року (Benchmark #2).",
       "before": {
-        "median_execution_time_ms": 5.324,
-        "median_planning_time_ms": 1.802,
+        "median_execution_time_ms": 5.851,
+        "median_planning_time_ms": 1.772,
         "median_shared_hit_blocks": 862,
         "median_shared_read_blocks": 0,
         "median_shared_buffers_total": 862,
@@ -190,8 +190,8 @@
         ],
         "runs": [
           {
-            "execution_time_ms": 6.271,
-            "planning_time_ms": 2.781,
+            "execution_time_ms": 5.851,
+            "planning_time_ms": 1.772,
             "shared_hit_blocks": 862,
             "shared_read_blocks": 0,
             "shared_buffers_total": 862,
@@ -203,8 +203,8 @@
             ]
           },
           {
-            "execution_time_ms": 5.181,
-            "planning_time_ms": 1.782,
+            "execution_time_ms": 6.71,
+            "planning_time_ms": 1.724,
             "shared_hit_blocks": 862,
             "shared_read_blocks": 0,
             "shared_buffers_total": 862,
@@ -216,8 +216,8 @@
             ]
           },
           {
-            "execution_time_ms": 5.324,
-            "planning_time_ms": 1.802,
+            "execution_time_ms": 5.805,
+            "planning_time_ms": 1.91,
             "shared_hit_blocks": 862,
             "shared_read_blocks": 0,
             "shared_buffers_total": 862,
@@ -229,11 +229,11 @@
             ]
           }
         ],
-        "explain_text": "Sort  (cost=1935.11..1935.31 rows=80 width=109) (actual time=5.120..5.124 rows=38 loops=1)\n  Sort Key: (round(sum((EXTRACT(epoch FROM (ca.finished_at - ca.started_at)) / 3600.0)), 2)) DESC, (count(ca.service_order_id)) DESC, e.personnel_number\n  Sort Method: quicksort  Memory: 29kB\n  Buffers: shared hit=862\n  ->  GroupAggregate  (cost=1927.24..1932.58 rows=80 width=109) (actual time=4.974..5.058 rows=38 loops=1)\n        Group Key: e.id\n        Buffers: shared hit=853\n        ->  Sort  (cost=1927.24..1927.83 rows=237 width=93) (actual time=4.958..4.967 rows=246 loops=1)\n              Sort Key: e.id\n              Sort Method: quicksort  Memory: 55kB\n              Buffers: shared hit=853\n              ->  Hash Join  (cost=995.14..1917.89 rows=237 width=93) (actual time=4.351..4.901 rows=246 loops=1)\n                    Hash Cond: (so.service_type_id = stype.id)\n                    Buffers: shared hit=853\n                    ->  Hash Join  (cost=993.69..1915.68 rows=237 width=101) (actual time=4.323..4.846 rows=246 loops=1)\n                          Hash Cond: (ca.employee_id = e.id)\n                          Buffers: shared hit=852\n                          ->  Hash Join  (cost=989.89..1911.23 rows=237 width=40) (actual time=4.279..4.771 rows=246 loops=1)\n                                Hash Cond: (so.id = ca.service_order_id)\n                                Buffers: shared hit=850\n                                ->  Seq Scan on service_order so  (cost=0.00..764.98 rows=30798 width=16) (actual time=0.004..1.464 rows=30798 loops=1)\n                                      Buffers: shared hit=457\n                                ->  Hash  (cost=986.92..986.92 rows=237 width=32) (actual time=1.646..1.647 rows=246 loops=1)\n                                      Buckets: 1024  Batches: 1  Memory Usage: 24kB\n                                      Buffers: shared hit=393\n                                      ->  Seq Scan on crew_assignment ca  (cost=0.00..986.92 rows=237 width=32) (actual time=1.370..1.607 rows=246 loops=1)\n                                            Filter: ((started_at >= '2026-11-01 00:00:00+00'::timestamp with time zone) AND (started_at < '2026-11-08 00:00:00+00'::timestamp with time zone))\n                                            Rows Removed by Filter: 39349\n                                            Buffers: shared hit=393\n                          ->  Hash  (cost=2.80..2.80 rows=80 width=69) (actual time=0.034..0.034 rows=80 loops=1)\n                                Buckets: 1024  Batches: 1  Memory Usage: 17kB\n                                Buffers: shared hit=2\n                                ->  Seq Scan on employee e  (cost=0.00..2.80 rows=80 width=69) (actual time=0.007..0.018 rows=80 loops=1)\n                                      Buffers: shared hit=2\n                    ->  Hash  (cost=1.20..1.20 rows=20 width=8) (actual time=0.012..0.012 rows=20 loops=1)\n                          Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                          Buffers: shared hit=1\n                          ->  Seq Scan on service_type stype  (cost=0.00..1.20 rows=20 width=8) (actual time=0.003..0.004 rows=20 loops=1)\n                                Buffers: shared hit=1\nPlanning:\n  Buffers: shared hit=348\nPlanning Time: 1.869 ms\nExecution Time: 5.263 ms"
+        "explain_text": "Sort  (cost=1934.56..1934.76 rows=80 width=109) (actual time=5.113..5.116 rows=38 loops=1)\n  Sort Key: (round(sum((EXTRACT(epoch FROM (ca.finished_at - ca.started_at)) / 3600.0)), 2)) DESC, (count(ca.service_order_id)) DESC, e.personnel_number\n  Sort Method: quicksort  Memory: 29kB\n  Buffers: shared hit=862\n  ->  GroupAggregate  (cost=1926.79..1932.03 rows=80 width=109) (actual time=4.964..5.046 rows=38 loops=1)\n        Group Key: e.id\n        Buffers: shared hit=853\n        ->  Sort  (cost=1926.79..1927.37 rows=231 width=93) (actual time=4.951..4.960 rows=246 loops=1)\n              Sort Key: e.id\n              Sort Method: quicksort  Memory: 55kB\n              Buffers: shared hit=853\n              ->  Hash Join  (cost=995.06..1917.72 rows=231 width=93) (actual time=4.365..4.892 rows=246 loops=1)\n                    Hash Cond: (so.service_type_id = stype.id)\n                    Buffers: shared hit=853\n                    ->  Hash Join  (cost=993.61..1915.53 rows=231 width=101) (actual time=4.340..4.841 rows=246 loops=1)\n                          Hash Cond: (ca.employee_id = e.id)\n                          Buffers: shared hit=852\n                          ->  Hash Join  (cost=989.81..1911.09 rows=231 width=40) (actual time=4.303..4.775 rows=246 loops=1)\n                                Hash Cond: (so.id = ca.service_order_id)\n                                Buffers: shared hit=850\n                                ->  Seq Scan on service_order so  (cost=0.00..764.98 rows=30798 width=16) (actual time=0.004..1.439 rows=30798 loops=1)\n                                      Buffers: shared hit=457\n                                ->  Hash  (cost=986.92..986.92 rows=231 width=32) (actual time=1.697..1.697 rows=246 loops=1)\n                                      Buckets: 1024  Batches: 1  Memory Usage: 24kB\n                                      Buffers: shared hit=393\n                                      ->  Seq Scan on crew_assignment ca  (cost=0.00..986.92 rows=231 width=32) (actual time=1.420..1.663 rows=246 loops=1)\n                                            Filter: ((started_at >= '2026-11-01 00:00:00+00'::timestamp with time zone) AND (started_at < '2026-11-08 00:00:00+00'::timestamp with time zone))\n                                            Rows Removed by Filter: 39349\n                                            Buffers: shared hit=393\n                          ->  Hash  (cost=2.80..2.80 rows=80 width=69) (actual time=0.024..0.025 rows=80 loops=1)\n                                Buckets: 1024  Batches: 1  Memory Usage: 17kB\n                                Buffers: shared hit=2\n                                ->  Seq Scan on employee e  (cost=0.00..2.80 rows=80 width=69) (actual time=0.003..0.009 rows=80 loops=1)\n                                      Buffers: shared hit=2\n                    ->  Hash  (cost=1.20..1.20 rows=20 width=8) (actual time=0.012..0.012 rows=20 loops=1)\n                          Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                          Buffers: shared hit=1\n                          ->  Seq Scan on service_type stype  (cost=0.00..1.20 rows=20 width=8) (actual time=0.003..0.004 rows=20 loops=1)\n                                Buffers: shared hit=1\nPlanning:\n  Buffers: shared hit=352\nPlanning Time: 1.744 ms\nExecution Time: 5.251 ms"
       },
       "after": {
-        "median_execution_time_ms": 3.764,
-        "median_planning_time_ms": 2.404,
+        "median_execution_time_ms": 3.622,
+        "median_planning_time_ms": 2.219,
         "median_shared_hit_blocks": 492,
         "median_shared_read_blocks": 0,
         "median_shared_buffers_total": 492,
@@ -245,8 +245,8 @@
         ],
         "runs": [
           {
-            "execution_time_ms": 3.764,
-            "planning_time_ms": 2.696,
+            "execution_time_ms": 3.612,
+            "planning_time_ms": 3.112,
             "shared_hit_blocks": 492,
             "shared_read_blocks": 0,
             "shared_buffers_total": 492,
@@ -258,8 +258,8 @@
             ]
           },
           {
-            "execution_time_ms": 3.814,
-            "planning_time_ms": 2.389,
+            "execution_time_ms": 4.278,
+            "planning_time_ms": 2.219,
             "shared_hit_blocks": 492,
             "shared_read_blocks": 0,
             "shared_buffers_total": 492,
@@ -271,8 +271,8 @@
             ]
           },
           {
-            "execution_time_ms": 3.636,
-            "planning_time_ms": 2.404,
+            "execution_time_ms": 3.622,
+            "planning_time_ms": 2.186,
             "shared_hit_blocks": 492,
             "shared_read_blocks": 0,
             "shared_buffers_total": 492,
@@ -284,9 +284,9 @@
             ]
           }
         ],
-        "explain_text": "Sort  (cost=958.25..958.45 rows=80 width=109) (actual time=3.506..3.509 rows=38 loops=1)\n  Sort Key: (round(sum((EXTRACT(epoch FROM (ca.finished_at - ca.started_at)) / 3600.0)), 2)) DESC, (count(ca.service_order_id)) DESC, e.personnel_number\n  Sort Method: quicksort  Memory: 29kB\n  Buffers: shared hit=492\n  ->  HashAggregate  (cost=954.52..955.72 rows=80 width=109) (actual time=3.428..3.440 rows=38 loops=1)\n        Group Key: e.id\n        Batches: 1  Memory Usage: 48kB\n        Buffers: shared hit=483\n        ->  Nested Loop  (cost=20.07..950.90 rows=241 width=93) (actual time=2.729..3.335 rows=246 loops=1)\n              Buffers: shared hit=483\n              ->  Hash Join  (cost=19.92..941.97 rows=241 width=101) (actual time=2.715..3.254 rows=246 loops=1)\n                    Hash Cond: (ca.employee_id = e.id)\n                    Buffers: shared hit=464\n                    ->  Hash Join  (cost=16.12..937.50 rows=241 width=40) (actual time=2.666..3.174 rows=246 loops=1)\n                          Hash Cond: (so.id = ca.service_order_id)\n                          Buffers: shared hit=462\n                          ->  Seq Scan on service_order so  (cost=0.00..764.98 rows=30798 width=16) (actual time=0.004..1.423 rows=30798 loops=1)\n                                Buffers: shared hit=457\n                          ->  Hash  (cost=13.11..13.11 rows=241 width=32) (actual time=0.071..0.071 rows=246 loops=1)\n                                Buckets: 1024  Batches: 1  Memory Usage: 24kB\n                                Buffers: shared hit=5\n                                ->  Index Only Scan using idx_crew_assignment_started_at on crew_assignment ca  (cost=0.29..13.11 rows=241 width=32) (actual time=0.022..0.042 rows=246 loops=1)\n                                      Index Cond: ((started_at >= '2026-11-01 00:00:00+00'::timestamp with time zone) AND (started_at < '2026-11-08 00:00:00+00'::timestamp with time zone))\n                                      Heap Fetches: 0\n                                      Buffers: shared hit=5\n                    ->  Hash  (cost=2.80..2.80 rows=80 width=69) (actual time=0.035..0.035 rows=80 loops=1)\n                          Buckets: 1024  Batches: 1  Memory Usage: 17kB\n                          Buffers: shared hit=2\n                          ->  Seq Scan on employee e  (cost=0.00..2.80 rows=80 width=69) (actual time=0.008..0.018 rows=80 loops=1)\n                                Buffers: shared hit=2\n              ->  Memoize  (cost=0.15..0.17 rows=1 width=8) (actual time=0.000..0.000 rows=1 loops=246)\n                    Cache Key: so.service_type_id\n                    Cache Mode: logical\n                    Hits: 228  Misses: 18  Evictions: 0  Overflows: 0  Memory Usage: 2kB\n                    Buffers: shared hit=19\n                    ->  Index Only Scan using pk_service_type on service_type stype  (cost=0.14..0.16 rows=1 width=8) (actual time=0.001..0.001 rows=1 loops=18)\n                          Index Cond: (id = so.service_type_id)\n                          Heap Fetches: 0\n                          Buffers: shared hit=19\nPlanning:\n  Buffers: shared hit=469\nPlanning Time: 2.337 ms\nExecution Time: 3.646 ms"
+        "explain_text": "Sort  (cost=957.82..958.02 rows=80 width=109) (actual time=3.437..3.441 rows=38 loops=1)\n  Sort Key: (round(sum((EXTRACT(epoch FROM (ca.finished_at - ca.started_at)) / 3600.0)), 2)) DESC, (count(ca.service_order_id)) DESC, e.personnel_number\n  Sort Method: quicksort  Memory: 29kB\n  Buffers: shared hit=492\n  ->  HashAggregate  (cost=954.09..955.29 rows=80 width=109) (actual time=3.366..3.378 rows=38 loops=1)\n        Group Key: e.id\n        Batches: 1  Memory Usage: 48kB\n        Buffers: shared hit=483\n        ->  Nested Loop  (cost=19.91..950.55 rows=236 width=93) (actual time=2.691..3.274 rows=246 loops=1)\n              Buffers: shared hit=483\n              ->  Hash Join  (cost=19.76..941.74 rows=236 width=101) (actual time=2.674..3.191 rows=246 loops=1)\n                    Hash Cond: (ca.employee_id = e.id)\n                    Buffers: shared hit=464\n                    ->  Hash Join  (cost=15.96..937.29 rows=236 width=40) (actual time=2.631..3.110 rows=246 loops=1)\n                          Hash Cond: (so.id = ca.service_order_id)\n                          Buffers: shared hit=462\n                          ->  Seq Scan on service_order so  (cost=0.00..764.98 rows=30798 width=16) (actual time=0.005..1.405 rows=30798 loops=1)\n                                Buffers: shared hit=457\n                          ->  Hash  (cost=13.01..13.01 rows=236 width=32) (actual time=0.072..0.072 rows=246 loops=1)\n                                Buckets: 1024  Batches: 1  Memory Usage: 24kB\n                                Buffers: shared hit=5\n                                ->  Index Only Scan using idx_crew_assignment_started_at on crew_assignment ca  (cost=0.29..13.01 rows=236 width=32) (actual time=0.016..0.043 rows=246 loops=1)\n                                      Index Cond: ((started_at >= '2026-11-01 00:00:00+00'::timestamp with time zone) AND (started_at < '2026-11-08 00:00:00+00'::timestamp with time zone))\n                                      Heap Fetches: 0\n                                      Buffers: shared hit=5\n                    ->  Hash  (cost=2.80..2.80 rows=80 width=69) (actual time=0.028..0.028 rows=80 loops=1)\n                          Buckets: 1024  Batches: 1  Memory Usage: 17kB\n                          Buffers: shared hit=2\n                          ->  Seq Scan on employee e  (cost=0.00..2.80 rows=80 width=69) (actual time=0.004..0.011 rows=80 loops=1)\n                                Buffers: shared hit=2\n              ->  Memoize  (cost=0.15..0.17 rows=1 width=8) (actual time=0.000..0.000 rows=1 loops=246)\n                    Cache Key: so.service_type_id\n                    Cache Mode: logical\n                    Hits: 228  Misses: 18  Evictions: 0  Overflows: 0  Memory Usage: 2kB\n                    Buffers: shared hit=19\n                    ->  Index Only Scan using pk_service_type on service_type stype  (cost=0.14..0.16 rows=1 width=8) (actual time=0.001..0.001 rows=1 loops=18)\n                          Index Cond: (id = so.service_type_id)\n                          Heap Fetches: 0\n                          Buffers: shared hit=19\nPlanning:\n  Buffers: shared hit=473\nPlanning Time: 2.213 ms\nExecution Time: 3.600 ms"
       },
-      "speedup_x": 1.41,
+      "speedup_x": 1.62,
       "buffer_reduction_pct": 42.92,
       "scan_types": {
         "before": [
@@ -309,8 +309,8 @@
       "rules": "БП-10, БП-11",
       "description": "Сумарні призначення та напрацьовані мотогодини спецтехніки у вікні 01–15 листопада 2026 року в розрізі одиниць і типів GSE (Benchmark #3).",
       "before": {
-        "median_execution_time_ms": 1.406,
-        "median_planning_time_ms": 1.57,
+        "median_execution_time_ms": 1.352,
+        "median_planning_time_ms": 1.411,
         "median_shared_hit_blocks": 235,
         "median_shared_read_blocks": 0,
         "median_shared_buffers_total": 235,
@@ -321,8 +321,8 @@
         ],
         "runs": [
           {
-            "execution_time_ms": 1.406,
-            "planning_time_ms": 1.755,
+            "execution_time_ms": 1.352,
+            "planning_time_ms": 1.372,
             "shared_hit_blocks": 235,
             "shared_read_blocks": 0,
             "shared_buffers_total": 235,
@@ -333,8 +333,8 @@
             ]
           },
           {
-            "execution_time_ms": 1.392,
-            "planning_time_ms": 1.435,
+            "execution_time_ms": 1.514,
+            "planning_time_ms": 1.732,
             "shared_hit_blocks": 235,
             "shared_read_blocks": 0,
             "shared_buffers_total": 235,
@@ -345,8 +345,8 @@
             ]
           },
           {
-            "execution_time_ms": 1.876,
-            "planning_time_ms": 1.57,
+            "execution_time_ms": 1.346,
+            "planning_time_ms": 1.411,
             "shared_hit_blocks": 235,
             "shared_read_blocks": 0,
             "shared_buffers_total": 235,
@@ -357,11 +357,11 @@
             ]
           }
         ],
-        "explain_text": "Sort  (cost=608.89..609.65 rows=304 width=81) (actual time=1.224..1.228 rows=54 loops=1)\n  Sort Key: (round(sum(ea.engine_hours_used), 2)) DESC, (count(ea.service_order_id)) DESC, eq.inventory_number\n  Sort Method: quicksort  Memory: 29kB\n  Buffers: shared hit=235\n  ->  HashAggregate  (cost=591.79..596.35 rows=304 width=81) (actual time=1.146..1.161 rows=54 loops=1)\n        Group Key: eq.id, et.name\n        Batches: 1  Memory Usage: 61kB\n        Buffers: shared hit=226\n        ->  Hash Join  (cost=3.53..588.75 rows=304 width=54) (actual time=0.843..1.074 rows=308 loops=1)\n              Hash Cond: (eq.equipment_type_id = et.id)\n              Buffers: shared hit=226\n              ->  Hash Join  (cost=2.35..586.35 rows=304 width=40) (actual time=0.819..1.016 rows=308 loops=1)\n                    Hash Cond: (ea.equipment_id = eq.id)\n                    Buffers: shared hit=225\n                    ->  Seq Scan on equipment_assignment ea  (cost=0.00..583.14 rows=304 width=21) (actual time=0.786..0.944 rows=308 loops=1)\n                          Filter: ((assigned_from >= '2026-11-01 00:00:00+00'::timestamp with time zone) AND (assigned_from < '2026-11-15 00:00:00+00'::timestamp with time zone))\n                          Rows Removed by Filter: 23635\n                          Buffers: shared hit=224\n                    ->  Hash  (cost=1.60..1.60 rows=60 width=27) (actual time=0.016..0.018 rows=60 loops=1)\n                          Buckets: 1024  Batches: 1  Memory Usage: 12kB\n                          Buffers: shared hit=1\n                          ->  Seq Scan on equipment eq  (cost=0.00..1.60 rows=60 width=27) (actual time=0.002..0.005 rows=60 loops=1)\n                                Buffers: shared hit=1\n              ->  Hash  (cost=1.08..1.08 rows=8 width=30) (actual time=0.011..0.011 rows=8 loops=1)\n                    Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                    Buffers: shared hit=1\n                    ->  Seq Scan on equipment_type et  (cost=0.00..1.08 rows=8 width=30) (actual time=0.003..0.004 rows=8 loops=1)\n                          Buffers: shared hit=1\nPlanning:\n  Buffers: shared hit=295\nPlanning Time: 1.366 ms\nExecution Time: 1.369 ms"
+        "explain_text": "Sort  (cost=608.89..609.65 rows=304 width=81) (actual time=1.249..1.253 rows=54 loops=1)\n  Sort Key: (round(sum(ea.engine_hours_used), 2)) DESC, (count(ea.service_order_id)) DESC, eq.inventory_number\n  Sort Method: quicksort  Memory: 29kB\n  Buffers: shared hit=235\n  ->  HashAggregate  (cost=591.79..596.35 rows=304 width=81) (actual time=1.169..1.184 rows=54 loops=1)\n        Group Key: eq.id, et.name\n        Batches: 1  Memory Usage: 61kB\n        Buffers: shared hit=226\n        ->  Hash Join  (cost=3.53..588.75 rows=304 width=54) (actual time=0.872..1.092 rows=308 loops=1)\n              Hash Cond: (eq.equipment_type_id = et.id)\n              Buffers: shared hit=226\n              ->  Hash Join  (cost=2.35..586.35 rows=304 width=40) (actual time=0.849..1.036 rows=308 loops=1)\n                    Hash Cond: (ea.equipment_id = eq.id)\n                    Buffers: shared hit=225\n                    ->  Seq Scan on equipment_assignment ea  (cost=0.00..583.14 rows=304 width=21) (actual time=0.814..0.961 rows=308 loops=1)\n                          Filter: ((assigned_from >= '2026-11-01 00:00:00+00'::timestamp with time zone) AND (assigned_from < '2026-11-15 00:00:00+00'::timestamp with time zone))\n                          Rows Removed by Filter: 23635\n                          Buffers: shared hit=224\n                    ->  Hash  (cost=1.60..1.60 rows=60 width=27) (actual time=0.021..0.023 rows=60 loops=1)\n                          Buckets: 1024  Batches: 1  Memory Usage: 12kB\n                          Buffers: shared hit=1\n                          ->  Seq Scan on equipment eq  (cost=0.00..1.60 rows=60 width=27) (actual time=0.005..0.009 rows=60 loops=1)\n                                Buffers: shared hit=1\n              ->  Hash  (cost=1.08..1.08 rows=8 width=30) (actual time=0.010..0.010 rows=8 loops=1)\n                    Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                    Buffers: shared hit=1\n                    ->  Seq Scan on equipment_type et  (cost=0.00..1.08 rows=8 width=30) (actual time=0.003..0.004 rows=8 loops=1)\n                          Buffers: shared hit=1\nPlanning:\n  Buffers: shared hit=297\nPlanning Time: 1.431 ms\nExecution Time: 1.398 ms"
       },
       "after": {
-        "median_execution_time_ms": 0.493,
-        "median_planning_time_ms": 1.51,
+        "median_execution_time_ms": 0.498,
+        "median_planning_time_ms": 1.581,
         "median_shared_hit_blocks": 16,
         "median_shared_read_blocks": 0,
         "median_shared_buffers_total": 16,
@@ -373,7 +373,19 @@
         "runs": [
           {
             "execution_time_ms": 0.498,
-            "planning_time_ms": 1.51,
+            "planning_time_ms": 1.581,
+            "shared_hit_blocks": 16,
+            "shared_read_blocks": 0,
+            "shared_buffers_total": 16,
+            "scan_nodes": [
+              "Index Only Scan (idx_equipment_assignment_from_equip on equipment_assignment)",
+              "Seq Scan (equipment)",
+              "Seq Scan (equipment_type)"
+            ]
+          },
+          {
+            "execution_time_ms": 0.498,
+            "planning_time_ms": 1.556,
             "shared_hit_blocks": 16,
             "shared_read_blocks": 0,
             "shared_buffers_total": 16,
@@ -385,19 +397,7 @@
           },
           {
             "execution_time_ms": 0.493,
-            "planning_time_ms": 1.526,
-            "shared_hit_blocks": 16,
-            "shared_read_blocks": 0,
-            "shared_buffers_total": 16,
-            "scan_nodes": [
-              "Index Only Scan (idx_equipment_assignment_from_equip on equipment_assignment)",
-              "Seq Scan (equipment)",
-              "Seq Scan (equipment_type)"
-            ]
-          },
-          {
-            "execution_time_ms": 0.486,
-            "planning_time_ms": 1.51,
+            "planning_time_ms": 1.592,
             "shared_hit_blocks": 16,
             "shared_read_blocks": 0,
             "shared_buffers_total": 16,
@@ -408,9 +408,9 @@
             ]
           }
         ],
-        "explain_text": "Sort  (cost=40.11..40.87 rows=304 width=81) (actual time=0.339..0.342 rows=54 loops=1)\n  Sort Key: (round(sum(ea.engine_hours_used), 2)) DESC, (count(ea.service_order_id)) DESC, eq.inventory_number\n  Sort Method: quicksort  Memory: 29kB\n  Buffers: shared hit=16\n  ->  HashAggregate  (cost=23.01..27.57 rows=304 width=81) (actual time=0.263..0.278 rows=54 loops=1)\n        Group Key: eq.id, et.name\n        Batches: 1  Memory Usage: 61kB\n        Buffers: shared hit=7\n        ->  Hash Join  (cost=3.82..19.97 rows=304 width=54) (actual time=0.091..0.190 rows=308 loops=1)\n              Hash Cond: (eq.equipment_type_id = et.id)\n              Buffers: shared hit=7\n              ->  Hash Join  (cost=2.64..17.57 rows=304 width=40) (actual time=0.058..0.125 rows=308 loops=1)\n                    Hash Cond: (ea.equipment_id = eq.id)\n                    Buffers: shared hit=6\n                    ->  Index Only Scan using idx_equipment_assignment_from_equip on equipment_assignment ea  (cost=0.29..14.37 rows=304 width=21) (actual time=0.026..0.059 rows=308 loops=1)\n                          Index Cond: ((assigned_from >= '2026-11-01 00:00:00+00'::timestamp with time zone) AND (assigned_from < '2026-11-15 00:00:00+00'::timestamp with time zone))\n                          Heap Fetches: 0\n                          Buffers: shared hit=5\n                    ->  Hash  (cost=1.60..1.60 rows=60 width=27) (actual time=0.018..0.018 rows=60 loops=1)\n                          Buckets: 1024  Batches: 1  Memory Usage: 12kB\n                          Buffers: shared hit=1\n                          ->  Seq Scan on equipment eq  (cost=0.00..1.60 rows=60 width=27) (actual time=0.003..0.007 rows=60 loops=1)\n                                Buffers: shared hit=1\n              ->  Hash  (cost=1.08..1.08 rows=8 width=30) (actual time=0.012..0.012 rows=8 loops=1)\n                    Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                    Buffers: shared hit=1\n                    ->  Seq Scan on equipment_type et  (cost=0.00..1.08 rows=8 width=30) (actual time=0.003..0.004 rows=8 loops=1)\n                          Buffers: shared hit=1\nPlanning:\n  Buffers: shared hit=336\nPlanning Time: 1.508 ms\nExecution Time: 0.490 ms"
+        "explain_text": "Sort  (cost=40.11..40.87 rows=304 width=81) (actual time=0.348..0.351 rows=54 loops=1)\n  Sort Key: (round(sum(ea.engine_hours_used), 2)) DESC, (count(ea.service_order_id)) DESC, eq.inventory_number\n  Sort Method: quicksort  Memory: 29kB\n  Buffers: shared hit=16\n  ->  HashAggregate  (cost=23.01..27.57 rows=304 width=81) (actual time=0.270..0.283 rows=54 loops=1)\n        Group Key: eq.id, et.name\n        Batches: 1  Memory Usage: 61kB\n        Buffers: shared hit=7\n        ->  Hash Join  (cost=3.82..19.97 rows=304 width=54) (actual time=0.083..0.191 rows=308 loops=1)\n              Hash Cond: (eq.equipment_type_id = et.id)\n              Buffers: shared hit=7\n              ->  Hash Join  (cost=2.64..17.57 rows=304 width=40) (actual time=0.059..0.134 rows=308 loops=1)\n                    Hash Cond: (ea.equipment_id = eq.id)\n                    Buffers: shared hit=6\n                    ->  Index Only Scan using idx_equipment_assignment_from_equip on equipment_assignment ea  (cost=0.29..14.37 rows=304 width=21) (actual time=0.024..0.062 rows=308 loops=1)\n                          Index Cond: ((assigned_from >= '2026-11-01 00:00:00+00'::timestamp with time zone) AND (assigned_from < '2026-11-15 00:00:00+00'::timestamp with time zone))\n                          Heap Fetches: 0\n                          Buffers: shared hit=5\n                    ->  Hash  (cost=1.60..1.60 rows=60 width=27) (actual time=0.020..0.020 rows=60 loops=1)\n                          Buckets: 1024  Batches: 1  Memory Usage: 12kB\n                          Buffers: shared hit=1\n                          ->  Seq Scan on equipment eq  (cost=0.00..1.60 rows=60 width=27) (actual time=0.006..0.009 rows=60 loops=1)\n                                Buffers: shared hit=1\n              ->  Hash  (cost=1.08..1.08 rows=8 width=30) (actual time=0.010..0.011 rows=8 loops=1)\n                    Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                    Buffers: shared hit=1\n                    ->  Seq Scan on equipment_type et  (cost=0.00..1.08 rows=8 width=30) (actual time=0.003..0.004 rows=8 loops=1)\n                          Buffers: shared hit=1\nPlanning:\n  Buffers: shared hit=338\nPlanning Time: 1.592 ms\nExecution Time: 0.543 ms"
       },
-      "speedup_x": 2.85,
+      "speedup_x": 2.71,
       "buffer_reduction_pct": 93.19,
       "scan_types": {
         "before": [
@@ -428,11 +428,11 @@
     {
       "code": "Q16",
       "purpose": "Деталізований реєстр позицій рахунків Lufthansa (LH) за жовтень 2026",
-      "rules": "БП-16, БП-17, БП-18",
+      "rules": "БП-16, БП-17, БП-18, БП-19",
       "description": "Вибірка позицій рахунків-фактур авіакомпанії LH за жовтень 2026 року із прив'язкою до договору, наряду та виду послуги (Benchmark #4).",
       "before": {
-        "median_execution_time_ms": 2.875,
-        "median_planning_time_ms": 2.349,
+        "median_execution_time_ms": 2.697,
+        "median_planning_time_ms": 2.291,
         "median_shared_hit_blocks": 476,
         "median_shared_read_blocks": 0,
         "median_shared_buffers_total": 476,
@@ -446,8 +446,8 @@
         ],
         "runs": [
           {
-            "execution_time_ms": 2.816,
-            "planning_time_ms": 2.349,
+            "execution_time_ms": 2.697,
+            "planning_time_ms": 2.273,
             "shared_hit_blocks": 476,
             "shared_read_blocks": 0,
             "shared_buffers_total": 476,
@@ -461,8 +461,8 @@
             ]
           },
           {
-            "execution_time_ms": 2.875,
-            "planning_time_ms": 2.317,
+            "execution_time_ms": 2.679,
+            "planning_time_ms": 2.392,
             "shared_hit_blocks": 476,
             "shared_read_blocks": 0,
             "shared_buffers_total": 476,
@@ -476,8 +476,8 @@
             ]
           },
           {
-            "execution_time_ms": 2.901,
-            "planning_time_ms": 2.469,
+            "execution_time_ms": 2.711,
+            "planning_time_ms": 2.291,
             "shared_hit_blocks": 476,
             "shared_read_blocks": 0,
             "shared_buffers_total": 476,
@@ -491,11 +491,11 @@
             ]
           }
         ],
-        "explain_text": "Sort  (cost=571.34..571.49 rows=58 width=102) (actual time=2.674..2.678 rows=64 loops=1)\n  Sort Key: i.issue_date, i.invoice_number, il.service_order_id\n  Sort Method: quicksort  Memory: 33kB\n  Buffers: shared hit=476\n  ->  Nested Loop  (cost=13.99..569.64 rows=58 width=102) (actual time=2.428..2.603 rows=64 loops=1)\n        Buffers: shared hit=467\n        ->  Nested Loop  (cost=13.85..565.20 rows=58 width=74) (actual time=2.415..2.561 rows=64 loops=1)\n              Buffers: shared hit=435\n              ->  Hash Join  (cost=13.56..542.02 rows=58 width=66) (actual time=2.394..2.473 rows=64 loops=1)\n                    Hash Cond: (i.contract_id = hc.id)\n                    Buffers: shared hit=243\n                    ->  Hash Join  (cost=11.04..537.91 rows=347 width=55) (actual time=2.326..2.398 rows=353 loops=1)\n                          Hash Cond: (il.invoice_id = i.id)\n                          Buffers: shared hit=241\n                          ->  Seq Scan on invoice_line il  (cost=0.00..465.88 rows=22988 width=30) (actual time=0.004..1.131 rows=22988 loops=1)\n                                Buffers: shared hit=236\n                          ->  Hash  (cost=10.97..10.97 rows=6 width=41) (actual time=0.025..0.025 rows=6 loops=1)\n                                Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                                Buffers: shared hit=5\n                                ->  Seq Scan on invoice i  (cost=0.00..10.97 rows=6 width=41) (actual time=0.019..0.020 rows=6 loops=1)\n                                      Filter: ((issue_date >= '2026-10-01'::date) AND (issue_date <= '2026-10-31'::date))\n                                      Rows Removed by Filter: 392\n                                      Buffers: shared hit=5\n                    ->  Hash  (cost=2.49..2.49 rows=2 width=27) (actual time=0.041..0.041 rows=2 loops=1)\n                          Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                          Buffers: shared hit=2\n                          ->  Hash Join  (cost=1.16..2.49 rows=2 width=27) (actual time=0.032..0.035 rows=2 loops=1)\n                                Hash Cond: (hc.airline_id = al.id)\n                                Buffers: shared hit=2\n                                ->  Seq Scan on handling_contract hc  (cost=0.00..1.24 rows=24 width=32) (actual time=0.002..0.003 rows=24 loops=1)\n                                      Buffers: shared hit=1\n                                ->  Hash  (cost=1.15..1.15 rows=1 width=11) (actual time=0.015..0.015 rows=1 loops=1)\n                                      Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                                      Buffers: shared hit=1\n                                      ->  Seq Scan on airline al  (cost=0.00..1.15 rows=1 width=11) (actual time=0.006..0.007 rows=1 loops=1)\n                                            Filter: ((iata_code)::text = 'LH'::text)\n                                            Rows Removed by Filter: 11\n                                            Buffers: shared hit=1\n              ->  Index Scan using pk_service_order on service_order so  (cost=0.29..0.40 rows=1 width=16) (actual time=0.001..0.001 rows=1 loops=64)\n                    Index Cond: (id = il.service_order_id)\n                    Buffers: shared hit=192\n        ->  Memoize  (cost=0.15..0.17 rows=1 width=44) (actual time=0.000..0.000 rows=1 loops=64)\n              Cache Key: so.service_type_id\n              Cache Mode: logical\n              Hits: 48  Misses: 16  Evictions: 0  Overflows: 0  Memory Usage: 3kB\n              Buffers: shared hit=32\n              ->  Index Scan using pk_service_type on service_type stype  (cost=0.14..0.16 rows=1 width=44) (actual time=0.001..0.001 rows=1 loops=16)\n                    Index Cond: (id = so.service_type_id)\n                    Buffers: shared hit=32\nPlanning:\n  Buffers: shared hit=423\nPlanning Time: 2.818 ms\nExecution Time: 2.838 ms"
+        "explain_text": "Sort  (cost=571.34..571.49 rows=58 width=102) (actual time=2.553..2.557 rows=64 loops=1)\n  Sort Key: i.issue_date, i.invoice_number, il.service_order_id\n  Sort Method: quicksort  Memory: 33kB\n  Buffers: shared hit=476\n  ->  Nested Loop  (cost=13.99..569.64 rows=58 width=102) (actual time=2.303..2.479 rows=64 loops=1)\n        Buffers: shared hit=467\n        ->  Nested Loop  (cost=13.85..565.20 rows=58 width=74) (actual time=2.293..2.440 rows=64 loops=1)\n              Buffers: shared hit=435\n              ->  Hash Join  (cost=13.56..542.02 rows=58 width=66) (actual time=2.273..2.359 rows=64 loops=1)\n                    Hash Cond: (i.contract_id = hc.id)\n                    Buffers: shared hit=243\n                    ->  Hash Join  (cost=11.04..537.91 rows=347 width=55) (actual time=2.212..2.285 rows=353 loops=1)\n                          Hash Cond: (il.invoice_id = i.id)\n                          Buffers: shared hit=241\n                          ->  Seq Scan on invoice_line il  (cost=0.00..465.88 rows=22988 width=30) (actual time=0.001..1.051 rows=22988 loops=1)\n                                Buffers: shared hit=236\n                          ->  Hash  (cost=10.97..10.97 rows=6 width=41) (actual time=0.028..0.028 rows=6 loops=1)\n                                Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                                Buffers: shared hit=5\n                                ->  Seq Scan on invoice i  (cost=0.00..10.97 rows=6 width=41) (actual time=0.022..0.023 rows=6 loops=1)\n                                      Filter: ((issue_date >= '2026-10-01'::date) AND (issue_date <= '2026-10-31'::date))\n                                      Rows Removed by Filter: 392\n                                      Buffers: shared hit=5\n                    ->  Hash  (cost=2.49..2.49 rows=2 width=27) (actual time=0.034..0.034 rows=2 loops=1)\n                          Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                          Buffers: shared hit=2\n                          ->  Hash Join  (cost=1.16..2.49 rows=2 width=27) (actual time=0.025..0.028 rows=2 loops=1)\n                                Hash Cond: (hc.airline_id = al.id)\n                                Buffers: shared hit=2\n                                ->  Seq Scan on handling_contract hc  (cost=0.00..1.24 rows=24 width=32) (actual time=0.002..0.003 rows=24 loops=1)\n                                      Buffers: shared hit=1\n                                ->  Hash  (cost=1.15..1.15 rows=1 width=11) (actual time=0.010..0.010 rows=1 loops=1)\n                                      Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                                      Buffers: shared hit=1\n                                      ->  Seq Scan on airline al  (cost=0.00..1.15 rows=1 width=11) (actual time=0.003..0.004 rows=1 loops=1)\n                                            Filter: ((iata_code)::text = 'LH'::text)\n                                            Rows Removed by Filter: 11\n                                            Buffers: shared hit=1\n              ->  Index Scan using pk_service_order on service_order so  (cost=0.29..0.40 rows=1 width=16) (actual time=0.001..0.001 rows=1 loops=64)\n                    Index Cond: (id = il.service_order_id)\n                    Buffers: shared hit=192\n        ->  Memoize  (cost=0.15..0.17 rows=1 width=44) (actual time=0.000..0.000 rows=1 loops=64)\n              Cache Key: so.service_type_id\n              Cache Mode: logical\n              Hits: 48  Misses: 16  Evictions: 0  Overflows: 0  Memory Usage: 3kB\n              Buffers: shared hit=32\n              ->  Index Scan using pk_service_type on service_type stype  (cost=0.14..0.16 rows=1 width=44) (actual time=0.001..0.001 rows=1 loops=16)\n                    Index Cond: (id = so.service_type_id)\n                    Buffers: shared hit=32\nPlanning:\n  Buffers: shared hit=423\nPlanning Time: 2.279 ms\nExecution Time: 2.707 ms"
       },
       "after": {
-        "median_execution_time_ms": 0.415,
-        "median_planning_time_ms": 3.122,
+        "median_execution_time_ms": 0.41,
+        "median_planning_time_ms": 2.99,
         "median_shared_hit_blocks": 213,
         "median_shared_read_blocks": 0,
         "median_shared_buffers_total": 213,
@@ -509,8 +509,8 @@
         ],
         "runs": [
           {
-            "execution_time_ms": 0.415,
-            "planning_time_ms": 3.541,
+            "execution_time_ms": 0.41,
+            "planning_time_ms": 2.99,
             "shared_hit_blocks": 213,
             "shared_read_blocks": 0,
             "shared_buffers_total": 213,
@@ -524,8 +524,8 @@
             ]
           },
           {
-            "execution_time_ms": 0.413,
-            "planning_time_ms": 2.893,
+            "execution_time_ms": 0.396,
+            "planning_time_ms": 2.947,
             "shared_hit_blocks": 213,
             "shared_read_blocks": 0,
             "shared_buffers_total": 213,
@@ -539,8 +539,8 @@
             ]
           },
           {
-            "execution_time_ms": 0.422,
-            "planning_time_ms": 3.122,
+            "execution_time_ms": 0.423,
+            "planning_time_ms": 2.997,
             "shared_hit_blocks": 213,
             "shared_read_blocks": 0,
             "shared_buffers_total": 213,
@@ -554,9 +554,9 @@
             ]
           }
         ],
-        "explain_text": "Sort  (cost=46.04..46.18 rows=58 width=102) (actual time=0.273..0.277 rows=64 loops=1)\n  Sort Key: i.issue_date, i.invoice_number, il.service_order_id\n  Sort Method: quicksort  Memory: 33kB\n  Buffers: shared hit=213\n  ->  Hash Join  (cost=3.19..44.34 rows=58 width=102) (actual time=0.115..0.204 rows=64 loops=1)\n        Hash Cond: (so.service_type_id = stype.id)\n        Buffers: shared hit=204\n        ->  Nested Loop  (cost=1.74..42.71 rows=58 width=74) (actual time=0.083..0.164 rows=64 loops=1)\n              Buffers: shared hit=203\n              ->  Nested Loop  (cost=1.45..19.53 rows=58 width=66) (actual time=0.066..0.082 rows=64 loops=1)\n                    Buffers: shared hit=11\n                    ->  Nested Loop  (cost=1.16..13.64 rows=1 width=52) (actual time=0.052..0.055 rows=1 loops=1)\n                          Join Filter: (i.contract_id = hc.id)\n                          Rows Removed by Join Filter: 11\n                          Buffers: shared hit=7\n                          ->  Seq Scan on invoice i  (cost=0.00..10.97 rows=6 width=41) (actual time=0.019..0.020 rows=6 loops=1)\n                                Filter: ((issue_date >= '2026-10-01'::date) AND (issue_date <= '2026-10-31'::date))\n                                Rows Removed by Filter: 392\n                                Buffers: shared hit=5\n                          ->  Materialize  (cost=1.16..2.50 rows=2 width=27) (actual time=0.005..0.005 rows=2 loops=6)\n                                Buffers: shared hit=2\n                                ->  Hash Join  (cost=1.16..2.49 rows=2 width=27) (actual time=0.026..0.029 rows=2 loops=1)\n                                      Hash Cond: (hc.airline_id = al.id)\n                                      Buffers: shared hit=2\n                                      ->  Seq Scan on handling_contract hc  (cost=0.00..1.24 rows=24 width=32) (actual time=0.001..0.002 rows=24 loops=1)\n                                            Buffers: shared hit=1\n                                      ->  Hash  (cost=1.15..1.15 rows=1 width=11) (actual time=0.010..0.010 rows=1 loops=1)\n                                            Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                                            Buffers: shared hit=1\n                                            ->  Seq Scan on airline al  (cost=0.00..1.15 rows=1 width=11) (actual time=0.004..0.006 rows=1 loops=1)\n                                                  Filter: ((iata_code)::text = 'LH'::text)\n                                                  Rows Removed by Filter: 11\n                                                  Buffers: shared hit=1\n                    ->  Index Only Scan using idx_invoice_line_invoice_id_cover on invoice_line il  (cost=0.29..5.30 rows=58 width=30) (actual time=0.013..0.021 rows=64 loops=1)\n                          Index Cond: (invoice_id = i.id)\n                          Heap Fetches: 0\n                          Buffers: shared hit=4\n              ->  Index Scan using pk_service_order on service_order so  (cost=0.29..0.40 rows=1 width=16) (actual time=0.001..0.001 rows=1 loops=64)\n                    Index Cond: (id = il.service_order_id)\n                    Buffers: shared hit=192\n        ->  Hash  (cost=1.20..1.20 rows=20 width=44) (actual time=0.018..0.018 rows=20 loops=1)\n              Buckets: 1024  Batches: 1  Memory Usage: 10kB\n              Buffers: shared hit=1\n              ->  Seq Scan on service_type stype  (cost=0.00..1.20 rows=20 width=44) (actual time=0.003..0.004 rows=20 loops=1)\n                    Buffers: shared hit=1\nPlanning:\n  Buffers: shared hit=534\nPlanning Time: 2.875 ms\nExecution Time: 0.414 ms"
+        "explain_text": "Sort  (cost=46.04..46.18 rows=58 width=102) (actual time=0.271..0.274 rows=64 loops=1)\n  Sort Key: i.issue_date, i.invoice_number, il.service_order_id\n  Sort Method: quicksort  Memory: 33kB\n  Buffers: shared hit=213\n  ->  Hash Join  (cost=3.19..44.34 rows=58 width=102) (actual time=0.110..0.197 rows=64 loops=1)\n        Hash Cond: (so.service_type_id = stype.id)\n        Buffers: shared hit=204\n        ->  Nested Loop  (cost=1.74..42.71 rows=58 width=74) (actual time=0.083..0.161 rows=64 loops=1)\n              Buffers: shared hit=203\n              ->  Nested Loop  (cost=1.45..19.53 rows=58 width=66) (actual time=0.066..0.082 rows=64 loops=1)\n                    Buffers: shared hit=11\n                    ->  Nested Loop  (cost=1.16..13.64 rows=1 width=52) (actual time=0.049..0.052 rows=1 loops=1)\n                          Join Filter: (i.contract_id = hc.id)\n                          Rows Removed by Join Filter: 11\n                          Buffers: shared hit=7\n                          ->  Seq Scan on invoice i  (cost=0.00..10.97 rows=6 width=41) (actual time=0.016..0.017 rows=6 loops=1)\n                                Filter: ((issue_date >= '2026-10-01'::date) AND (issue_date <= '2026-10-31'::date))\n                                Rows Removed by Filter: 392\n                                Buffers: shared hit=5\n                          ->  Materialize  (cost=1.16..2.50 rows=2 width=27) (actual time=0.005..0.005 rows=2 loops=6)\n                                Buffers: shared hit=2\n                                ->  Hash Join  (cost=1.16..2.49 rows=2 width=27) (actual time=0.025..0.028 rows=2 loops=1)\n                                      Hash Cond: (hc.airline_id = al.id)\n                                      Buffers: shared hit=2\n                                      ->  Seq Scan on handling_contract hc  (cost=0.00..1.24 rows=24 width=32) (actual time=0.001..0.002 rows=24 loops=1)\n                                            Buffers: shared hit=1\n                                      ->  Hash  (cost=1.15..1.15 rows=1 width=11) (actual time=0.008..0.008 rows=1 loops=1)\n                                            Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                                            Buffers: shared hit=1\n                                            ->  Seq Scan on airline al  (cost=0.00..1.15 rows=1 width=11) (actual time=0.002..0.003 rows=1 loops=1)\n                                                  Filter: ((iata_code)::text = 'LH'::text)\n                                                  Rows Removed by Filter: 11\n                                                  Buffers: shared hit=1\n                    ->  Index Only Scan using idx_invoice_line_invoice_id_cover on invoice_line il  (cost=0.29..5.30 rows=58 width=30) (actual time=0.016..0.024 rows=64 loops=1)\n                          Index Cond: (invoice_id = i.id)\n                          Heap Fetches: 0\n                          Buffers: shared hit=4\n              ->  Index Scan using pk_service_order on service_order so  (cost=0.29..0.40 rows=1 width=16) (actual time=0.001..0.001 rows=1 loops=64)\n                    Index Cond: (id = il.service_order_id)\n                    Buffers: shared hit=192\n        ->  Hash  (cost=1.20..1.20 rows=20 width=44) (actual time=0.012..0.013 rows=20 loops=1)\n              Buckets: 1024  Batches: 1  Memory Usage: 10kB\n              Buffers: shared hit=1\n              ->  Seq Scan on service_type stype  (cost=0.00..1.20 rows=20 width=44) (actual time=0.003..0.005 rows=20 loops=1)\n                    Buffers: shared hit=1\nPlanning:\n  Buffers: shared hit=534\nPlanning Time: 2.806 ms\nExecution Time: 0.406 ms"
       },
-      "speedup_x": 6.93,
+      "speedup_x": 6.58,
       "buffer_reduction_pct": 55.25,
       "scan_types": {
         "before": [
@@ -583,8 +583,8 @@
       "rules": "БП-4, БП-5, БП-6",
       "description": "Оперативна вибірка нескасованих нарядів на обслуговування візитів ПС у вікні 10–15 жовтня 2026 року (Benchmark #5).",
       "before": {
-        "median_execution_time_ms": 4.978,
-        "median_planning_time_ms": 1.959,
+        "median_execution_time_ms": 4.594,
+        "median_planning_time_ms": 1.927,
         "median_shared_hit_blocks": 557,
         "median_shared_read_blocks": 0,
         "median_shared_buffers_total": 557,
@@ -597,8 +597,8 @@
         ],
         "runs": [
           {
-            "execution_time_ms": 4.997,
-            "planning_time_ms": 1.944,
+            "execution_time_ms": 4.628,
+            "planning_time_ms": 2.686,
             "shared_hit_blocks": 557,
             "shared_read_blocks": 0,
             "shared_buffers_total": 557,
@@ -611,8 +611,8 @@
             ]
           },
           {
-            "execution_time_ms": 4.978,
-            "planning_time_ms": 1.964,
+            "execution_time_ms": 4.594,
+            "planning_time_ms": 1.927,
             "shared_hit_blocks": 557,
             "shared_read_blocks": 0,
             "shared_buffers_total": 557,
@@ -625,8 +625,8 @@
             ]
           },
           {
-            "execution_time_ms": 4.687,
-            "planning_time_ms": 1.959,
+            "execution_time_ms": 4.588,
+            "planning_time_ms": 1.902,
             "shared_hit_blocks": 557,
             "shared_read_blocks": 0,
             "shared_buffers_total": 557,
@@ -639,11 +639,11 @@
             ]
           }
         ],
-        "explain_text": "Sort  (cost=1121.69..1121.96 rows=108 width=102) (actual time=4.734..4.748 rows=84 loops=1)\n  Sort Key: ft.scheduled_arrival, ft.id, so.id\n  Sort Method: quicksort  Memory: 36kB\n  Buffers: shared hit=557\n  ->  Hash Join  (cost=201.13..1118.04 rows=108 width=102) (actual time=3.719..4.668 rows=84 loops=1)\n        Hash Cond: (so.service_type_id = stype.id)\n        Buffers: shared hit=551\n        ->  Hash Join  (cost=199.68..1116.25 rows=108 width=74) (actual time=3.687..4.622 rows=84 loops=1)\n              Hash Cond: (a.airline_id = al.id)\n              Buffers: shared hit=550\n              ->  Hash Join  (cost=198.41..1114.60 rows=108 width=79) (actual time=3.661..4.581 rows=84 loops=1)\n                    Hash Cond: (ft.aircraft_id = a.id)\n                    Buffers: shared hit=549\n                    ->  Hash Join  (cost=196.29..1112.17 rows=108 width=72) (actual time=3.632..4.538 rows=84 loops=1)\n                          Hash Cond: (so.turnaround_id = ft.id)\n                          Buffers: shared hit=548\n                          ->  Seq Scan on service_order so  (cost=0.00..841.98 rows=28134 width=38) (actual time=0.006..2.917 rows=28121 loops=1)\n                                Filter: ((status)::text <> 'Cancelled'::text)\n                                Rows Removed by Filter: 2677\n                                Buffers: shared hit=457\n                          ->  Hash  (cost=196.00..196.00 rows=23 width=42) (actual time=0.346..0.347 rows=17 loops=1)\n                                Buckets: 1024  Batches: 1  Memory Usage: 10kB\n                                Buffers: shared hit=91\n                                ->  Seq Scan on flight_turnaround ft  (cost=0.00..196.00 rows=23 width=42) (actual time=0.281..0.339 rows=17 loops=1)\n                                      Filter: ((scheduled_arrival >= '2026-10-10 00:00:00+00'::timestamp with time zone) AND (scheduled_arrival < '2026-10-15 00:00:00+00'::timestamp with time zone) AND ((status)::text <> 'Cancelled'::text))\n                                      Rows Removed by Filter: 5983\n                                      Buffers: shared hit=91\n                    ->  Hash  (cost=1.50..1.50 rows=50 width=23) (actual time=0.013..0.014 rows=50 loops=1)\n                          Buckets: 1024  Batches: 1  Memory Usage: 11kB\n                          Buffers: shared hit=1\n                          ->  Seq Scan on aircraft a  (cost=0.00..1.50 rows=50 width=23) (actual time=0.001..0.004 rows=50 loops=1)\n                                Buffers: shared hit=1\n              ->  Hash  (cost=1.12..1.12 rows=12 width=11) (actual time=0.010..0.014 rows=12 loops=1)\n                    Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                    Buffers: shared hit=1\n                    ->  Seq Scan on airline al  (cost=0.00..1.12 rows=12 width=11) (actual time=0.004..0.005 rows=12 loops=1)\n                          Buffers: shared hit=1\n        ->  Hash  (cost=1.20..1.20 rows=20 width=44) (actual time=0.017..0.018 rows=20 loops=1)\n              Buckets: 1024  Batches: 1  Memory Usage: 10kB\n              Buffers: shared hit=1\n              ->  Seq Scan on service_type stype  (cost=0.00..1.20 rows=20 width=44) (actual time=0.004..0.005 rows=20 loops=1)\n                    Buffers: shared hit=1\nPlanning:\n  Buffers: shared hit=360\nPlanning Time: 1.867 ms\nExecution Time: 4.953 ms"
+        "explain_text": "Sort  (cost=1121.64..1121.91 rows=108 width=102) (actual time=5.112..5.119 rows=84 loops=1)\n  Sort Key: ft.scheduled_arrival, ft.id, so.id\n  Sort Method: quicksort  Memory: 36kB\n  Buffers: shared hit=557\n  ->  Hash Join  (cost=201.13..1117.99 rows=108 width=102) (actual time=4.344..5.047 rows=84 loops=1)\n        Hash Cond: (so.service_type_id = stype.id)\n        Buffers: shared hit=551\n        ->  Hash Join  (cost=199.68..1116.20 rows=108 width=74) (actual time=4.318..5.009 rows=84 loops=1)\n              Hash Cond: (a.airline_id = al.id)\n              Buffers: shared hit=550\n              ->  Hash Join  (cost=198.41..1114.55 rows=108 width=79) (actual time=4.298..4.976 rows=84 loops=1)\n                    Hash Cond: (ft.aircraft_id = a.id)\n                    Buffers: shared hit=549\n                    ->  Hash Join  (cost=196.29..1112.11 rows=108 width=72) (actual time=4.268..4.933 rows=84 loops=1)\n                          Hash Cond: (so.turnaround_id = ft.id)\n                          Buffers: shared hit=548\n                          ->  Seq Scan on service_order so  (cost=0.00..841.98 rows=28113 width=38) (actual time=0.009..2.879 rows=28121 loops=1)\n                                Filter: ((status)::text <> 'Cancelled'::text)\n                                Rows Removed by Filter: 2677\n                                Buffers: shared hit=457\n                          ->  Hash  (cost=196.00..196.00 rows=23 width=42) (actual time=0.743..0.743 rows=17 loops=1)\n                                Buckets: 1024  Batches: 1  Memory Usage: 10kB\n                                Buffers: shared hit=91\n                                ->  Seq Scan on flight_turnaround ft  (cost=0.00..196.00 rows=23 width=42) (actual time=0.577..0.719 rows=17 loops=1)\n                                      Filter: ((scheduled_arrival >= '2026-10-10 00:00:00+00'::timestamp with time zone) AND (scheduled_arrival < '2026-10-15 00:00:00+00'::timestamp with time zone) AND ((status)::text <> 'Cancelled'::text))\n                                      Rows Removed by Filter: 5983\n                                      Buffers: shared hit=91\n                    ->  Hash  (cost=1.50..1.50 rows=50 width=23) (actual time=0.012..0.013 rows=50 loops=1)\n                          Buckets: 1024  Batches: 1  Memory Usage: 11kB\n                          Buffers: shared hit=1\n                          ->  Seq Scan on aircraft a  (cost=0.00..1.50 rows=50 width=23) (actual time=0.001..0.004 rows=50 loops=1)\n                                Buffers: shared hit=1\n              ->  Hash  (cost=1.12..1.12 rows=12 width=11) (actual time=0.007..0.009 rows=12 loops=1)\n                    Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                    Buffers: shared hit=1\n                    ->  Seq Scan on airline al  (cost=0.00..1.12 rows=12 width=11) (actual time=0.002..0.002 rows=12 loops=1)\n                          Buffers: shared hit=1\n        ->  Hash  (cost=1.20..1.20 rows=20 width=44) (actual time=0.013..0.013 rows=20 loops=1)\n              Buckets: 1024  Batches: 1  Memory Usage: 10kB\n              Buffers: shared hit=1\n              ->  Seq Scan on service_type stype  (cost=0.00..1.20 rows=20 width=44) (actual time=0.003..0.005 rows=20 loops=1)\n                    Buffers: shared hit=1\nPlanning:\n  Buffers: shared hit=362\nPlanning Time: 2.335 ms\nExecution Time: 5.263 ms"
       },
       "after": {
-        "median_execution_time_ms": 0.373,
-        "median_planning_time_ms": 2.549,
+        "median_execution_time_ms": 0.366,
+        "median_planning_time_ms": 2.504,
         "median_shared_hit_blocks": 65,
         "median_shared_read_blocks": 0,
         "median_shared_buffers_total": 65,
@@ -656,36 +656,36 @@
         ],
         "runs": [
           {
-            "execution_time_ms": 0.361,
-            "planning_time_ms": 2.555,
-            "shared_hit_blocks": 65,
-            "shared_read_blocks": 0,
-            "shared_buffers_total": 65,
-            "scan_nodes": [
-              "Index Scan (idx_flight_turnaround_sched_arr on flight_turnaround)",
-              "Seq Scan (aircraft)",
-              "Seq Scan (airline)",
-              "Index Scan (idx_service_order_turnaround_id on service_order)",
-              "Seq Scan (service_type)"
-            ]
-          },
-          {
-            "execution_time_ms": 0.373,
-            "planning_time_ms": 2.541,
-            "shared_hit_blocks": 65,
-            "shared_read_blocks": 0,
-            "shared_buffers_total": 65,
-            "scan_nodes": [
-              "Index Scan (idx_flight_turnaround_sched_arr on flight_turnaround)",
-              "Seq Scan (aircraft)",
-              "Seq Scan (airline)",
-              "Index Scan (idx_service_order_turnaround_id on service_order)",
-              "Seq Scan (service_type)"
-            ]
-          },
-          {
             "execution_time_ms": 0.38,
-            "planning_time_ms": 2.549,
+            "planning_time_ms": 2.845,
+            "shared_hit_blocks": 65,
+            "shared_read_blocks": 0,
+            "shared_buffers_total": 65,
+            "scan_nodes": [
+              "Index Scan (idx_flight_turnaround_sched_arr on flight_turnaround)",
+              "Seq Scan (aircraft)",
+              "Seq Scan (airline)",
+              "Index Scan (idx_service_order_turnaround_id on service_order)",
+              "Seq Scan (service_type)"
+            ]
+          },
+          {
+            "execution_time_ms": 0.366,
+            "planning_time_ms": 2.501,
+            "shared_hit_blocks": 65,
+            "shared_read_blocks": 0,
+            "shared_buffers_total": 65,
+            "scan_nodes": [
+              "Index Scan (idx_flight_turnaround_sched_arr on flight_turnaround)",
+              "Seq Scan (aircraft)",
+              "Seq Scan (airline)",
+              "Index Scan (idx_service_order_turnaround_id on service_order)",
+              "Seq Scan (service_type)"
+            ]
+          },
+          {
+            "execution_time_ms": 0.365,
+            "planning_time_ms": 2.504,
             "shared_hit_blocks": 65,
             "shared_read_blocks": 0,
             "shared_buffers_total": 65,
@@ -698,9 +698,9 @@
             ]
           }
         ],
-        "explain_text": "Sort  (cost=245.38..245.65 rows=108 width=102) (actual time=0.255..0.259 rows=84 loops=1)\n  Sort Key: ft.scheduled_arrival, ft.id, so.id\n  Sort Method: quicksort  Memory: 36kB\n  Buffers: shared hit=65\n  ->  Hash Join  (cost=5.42..241.73 rows=108 width=102) (actual time=0.128..0.190 rows=84 loops=1)\n        Hash Cond: (so.service_type_id = stype.id)\n        Buffers: shared hit=59\n        ->  Nested Loop  (cost=3.96..239.94 rows=108 width=74) (actual time=0.100..0.152 rows=84 loops=1)\n              Buffers: shared hit=58\n              ->  Hash Join  (cost=3.68..49.11 rows=23 width=44) (actual time=0.087..0.102 rows=17 loops=1)\n                    Hash Cond: (a.airline_id = al.id)\n                    Buffers: shared hit=5\n                    ->  Hash Join  (cost=2.41..47.76 rows=23 width=49) (actual time=0.061..0.069 rows=17 loops=1)\n                          Hash Cond: (ft.aircraft_id = a.id)\n                          Buffers: shared hit=4\n                          ->  Index Scan using idx_flight_turnaround_sched_arr on flight_turnaround ft  (cost=0.28..45.57 rows=23 width=42) (actual time=0.029..0.033 rows=17 loops=1)\n                                Index Cond: ((scheduled_arrival >= '2026-10-10 00:00:00+00'::timestamp with time zone) AND (scheduled_arrival < '2026-10-15 00:00:00+00'::timestamp with time zone))\n                                Filter: ((status)::text <> 'Cancelled'::text)\n                                Buffers: shared hit=3\n                          ->  Hash  (cost=1.50..1.50 rows=50 width=23) (actual time=0.013..0.013 rows=50 loops=1)\n                                Buckets: 1024  Batches: 1  Memory Usage: 11kB\n                                Buffers: shared hit=1\n                                ->  Seq Scan on aircraft a  (cost=0.00..1.50 rows=50 width=23) (actual time=0.001..0.005 rows=50 loops=1)\n                                      Buffers: shared hit=1\n                    ->  Hash  (cost=1.12..1.12 rows=12 width=11) (actual time=0.015..0.015 rows=12 loops=1)\n                          Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                          Buffers: shared hit=1\n                          ->  Seq Scan on airline al  (cost=0.00..1.12 rows=12 width=11) (actual time=0.008..0.009 rows=12 loops=1)\n                                Buffers: shared hit=1\n              ->  Index Scan using idx_service_order_turnaround_id on service_order so  (cost=0.29..8.25 rows=5 width=38) (actual time=0.002..0.002 rows=5 loops=17)\n                    Index Cond: (turnaround_id = ft.id)\n                    Filter: ((status)::text <> 'Cancelled'::text)\n                    Rows Removed by Filter: 0\n                    Buffers: shared hit=53\n        ->  Hash  (cost=1.20..1.20 rows=20 width=44) (actual time=0.015..0.015 rows=20 loops=1)\n              Buckets: 1024  Batches: 1  Memory Usage: 10kB\n              Buffers: shared hit=1\n              ->  Seq Scan on service_type stype  (cost=0.00..1.20 rows=20 width=44) (actual time=0.003..0.004 rows=20 loops=1)\n                    Buffers: shared hit=1\nPlanning:\n  Buffers: shared hit=500\nPlanning Time: 2.503 ms\nExecution Time: 0.389 ms"
+        "explain_text": "Sort  (cost=245.38..245.65 rows=108 width=102) (actual time=0.236..0.240 rows=84 loops=1)\n  Sort Key: ft.scheduled_arrival, ft.id, so.id\n  Sort Method: quicksort  Memory: 36kB\n  Buffers: shared hit=65\n  ->  Hash Join  (cost=5.42..241.73 rows=108 width=102) (actual time=0.111..0.175 rows=84 loops=1)\n        Hash Cond: (so.service_type_id = stype.id)\n        Buffers: shared hit=59\n        ->  Nested Loop  (cost=3.96..239.94 rows=108 width=74) (actual time=0.085..0.138 rows=84 loops=1)\n              Buffers: shared hit=58\n              ->  Hash Join  (cost=3.68..49.11 rows=23 width=44) (actual time=0.071..0.081 rows=17 loops=1)\n                    Hash Cond: (a.airline_id = al.id)\n                    Buffers: shared hit=5\n                    ->  Hash Join  (cost=2.41..47.76 rows=23 width=49) (actual time=0.046..0.053 rows=17 loops=1)\n                          Hash Cond: (ft.aircraft_id = a.id)\n                          Buffers: shared hit=4\n                          ->  Index Scan using idx_flight_turnaround_sched_arr on flight_turnaround ft  (cost=0.28..45.57 rows=23 width=42) (actual time=0.018..0.023 rows=17 loops=1)\n                                Index Cond: ((scheduled_arrival >= '2026-10-10 00:00:00+00'::timestamp with time zone) AND (scheduled_arrival < '2026-10-15 00:00:00+00'::timestamp with time zone))\n                                Filter: ((status)::text <> 'Cancelled'::text)\n                                Buffers: shared hit=3\n                          ->  Hash  (cost=1.50..1.50 rows=50 width=23) (actual time=0.013..0.013 rows=50 loops=1)\n                                Buckets: 1024  Batches: 1  Memory Usage: 11kB\n                                Buffers: shared hit=1\n                                ->  Seq Scan on aircraft a  (cost=0.00..1.50 rows=50 width=23) (actual time=0.002..0.005 rows=50 loops=1)\n                                      Buffers: shared hit=1\n                    ->  Hash  (cost=1.12..1.12 rows=12 width=11) (actual time=0.014..0.014 rows=12 loops=1)\n                          Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                          Buffers: shared hit=1\n                          ->  Seq Scan on airline al  (cost=0.00..1.12 rows=12 width=11) (actual time=0.005..0.006 rows=12 loops=1)\n                                Buffers: shared hit=1\n              ->  Index Scan using idx_service_order_turnaround_id on service_order so  (cost=0.29..8.25 rows=5 width=38) (actual time=0.002..0.003 rows=5 loops=17)\n                    Index Cond: (turnaround_id = ft.id)\n                    Filter: ((status)::text <> 'Cancelled'::text)\n                    Rows Removed by Filter: 0\n                    Buffers: shared hit=53\n        ->  Hash  (cost=1.20..1.20 rows=20 width=44) (actual time=0.013..0.013 rows=20 loops=1)\n              Buckets: 1024  Batches: 1  Memory Usage: 10kB\n              Buffers: shared hit=1\n              ->  Seq Scan on service_type stype  (cost=0.00..1.20 rows=20 width=44) (actual time=0.003..0.005 rows=20 loops=1)\n                    Buffers: shared hit=1\nPlanning:\n  Buffers: shared hit=502\nPlanning Time: 2.560 ms\nExecution Time: 0.367 ms"
       },
-      "speedup_x": 13.35,
+      "speedup_x": 12.55,
       "buffer_reduction_pct": 88.33,
       "scan_types": {
         "before": [

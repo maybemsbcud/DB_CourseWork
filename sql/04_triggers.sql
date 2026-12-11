@@ -5,7 +5,7 @@
 -- Призначення: Ідемпотентне створення 9 тригерів на основі 8 тригерних функцій
 --              (SECURITY DEFINER SET search_path = public, pg_temp) для забезпечення
 --              бізнес-правил БП-3, БП-5, БП-6, БП-7, БП-8, БП-10, БП-12, БП-14,
---              БП-15, БП-16, БП-17, БП-18.
+--              БП-15, БП-16, БП-17, БП-18, БП-19.
 -- Сумісність: Підтримує обидва порядки накатування (03 -> 04 та 04 -> 03).
 -- =============================================================================
 
@@ -598,10 +598,10 @@ CREATE TRIGGER trg_check_delay_order_consistency
     EXECUTE FUNCTION fn_trg_check_delay_order_consistency();
 
 -- =============================================================================
--- 8. ТРИГЕРНА ФУНКЦІЯ ТА ТРИГЕР: invoice_line BEFORE (БП-17, БП-18)
+-- 8. ТРИГЕРНА ФУНКЦІЯ ТА ТРИГЕР: invoice_line BEFORE (БП-17, БП-18, БП-19)
 -- =============================================================================
 
--- Валідація статусу наряду, відповідності авіакомпанії договору та борту, а також застосованого тарифу
+-- Валідація статусу наряду, відповідності авіакомпанії договору та борту, а також повна перевірка тарифу
 CREATE OR REPLACE FUNCTION fn_trg_validate_invoice_line()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -610,17 +610,22 @@ SET search_path = public, pg_temp
 AS $$
 DECLARE
     v_invoice_status    VARCHAR(20);
+    v_invoice_currency  VARCHAR(3);
     v_contract_airline  BIGINT;
     v_order_status      VARCHAR(20);
     v_order_stype_id    BIGINT;
+    v_service_date      DATE;
     v_aircraft_airline  BIGINT;
     v_aircraft_wingspan VARCHAR(1);
     v_tariff_stype_id   BIGINT;
     v_tariff_wingspan   VARCHAR(1);
+    v_tariff_currency   VARCHAR(3);
+    v_tariff_valid_from DATE;
+    v_tariff_valid_to   DATE;
 BEGIN
-    -- Перевірка статусу рахунку та отримання авіакомпанії договору
-    SELECT i.status, hc.airline_id
-      INTO v_invoice_status, v_contract_airline
+    -- Перевірка статусу рахунку, його валюти та отримання авіакомпанії договору
+    SELECT i.status, i.currency, hc.airline_id
+      INTO v_invoice_status, v_invoice_currency, v_contract_airline
       FROM invoice i
       JOIN handling_contract hc ON hc.id = i.contract_id
      WHERE i.id = NEW.invoice_id;
@@ -635,9 +640,13 @@ BEGIN
             NEW.invoice_id;
     END IF;
 
-    -- Перевірка статусу наряду, авіакомпанії борту та категорії розмаху крила ПС
-    SELECT so.status, so.service_type_id, a.airline_id, at.wingspan_category
-      INTO v_order_status, v_order_stype_id, v_aircraft_airline, v_aircraft_wingspan
+    -- Перевірка статусу наряду, дати завершення, авіакомпанії борту та категорії розмаху крила ПС
+    SELECT so.status,
+           so.service_type_id,
+           COALESCE((so.actual_end AT TIME ZONE 'UTC')::DATE, (so.planned_end AT TIME ZONE 'UTC')::DATE),
+           a.airline_id,
+           at.wingspan_category
+      INTO v_order_status, v_order_stype_id, v_service_date, v_aircraft_airline, v_aircraft_wingspan
       FROM service_order so
       JOIN flight_turnaround ft ON ft.id = so.turnaround_id
       JOIN aircraft a ON a.id = ft.aircraft_id
@@ -662,21 +671,42 @@ BEGIN
             v_contract_airline, NEW.service_order_id, v_aircraft_airline;
     END IF;
 
-    -- БП-17 / БП-13: Перевірка відповідності тарифу виду послуги та категорії розмаху крила ПС
-    SELECT st.service_type_id, st.wingspan_category
-      INTO v_tariff_stype_id, v_tariff_wingspan
+    -- БП-19: Повна перевірка тарифу за 4 вимірами (вид послуги, категорія ПС, валюта, період чинності)
+    SELECT st.service_type_id,
+           st.wingspan_category,
+           st.currency,
+           st.valid_from,
+           COALESCE(st.valid_to, DATE '9999-12-31')
+      INTO v_tariff_stype_id, v_tariff_wingspan, v_tariff_currency, v_tariff_valid_from, v_tariff_valid_to
       FROM service_tariff st
      WHERE st.id = NEW.tariff_id;
 
     IF NOT FOUND THEN
-        RAISE EXCEPTION '[БП-17] Тариф id=% не знайдено.', NEW.tariff_id;
+        RAISE EXCEPTION '[БП-19] Тариф id=% не знайдено.', NEW.tariff_id;
     END IF;
 
-    IF v_tariff_stype_id <> v_order_stype_id OR v_tariff_wingspan <> v_aircraft_wingspan THEN
+    IF v_tariff_stype_id <> v_order_stype_id THEN
         RAISE EXCEPTION
-            '[БП-17] Тариф id=% (service_type_id=%, wingspan=%) не відповідає наряду id=% (service_type_id=%, wingspan=%).',
-            NEW.tariff_id, v_tariff_stype_id, v_tariff_wingspan,
-            NEW.service_order_id, v_order_stype_id, v_aircraft_wingspan;
+            '[БП-19] Вид послуги тарифу id=% (service_type_id=%) не збігається з видом послуги наряду id=% (service_type_id=%).',
+            NEW.tariff_id, v_tariff_stype_id, NEW.service_order_id, v_order_stype_id;
+    END IF;
+
+    IF v_tariff_wingspan <> v_aircraft_wingspan THEN
+        RAISE EXCEPTION
+            '[БП-19] Категорія розмаху крила тарифу id=% (%) не відповідає категорії ПС наряду id=% (%).',
+            NEW.tariff_id, v_tariff_wingspan, NEW.service_order_id, v_aircraft_wingspan;
+    END IF;
+
+    IF v_tariff_currency <> v_invoice_currency THEN
+        RAISE EXCEPTION
+            '[БП-19] Валюта тарифу id=% (%) не збігається з валютою рахунку id=% (%).',
+            NEW.tariff_id, v_tariff_currency, NEW.invoice_id, v_invoice_currency;
+    END IF;
+
+    IF v_service_date < v_tariff_valid_from OR v_service_date > v_tariff_valid_to THEN
+        RAISE EXCEPTION
+            '[БП-19] Тариф id=% (чинний %..%) не діє на дату виконання наряду id=% (%).',
+            NEW.tariff_id, v_tariff_valid_from, v_tariff_valid_to, NEW.service_order_id, v_service_date;
     END IF;
 
     RETURN NEW;
@@ -684,7 +714,7 @@ END;
 $$;
 
 COMMENT ON FUNCTION fn_trg_validate_invoice_line() IS
-    'Тригерна функція валідації статусу наряду, приналежності авіакомпанії та тарифу в позиції рахунку (БП-17, БП-18)';
+    'Тригерна функція валідації статусу наряду, приналежності авіакомпанії та тарифу в позиції рахунку (БП-17, БП-18, БП-19)';
 
 DROP TRIGGER IF EXISTS trg_validate_invoice_line ON invoice_line;
 CREATE TRIGGER trg_validate_invoice_line

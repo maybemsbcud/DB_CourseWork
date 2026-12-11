@@ -2,7 +2,7 @@
 
 ## 3.1 Бізнес-правила
 
-На основі проведеного аналізу предметного середовища наземного обслуговування повітряних суден в аеропорту сформульовано систему бізнес-правил, які визначають обмеження цілісності, логіку взаємодії об’єктів та правила перевірки коректності даних на рівні бази даних. Кожному правилу присвоєно унікальний ідентифікатор (БП-1 – БП-18) для подальшого трасування в обмеженнях CHECK/UNIQUE, тригерах, збережених процедурах та SQL-запитах:
+На основі проведеного аналізу предметного середовища наземного обслуговування повітряних суден в аеропорту сформульовано систему бізнес-правил, які визначають обмеження цілісності, логіку взаємодії об’єктів та правила перевірки коректності даних на рівні бази даних. Кожному правилу присвоєно унікальний ідентифікатор (БП-1 – БП-19) для подальшого трасування в обмеженнях CHECK/UNIQUE, тригерах, збережених процедурах та SQL-запитах:
 
 1. БП-1 (Унікальність ідентифікаторів перевізників і бортів): кожна авіакомпанія (Airline) має унікальні міжнародні коди IATA (2 символи) та ICAO (3 символи), а кожне повітряне судно (Aircraft) – унікальний бортовий реєстраційний номер (RegistrationNumber).
 2. БП-2 (Чинність договору наземного обслуговування): авіакомпанія може мати декілька договорів наземного обслуговування (HandlingContract, стандарт IATA SGHA) у різні періоди, але дата завершення дії договору не може передувати даті його початку (ValidTo >= ValidFrom), і на одну дату для однієї авіакомпанії не допускається перетин двох активних договорів.
@@ -22,6 +22,7 @@
 16. БП-16 (Формування рахунків за договором): рахунок / акт виконаних робіт (Invoice) виставляється на підставі чинного договору (HandlingContract), має унікальний номер (InvoiceNumber), термін оплати не раніше дати виставлення (DueDate >= IssueDate) та загальну суму (TotalAmount), узгоджену із сумою всіх позицій (InvoiceLine).
 17. БП-17 (Однократність білінгу наряду та фіксація ціни): до позиції рахунку (InvoiceLine) включається лише наряд (ServiceOrder) зі статусом «Виконано», і кожен наряд може увійти до рахунку не більше одного разу (ServiceOrderId є унікальним). У InvoiceLine фіксуються обсяг (Quantity), застосована ціна (AppliedUnitPrice) з актуального тарифу (TariffId) та сума рядка (LineAmount = Quantity * AppliedUnitPrice), що захищає історичні фінансові документи від подальших змін прайсу.
 18. БП-18 (Узгодженість авіакомпанії у рахунку): усі наряди (ServiceOrder), включені до позицій (InvoiceLine) одного рахунку (Invoice), повинні стосуватися повітряних суден тієї самої авіакомпанії, з якою укладено договір (HandlingContract.AirlineId = Aircraft.AirlineId).
+19. БП-19 (Узгодженість тарифу позиції рахунку з видом послуги та параметрами наряду): тариф (TariffId), застосований у позиції рахунку (InvoiceLine), повинен належати тому самому виду послуги, що й оплачуваний наряд (ServiceTariff.ServiceTypeId = ServiceOrder.ServiceTypeId), відповідати категорії розмаху крил обслугованого повітряного судна (ServiceTariff.WingspanCategory = AircraftType.WingspanCategory), мати ту саму валюту, що й рахунок (ServiceTariff.Currency = Invoice.Currency), та діяти на дату завершення наряду (ServiceTariff.ValidFrom <= ДатаНаряду <= COALESCE(ServiceTariff.ValidTo, '9999-12-31')).
 
 ## 3.2 Вибір сутностей
 
@@ -39,30 +40,30 @@
 
 | № | Сутність | Призначення сутності | Атрибути |
 |---|---|---|---|
-| 1 | Airline | Довідник авіакомпаній-перевізників, що обслуговуються в аеропорту | **Id (PK)**, IataCode, IcaoCode, Name, Country, ContactInfo |
-| 2 | HandlingContract | Реєстр договорів наземного обслуговування (IATA SGHA) з авіакомпаніями | **Id (PK)**, **AirlineId (FK)**, ContractNumber, ValidFrom, ValidTo, PaymentTermsDays, Status |
-| 3 | AircraftType | Довідник типів ПС із технічними параметрами та кодом категорії ICAO | **Id (PK)**, IcaoCode, ModelName, WingspanCategory, MtowTons, MaxPassengers, MinTurnaroundMin |
-| 4 | Aircraft | Реєстр конкретних повітряних суден (бортів) авіакомпаній | **Id (PK)**, **AirlineId (FK)**, **AircraftTypeId (FK)**, RegistrationNumber, ManufactureYear, Status |
-| 5 | Terminal | Довідник терміналів та перонних секторів аеропорту | **Id (PK)**, Code, Name, Description |
-| 6 | StandType | Довідник типів місць стоянки (контактна, віддалена, вантажна, de-icing) | **Id (PK)**, Name |
-| 7 | Stand | Реєстр місць стоянки ПС із технічними обмеженнями та оснащенням | **Id (PK)**, **TerminalId (FK)**, **StandTypeId (FK)**, StandNumber, MaxWingspanCategory, HasFixedPower, HasFuelHydrant, Status |
-| 8 | FlightTurnaround | Облік візиту (циклу розвороту) ПС на стоянці між прильотом і вильотом | **Id (PK)**, **AircraftId (FK)**, **StandId (FK)**, ArrivalFlightNumber, DepartureFlightNumber, ScheduledArrival, ActualArrival, ScheduledDeparture, ActualDeparture, FlightCategory, Status |
-| 9 | Role | Довідник штатних бізнес-ролей та кваліфікацій персоналу | **Id (PK)**, Name, Description |
-| 10 | Employee | Реєстр працівників служби наземного обслуговування та їх допусків на перон | **Id (PK)**, PersonnelNumber, FullName, Position, RampPermitNumber, PermitCategory, PermitValidUntil, Phone, Status |
-| 11 | EmployeeRole | Асоціативна сутність зв’язку M:N між працівниками та їхніми ролями | **EmployeeId (PK, FK)**, **RoleId (PK, FK)** |
-| 12 | CrewAssignment | Призначення працівників (бригади) на виконання конкретного наряду | **Id (PK)**, **ServiceOrderId (FK)**, **EmployeeId (FK)**, AssignmentRole, StartedAt, FinishedAt |
-| 13 | EquipmentType | Довідник типів наземної спецтехніки GSE та вимог до допуску | **Id (PK)**, Name, RequiredPermitCategory |
-| 14 | Equipment | Реєстр конкретних одиниць спецтехніки на балансі аеропорту | **Id (PK)**, **EquipmentTypeId (FK)**, InventoryNumber, Model, ManufactureYear, Status |
-| 15 | EquipmentInspection | Хронологія технічних оглядів, повірок та калібрувань спецтехніки | **Id (PK)**, **EquipmentId (FK)**, **InspectorId (FK)**, InspectionDate, ValidUntil, Result, Notes |
-| 16 | EquipmentAssignment | Облік залучення одиниць спецтехніки до виконання нарядів | **Id (PK)**, **ServiceOrderId (FK)**, **EquipmentId (FK)**, AssignedFrom, AssignedTo, EngineHoursUsed |
-| 17 | ServiceCategory | Довідник категорій послуг (рампові, паливні, пасажирські, технічні, сезонні) | **Id (PK)**, Name |
-| 18 | ServiceType | Довідник видів послуг наземного обслуговування та їх нормативів | **Id (PK)**, **ServiceCategoryId (FK)**, Code, Name, MeasurementUnit, StandardDurationMin |
-| 19 | ServiceTariff | Історія тарифів на послуги залежно від категорії ПС та періоду дії | **Id (PK)**, **ServiceTypeId (FK)**, WingspanCategory, UnitPrice, Currency, ValidFrom, ValidTo |
-| 20 | ServiceOrder | Наряд на виконання конкретної послуги в межах візиту ПС | **Id (PK)**, **TurnaroundId (FK)**, **ServiceTypeId (FK)**, **DispatcherId (FK)**, PlannedStart, PlannedEnd, ActualStart, ActualEnd, Quantity, Status, Notes |
-| 21 | DelayCode | Довідник стандартних кодів затримок рейсів за класифікацією IATA | **Id (PK)**, IataCode, Name, DefaultResponsibleParty |
-| 22 | DelayIncident | Журнал затримок та інцидентів під час наземного обслуговування | **Id (PK)**, **TurnaroundId (FK)**, **ServiceOrderId (FK)**, **DelayCodeId (FK)**, **ReportedById (FK)**, DelayMinutes, ResponsibleParty, ReportedAt, Description |
-| 23 | Invoice | Рахунок / акт виконаних робіт за наземне обслуговування за договором | **Id (PK)**, **ContractId (FK)**, **IssuedById (FK)**, InvoiceNumber, IssueDate, DueDate, TotalAmount, Currency, Status |
-| 24 | InvoiceLine | Деталізація позицій рахунку з прив’язкою до виконаного наряду і тарифу | **Id (PK)**, **InvoiceId (FK)**, **ServiceOrderId (FK)**, **TariffId (FK)**, Quantity, AppliedUnitPrice, LineAmount |
+| 1 | Airline | Довідник авіакомпаній-перевізників, що обслуговуються в аеропорту | Id (PK), IataCode, IcaoCode, Name, Country, ContactInfo |
+| 2 | HandlingContract | Реєстр договорів наземного обслуговування (IATA SGHA) з авіакомпаніями | Id (PK), AirlineId (FK), ContractNumber, ValidFrom, ValidTo, PaymentTermsDays, Status |
+| 3 | AircraftType | Довідник типів ПС із технічними параметрами та кодом категорії ICAO | Id (PK), IcaoCode, ModelName, WingspanCategory, MtowTons, MaxPassengers, MinTurnaroundMin |
+| 4 | Aircraft | Реєстр конкретних повітряних суден (бортів) авіакомпаній | Id (PK), AirlineId (FK), AircraftTypeId (FK), RegistrationNumber, ManufactureYear, Status |
+| 5 | Terminal | Довідник терміналів та перонних секторів аеропорту | Id (PK), Code, Name, Description |
+| 6 | StandType | Довідник типів місць стоянки (контактна, віддалена, вантажна, de-icing) | Id (PK), Name |
+| 7 | Stand | Реєстр місць стоянки ПС із технічними обмеженнями та оснащенням | Id (PK), TerminalId (FK), StandTypeId (FK), StandNumber, MaxWingspanCategory, HasFixedPower, HasFuelHydrant, Status |
+| 8 | FlightTurnaround | Облік візиту (циклу розвороту) ПС на стоянці між прильотом і вильотом | Id (PK), AircraftId (FK), StandId (FK), ArrivalFlightNumber, DepartureFlightNumber, ScheduledArrival, ActualArrival, ScheduledDeparture, ActualDeparture, FlightCategory, Status |
+| 9 | Role | Довідник штатних бізнес-ролей та кваліфікацій персоналу | Id (PK), Name, Description |
+| 10 | Employee | Реєстр працівників служби наземного обслуговування та їх допусків на перон | Id (PK), PersonnelNumber, FullName, Position, RampPermitNumber, PermitCategory, PermitValidUntil, Phone, Status |
+| 11 | EmployeeRole | Асоціативна сутність зв’язку M:N між працівниками та їхніми ролями | EmployeeId (PK, FK), RoleId (PK, FK) |
+| 12 | CrewAssignment | Призначення працівників (бригади) на виконання конкретного наряду | Id (PK), ServiceOrderId (FK), EmployeeId (FK), AssignmentRole, StartedAt, FinishedAt |
+| 13 | EquipmentType | Довідник типів наземної спецтехніки GSE та вимог до допуску | Id (PK), Name, RequiredPermitCategory |
+| 14 | Equipment | Реєстр конкретних одиниць спецтехніки на балансі аеропорту | Id (PK), EquipmentTypeId (FK), InventoryNumber, Model, ManufactureYear, Status |
+| 15 | EquipmentInspection | Хронологія технічних оглядів, повірок та калібрувань спецтехніки | Id (PK), EquipmentId (FK), InspectorId (FK), InspectionDate, ValidUntil, Result, Notes |
+| 16 | EquipmentAssignment | Облік залучення одиниць спецтехніки до виконання нарядів | Id (PK), ServiceOrderId (FK), EquipmentId (FK), AssignedFrom, AssignedTo, EngineHoursUsed |
+| 17 | ServiceCategory | Довідник категорій послуг (рампові, паливні, пасажирські, технічні, сезонні) | Id (PK), Name |
+| 18 | ServiceType | Довідник видів послуг наземного обслуговування та їх нормативів | Id (PK), ServiceCategoryId (FK), Code, Name, MeasurementUnit, StandardDurationMin |
+| 19 | ServiceTariff | Історія тарифів на послуги залежно від категорії ПС та періоду дії | Id (PK), ServiceTypeId (FK), WingspanCategory, UnitPrice, Currency, ValidFrom, ValidTo |
+| 20 | ServiceOrder | Наряд на виконання конкретної послуги в межах візиту ПС | Id (PK), TurnaroundId (FK), ServiceTypeId (FK), DispatcherId (FK), PlannedStart, PlannedEnd, ActualStart, ActualEnd, Quantity, Status, Notes |
+| 21 | DelayCode | Довідник стандартних кодів затримок рейсів за класифікацією IATA | Id (PK), IataCode, Name, DefaultResponsibleParty |
+| 22 | DelayIncident | Журнал затримок та інцидентів під час наземного обслуговування | Id (PK), TurnaroundId (FK), ServiceOrderId (FK), DelayCodeId (FK), ReportedById (FK), DelayMinutes, ResponsibleParty, ReportedAt, Description |
+| 23 | Invoice | Рахунок / акт виконаних робіт за наземне обслуговування за договором | Id (PK), ContractId (FK), IssuedById (FK), InvoiceNumber, IssueDate, DueDate, TotalAmount, Currency, Status |
+| 24 | InvoiceLine | Деталізація позицій рахунку з прив’язкою до виконаного наряду і тарифу | Id (PK), InvoiceId (FK), ServiceOrderId (FK), TariffId (FK), Quantity, AppliedUnitPrice, LineAmount |
 
 ## 3.3 Набори атрибутів сутностей та зв’язки між ними
 
@@ -136,8 +137,8 @@
 | 26 | HandlingContract → Invoice | 1 : 0..N | БП-16, БП-18 | За одним договором виставляється багато рахунків за різні періоди/рейси |
 | 27 | Employee → Invoice | 1 : 0..N | БП-7, БП-16 | Один менеджер з білінгу оформлює багато рахунків |
 | 28 | Invoice → InvoiceLine | 1 : 1..N | БП-16 | Один рахунок містить одну або більше деталізованих позицій |
-| 29 | ServiceOrder → InvoiceLine | 1 : 0..1 | БП-17 | Один виконаний наряд включається максимум в одну позицію рахунку |
-| 30 | ServiceTariff → InvoiceLine | 1 : 0..N | БП-13, БП-17 | Один тариф може застосовуватися у багатьох позиціях рахунків |
+| 29 | ServiceOrder → InvoiceLine | 1 : 0..1 | БП-17, БП-19 | Один виконаний наряд включається максимум в одну позицію рахунку |
+| 30 | ServiceTariff → InvoiceLine | 1 : 0..N | БП-13, БП-17, БП-19 | Один тариф може застосовуватися у багатьох позиціях рахунків |
 
 ## 3.4 Графічне подання ER-моделі
 
@@ -189,4 +190,4 @@
 
 ### Висновки до розділу 3
 
-У третьому розділі сформульовано 18 бізнес-правил (БП-1 – БП-18), що формалізують технологічні, безпекові та фінансові обмеження наземного обслуговування повітряних суден. На їх основі спроєктовано концептуально-логічну ER-модель, яка містить 24 сутності та 30 структурних зв’язків, приведених до третьої нормальної форми. Графічну діаграму виконано в нотації Crow’s Foot із чітким розмежуванням функціональних шарів та підписами ролей зв’язків, а також розроблено 5-рольову модель системного доступу користувачів із матрицею привілеїв. Побудована модель повністю задовольняє вимоги предметного середовища та забезпечує надійний фундамент для переходу до реляційної схеми й фізичної реалізації в СКБД PostgreSQL.
+У третьому розділі сформульовано 19 бізнес-правил (БП-1 – БП-19), що формалізують технологічні, безпекові та фінансові обмеження наземного обслуговування повітряних суден. На їх основі спроєктовано концептуально-логічну ER-модель, яка містить 24 сутності та 30 структурних зв’язків, приведених до третьої нормальної форми. Графічну діаграму виконано в нотації Crow’s Foot із чітким розмежуванням функціональних шарів та підписами ролей зв’язків, а також розроблено 5-рольову модель системного доступу користувачів із матрицею привілеїв. Побудована модель повністю задовольняє вимоги предметного середовища та забезпечує надійний фундамент для переходу до реляційної схеми й фізичної реалізації в СКБД PostgreSQL.
