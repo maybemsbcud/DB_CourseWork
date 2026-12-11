@@ -12,7 +12,10 @@
 **Як відповідати вголос:**  
 - `applied_unit_price` – це не транзитивна залежність, а обов’язковий *історичний фінансовий знімок* тарифу на дату надання послуги (`БП-17`): якщо через пів року тариф у `service_tariff` зміниться, суми минулих виставлених рахунків не мають перераховуватись.
 - `line_amount` оголошено як `GENERATED ALWAYS AS (quantity * applied_unit_price) STORED`, тобто СКБД гарантує неможливість розбіжності всередині рядка.
-- `invoice.total_amount` – це усвідомлена *контрольована денормалізація* для миттєвої видачі балансу рахунків (`БП-16`), яка синхронізується тригером `trg_recalc_invoice_total` при будь-якому `INSERT/UPDATE/DELETE` на `invoice_line`.
+- `invoice.total_amount` – це усвідомлена *контрольована денормалізація* для миттєвої видачі балансу рахунків (`БП-16`), захищена трьома рівнями:
+  1. колонкові привілеї `GRANT INSERT (...)` та `GRANT UPDATE (...)` на `invoice` для `billing_manager` без стовпця `total_amount`;
+  2. блокування ручної зміни (`pg_trigger_depth() <= 1`) або ненульової початкової вставки поза системною роллю `postgres` у рядковому тригері `trg_validate_invoice_contract`, тоді як автоматичний перерахунок виконує `trg_recalc_invoice_total` при `INSERT/UPDATE/DELETE` на `invoice_line`;
+  3. фінальний операторний тригер `trg_verify_invoice_totals_stmt` (`AFTER INSERT OR UPDATE OR DELETE ON invoice_line FOR EACH STATEMENT`), що перевіряє інваріант `invoice.total_amount = COALESCE(SUM(line_amount), 0.00)`.
 
 ### 3. Як працює `EXCLUDE USING gist` і навіщо потрібне розширення `btree_gist`?
 **Як відповідати вголос:**  
@@ -20,7 +23,7 @@
 
 ### 4. Чому тригерні функції та `fn_get_expiring_permits_and_inspections` оголошено з `SECURITY DEFINER SET search_path = public, pg_temp`?
 **Як відповідати вголос:**  
-Диспетчер (`handling_dispatcher`) не має прямого `SELECT` на `handling_contract` чи `invoice`, а менеджер білінгу (`billing_manager`) не має прав читати `equipment_inspection`. Якщо тригер працює з правами викликача (`SECURITY INVOKER`), він може впасти з `permission denied` на перевірці суміжної таблиці. `SECURITY DEFINER` виконує перевірку від імені власника, а `SET search_path = public, pg_temp` захищає від підміни об’єктів через іншу схему.
+За матрицею найменших привілеїв (Таблиця 3.3) бригадир (`ramp_supervisor`) не має `SELECT` на `airline` і `handling_contract` (а також на `invoice`/`invoice_line`), менеджер білінгу (`billing_manager`) не має `SELECT` на `equipment_inspection`, а диспетчер (`handling_dispatcher`) не має доступу до `invoice` та `invoice_line`. Якщо тригер працює як `SECURITY INVOKER`, він впаде з `permission denied` під час міжтабличних перевірок (наприклад, при зміні `service_order` тригер перевіряє відсутність позиції в `invoice_line`, куди диспетчер і бригадир не мають доступу), а тригер перерахунку не зміг би оновити `invoice.total_amount`, захищений колонковими правами від `billing_manager`. `SECURITY DEFINER` забезпечує підхід *defense-in-depth* і безпечний перерахунок `invoice.total_amount` від імені власника, а `SET search_path = public, pg_temp` захищає від підміни об’єктів через іншу схему.
 
 ### 5. Чому для рядкових кодів (`iata_code`, `wingspan_category`, `status`) використано `VARCHAR(N)` + `CHECK`, а не `CHAR(N)` або `ENUM`?
 **Як відповідати вголос:**  

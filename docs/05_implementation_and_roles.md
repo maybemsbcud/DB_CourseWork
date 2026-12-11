@@ -299,7 +299,7 @@ GRANT USAGE, SELECT ON SEQUENCE equipment_inspection_id_seq, delay_incident_id_s
 
 ## 6.4 Роль billing_manager (Менеджер з білінгу)
 
-Роль billing_manager відповідає за супровід реєстру авіакомпаній, договорів SGHA, каталогу послуг, тарифної сітки та формування рахунків-фактур. Ролі надано права SELECT, INSERT, UPDATE на 7 комерційно-білінгових таблиць і доступ USAGE, SELECT до 9 пов’язаних послідовностей (включаючи бізнес-генератори seq_contract_number та seq_invoice_number), а також право виклику процедури sp_generate_invoice_for_contract і фінансово-аналітичних функцій.
+Роль billing_manager відповідає за супровід реєстру авіакомпаній, договорів SGHA, каталогу послуг, тарифної сітки та формування рахунків-фактур. Ролі надано права SELECT, INSERT, UPDATE на 6 комерційно-білінгових таблиць (airline, handling_contract, service_category, service_type, service_tariff, invoice_line), колонкові привілеї SELECT, INSERT (...) і UPDATE (...) на таблицю invoice без стовпця total_amount (для захисту автоматично обчислюваної суми рахунку) і доступ USAGE, SELECT до 9 пов’язаних послідовностей (включаючи бізнес-генератори seq_contract_number та seq_invoice_number), а також право виклику процедури sp_generate_invoice_for_contract і фінансово-аналітичних функцій.
 
 Операційні таблиці флоту, стоянок, персоналу та нарядів доступні лише на читання (SELECT), право DELETE відсутнє, а таблиця equipment_inspection і представлення vw_gse_compliance_status заблоковані:
 
@@ -314,7 +314,13 @@ GRANT SELECT ON aircraft_type, aircraft, terminal, stand_type, stand,
     delay_code, delay_incident TO billing_manager;
 
 GRANT SELECT, INSERT, UPDATE ON airline, handling_contract, service_category,
-    service_type, service_tariff, invoice, invoice_line TO billing_manager;
+    service_type, service_tariff, invoice_line TO billing_manager;
+
+GRANT SELECT ON invoice TO billing_manager;
+GRANT INSERT (id, contract_id, issued_by_id, invoice_number, issue_date, due_date, currency, status)
+    ON invoice TO billing_manager;
+GRANT UPDATE (contract_id, issued_by_id, invoice_number, issue_date, due_date, currency, status)
+    ON invoice TO billing_manager;
 
 GRANT USAGE, SELECT ON SEQUENCE airline_id_seq, handling_contract_id_seq,
     service_category_id_seq, service_type_id_seq, service_tariff_id_seq,
@@ -347,7 +353,7 @@ GRANT SELECT ON airline, handling_contract, aircraft_type, aircraft,
 | db_admin | SELECT, INSERT, UPDATE, DELETE у таблиці airline; CREATE/DROP TABLE | Привілей SUPERUSER або CREATEDB відсутній за політикою ролі |
 | handling_dispatcher | INSERT у flight_turnaround, service_order, delay_incident; UPDATE stand(status); SELECT з vw_active_turnaround_board | SELECT з invoice та invoice_line; INSERT у handling_contract і equipment_inspection; UPDATE stand(max_wingspan_category); DELETE із flight_turnaround |
 | ramp_supervisor | SELECT з equipment_type та equipment; UPDATE equipment(status), фактичних полів flight_turnaround і service_order; INSERT у equipment_inspection і delay_incident | SELECT з airline, handling_contract, invoice, invoice_line; INSERT/UPDATE/DELETE на equipment_type; UPDATE equipment(model), equipment_inspection, delay_incident; DELETE з будь-якої таблиці |
-| billing_manager | INSERT/UPDATE у handling_contract (генерація seq_contract_number), service_tariff, invoice (seq_invoice_number), invoice_line; SELECT із service_order | SELECT з equipment_inspection та vw_gse_compliance_status; INSERT/UPDATE у service_order або flight_turnaround; DELETE з invoice |
+| billing_manager | INSERT/UPDATE у handling_contract (генерація seq_contract_number), service_tariff, invoice (колонково без total_amount, seq_invoice_number), invoice_line; SELECT із service_order | SELECT з equipment_inspection та vw_gse_compliance_status; прямий UPDATE invoice(total_amount) і INSERT в invoice із зазначенням total_amount; INSERT/UPDATE у service_order або flight_turnaround; DELETE з invoice |
 | analytics_viewer | SELECT із 21 таблиці (включаючи flight_turnaround, service_order, invoice, delay_incident, equipment_inspection) та всіх 4 представлень | SELECT із role, employee, employee_role; INSERT в airline; UPDATE у invoice; DELETE із delay_incident; виклик nextval('seq_invoice_number') |
 
 ### Висновки до розділу 6

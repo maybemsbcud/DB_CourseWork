@@ -22,6 +22,7 @@ class ColumnMeta:
     is_pk: bool = False
     is_fk: bool = False
     is_uq: bool = False
+    is_uq_comp: bool = False
     is_nn: bool = False
     is_gen: bool = False
 
@@ -146,7 +147,8 @@ def load_catalog_metadata() -> tuple[dict[str, TableMeta], list[ForeignKeyMeta]]
         SELECT
             cls.relname AS table_name,
             con.contype,
-            att.attname AS column_name
+            att.attname AS column_name,
+            cardinality(con.conkey) AS key_len
         FROM pg_constraint con
         JOIN pg_class cls ON cls.oid = con.conrelid
         JOIN pg_namespace nsp ON nsp.oid = cls.relnamespace
@@ -155,14 +157,18 @@ def load_catalog_metadata() -> tuple[dict[str, TableMeta], list[ForeignKeyMeta]]
         WHERE nsp.nspname = 'public'
           AND con.contype IN ('p', 'u');
     """
-    for tname, contype, cname in run_psql_query(pk_uq_sql):
+    for tname, contype, cname, key_len_str in run_psql_query(pk_uq_sql):
         cm = col_index.get((tname, cname))
         if cm is None:
             continue
+        key_len = int(key_len_str)
         if contype == "p":
             cm.is_pk = True
         elif contype == "u":
-            cm.is_uq = True
+            if key_len == 1:
+                cm.is_uq = True
+            else:
+                cm.is_uq_comp = True
 
     # Підрахунок CHECK та EXCLUDE обмежень на таблицю
     chk_sql = """
@@ -270,7 +276,7 @@ def build_svg(tables: dict[str, TableMeta], fks: list[ForeignKeyMeta]) -> str:
     footer_h = 22
     v_gap = 28
     col_x = [60, 650, 1240, 1830]
-    top_y = 115
+    top_y = 98
 
     # Позиціонування карток таблиць
     layout: dict[str, dict[str, object]] = {}
@@ -317,44 +323,47 @@ def build_svg(tables: dict[str, TableMeta], fks: list[ForeignKeyMeta]) -> str:
         "  </defs>",
         f'  <rect width="{canvas_w}" height="{canvas_h}" fill="#f8fafc"/>',
         f'  <rect width="{canvas_w}" height="{canvas_h}" fill="url(#bgGrid)"/>',
-        # Заголовок та легенда
-        f'  <rect x="40" y="20" width="{canvas_w - 80}" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>',
-        '  <text x="64" y="45" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f172a">'
-        "Фізична схема бази даних: наземне обслуговування ПС в аеропорту (PostgreSQL 16)"
-        "</text>",
-        f'  <text x="64" y="65" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#475569">'
-        f"Джерело: живий каталог PostgreSQL (24 таблиці, {len(fks)} зовнішніх ключів, 25 послідовностей, розширення btree_gist)"
+        # Компактна інформаційна смуга з джерелом і легендою (назва рисунка за ДСТУ під рисунком)
+        f'  <rect x="40" y="16" width="{canvas_w - 80}" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>',
+        f'  <text x="60" y="40" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#475569">'
+        f"Джерело: живий каталог PostgreSQL 16 (24 таблиці, {len(fks)} зовнішніх ключів, 25 послідовностей, розширення btree_gist)"
         "</text>",
     ]
 
-    # Легенда бейджів у правому боці шапки
+    # Легенда бейджів у правому боці верхньої смуги
     legend_items = [
-        ("PK", "#fef3c7", "#b45309"),
-        ("FK", "#dbeafe", "#1d4ed8"),
-        ("UQ", "#ede9fe", "#6d28d9"),
-        ("NN", "#e2e8f0", "#334155"),
-        ("GEN", "#dcfce7", "#15803d"),
+        ("PK", "#fef3c7", "#b45309", "первинний", 72),
+        ("FK", "#dbeafe", "#1d4ed8", "зовнішній", 72),
+        ("UQ", "#ede9fe", "#6d28d9", "UNIQUE", 56),
+        ("UQ+", "#fce7f3", "#9d174d", "складений UNIQUE", 122),
+        ("NN", "#e2e8f0", "#334155", "NOT NULL", 68),
+        ("GEN", "#dcfce7", "#15803d", "GENERATED", 78),
     ]
-    lx = canvas_w - 390
-    for lbl, bg, fg in legend_items:
+    total_legend_w = sum(38 + 6 + txt_w + 14 for _, _, _, _, txt_w in legend_items)
+    lx = canvas_w - 40 - total_legend_w - 12
+    for lbl, bg, fg, desc, txt_w in legend_items:
         parts.append(
-            f'  <rect x="{lx}" y="35" width="38" height="20" rx="4" fill="{bg}" stroke="{fg}" stroke-width="0.9"/>'
+            f'  <rect x="{lx}" y="26" width="38" height="20" rx="4" fill="{bg}" stroke="{fg}" stroke-width="0.9"/>'
         )
         parts.append(
-            f'  <text x="{lx + 19}" y="49" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" '
+            f'  <text x="{lx + 19}" y="40" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" '
             f'font-size="11" font-weight="bold" fill="{fg}">{lbl}</text>'
         )
-        lx += 48
+        parts.append(
+            f'  <text x="{lx + 44}" y="40" font-family="DejaVu Sans, Arial, sans-serif" '
+            f'font-size="11" fill="#334155">{html.escape(desc)}</text>'
+        )
+        lx += 38 + 6 + txt_w + 14
 
     # Підписи 4 логічних колонок
     for c_idx, (grp_title, _) in enumerate(COLUMN_GROUPS):
         bg, fg = COL_COLORS[c_idx]
         cx = col_x[c_idx]
         parts.append(
-            f'  <rect x="{cx}" y="86" width="{card_w}" height="22" rx="4" fill="{bg}" stroke="{fg}" stroke-width="0.9"/>'
+            f'  <rect x="{cx}" y="68" width="{card_w}" height="22" rx="4" fill="{bg}" stroke="{fg}" stroke-width="0.9"/>'
         )
         parts.append(
-            f'  <text x="{cx + card_w / 2}" y="101" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" '
+            f'  <text x="{cx + card_w / 2}" y="83" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" '
             f'font-size="12" font-weight="bold" fill="{fg}">{html.escape(grp_title)}</text>'
         )
 
@@ -467,7 +476,7 @@ def build_svg(tables: dict[str, TableMeta], fks: list[ForeignKeyMeta]) -> str:
                         f'  <line x1="{x + 1}" y1="{ry}" x2="{x + w - 1}" y2="{ry}" stroke="#e2e8f0" stroke-width="0.8"/>'
                     )
 
-                # Бейджі ліворуч (PK, FK, UQ, GEN, NN)
+                # Бейджі ліворуч (PK, FK, UQ, UQ+, GEN, NN)
                 badges: list[tuple[str, str, str]] = []
                 if cm.is_pk:
                     badges.append(("PK", "#fef3c7", "#b45309"))
@@ -475,6 +484,8 @@ def build_svg(tables: dict[str, TableMeta], fks: list[ForeignKeyMeta]) -> str:
                     badges.append(("FK", "#dbeafe", "#1d4ed8"))
                 if cm.is_uq and not cm.is_pk:
                     badges.append(("UQ", "#ede9fe", "#6d28d9"))
+                if cm.is_uq_comp and not cm.is_pk:
+                    badges.append(("UQ+", "#fce7f3", "#9d174d"))
                 if cm.is_gen:
                     badges.append(("GEN", "#dcfce7", "#15803d"))
                 elif cm.is_nn and not cm.is_pk:

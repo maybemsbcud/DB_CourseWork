@@ -188,7 +188,7 @@ ORDER BY unbilled_orders_count DESC, al.iata_code ASC, stype.code ASC;
 
 Бізнес-правила: БП-8, БП-9.
 
-Словесний опис: запит поєднує crew_assignment, employee, service_order і service_type, фільтрує тижневий інтервал 2026-11-01 – 2026-11-08 за полем started_at і підраховує сумарну тривалість змін у годинах за допомогою EXTRACT(EPOCH).
+Словесний опис: запит поєднує crew_assignment та employee, фільтрує тижневий інтервал 2026-11-01 – 2026-11-08 за індексованим полем started_at і підраховує кількість нарядів та сумарну тривалість змін у годинах за допомогою EXTRACT(EPOCH), що дозволяє планувальнику повністю використати покривний індекс idx_crew_assignment_started_at.
 
 Текст SQL-запиту: наведено у додатку А.7 (файл sql/07_queries.sql).
 
@@ -354,11 +354,11 @@ ORDER BY category_name ASC, category_rank ASC, service_code ASC;
 
 Бізнес-правила: БП-2, БП-16.
 
-Словесний опис: запит об’єднує invoice, handling_contract та airline, групує дані за місяцем через DATE_TRUNC('month', i.issue_date) і обчислює кумулятивну суму віконною функцією SUM(SUM(i.total_amount)) OVER (ORDER BY ...).
+Словесний опис: запит об’єднує invoice, handling_contract та airline, фільтрує нескасовані рахунки за не-чернетковими договорами (i.status <> 'Cancelled' AND hc.status <> 'Draft'), групує дані за місяцем через DATE_TRUNC('month', i.issue_date), підраховує кількість рахунків та унікальних білінгованих авіакомпаній (COUNT(DISTINCT al.id) AS billed_airlines_count) і обчислює кумулятивну суму віконною функцією SUM(SUM(i.total_amount)) OVER (ORDER BY ...).
 
 Текст SQL-запиту: наведено у додатку А.7 (файл sql/07_queries.sql).
 
-Фактичний результат виконання: повернуто 34 рядки (місяці з січня 2024 по жовтень 2026 року); у 2024-01 зафіксовано 10 рахунків на 352 864.00 USD, у 2024-02 виручка зросла до 472 699.20 USD (кумулятивно 825 563.20 USD), а за 10 місяців 2024 року досягла 4 724 145.28 USD. Зведений підсумок наведено в таблиці Б.1 додатка Б.
+Фактичний результат виконання: повернуто 34 рядки (місяці з січня 2024 по жовтень 2026 року); у 2024-01 зафіксовано 10 рахунків по 10 авіакомпаніях (billed_airlines_count = 10) на 352 864.00 USD, у 2024-02 – 12 рахунків по 12 авіакомпаніях (billed_airlines_count = 12) на 472 699.20 USD (кумулятивно 825 563.20 USD), а за 10 місяців 2024 року досягла 4 724 145.28 USD. Зведений підсумок наведено в таблиці Б.1 додатка Б.
 
 ### Запит Q18 – Рейтинг авіакомпаній за затримками з вини хендлера (GroundHandler)
 
@@ -366,7 +366,7 @@ ORDER BY category_name ASC, category_rank ASC, service_code ASC;
 
 Бізнес-правила: БП-14, БП-15.
 
-Словесний опис: у CTE handler_delays агрегуються інциденти з таблиць delay_incident, delay_code, flight_turnaround, aircraft і airline за фільтром responsible_party = 'GroundHandler', а зовнішній запит формує рейтинг без пропусків через DENSE_RANK() OVER та частку у відсотках через SUM() OVER ().
+Словесний опис: у CTE handler_delays агрегуються інциденти з таблиць delay_incident, flight_turnaround, aircraft і airline за фільтром responsible_party = 'GroundHandler', а зовнішній запит формує рейтинг без пропусків через DENSE_RANK() OVER та частку у відсотках через SUM() OVER ().
 
 Текст SQL-запиту: наведено у додатку А.7 (файл sql/07_queries.sql).
 
@@ -378,7 +378,7 @@ ORDER BY category_name ASC, category_rank ASC, service_code ASC;
 
 Бізнес-правила: БП-14, БП-15.
 
-Словесний опис: запит поєднує 5 таблиць (delay_incident, service_order, service_type, delay_code, flight_turnaround) через INNER JOIN, що автоматично фокусує вибірку на інцидентах із прив’язкою до наряду (service_order_id IS NOT NULL), і фільтрує статистично значущі пари умовою HAVING COUNT(di.id) >= 5.
+Словесний опис: запит поєднує 4 таблиці (delay_incident, service_order, service_type, delay_code) через INNER JOIN, що автоматично фокусує вибірку на інцидентах із прив’язкою до наряду (service_order_id IS NOT NULL), і фільтрує статистично значущі пари умовою HAVING COUNT(di.id) >= 5.
 
 Текст SQL-запиту: наведено у додатку А.7 (файл sql/07_queries.sql).
 
@@ -521,14 +521,14 @@ $$;
 
 ## 7.3 Тригери
 
-Складні міжтабличні бізнес-правила, які неможливо виразити стандартними обмеженнями CHECK чи EXCLUDE, реалізовано у скрипті sql/04_triggers.sql у вигляді 9 тригерів на базі 8 тригерних функцій. Усі тригерні функції оголошено з параметрами SECURITY DEFINER SET search_path = public, pg_temp, щоб забезпечити їх коректну роботу при виклику ролями з обмеженими привілеями (handling_dispatcher, ramp_supervisor, billing_manager) без ризику підміни схеми пошуку. Реєстр тригерів наведено в таблиці 7.2.
+Складні міжтабличні бізнес-правила, які неможливо виразити стандартними обмеженнями CHECK чи EXCLUDE, реалізовано у скрипті sql/04_triggers.sql у вигляді 10 тригерів на базі 9 тригерних функцій (9 рядкових тригерів FOR EACH ROW та 1 операторний тригер FOR EACH STATEMENT). Усі тригерні функції оголошено з параметрами SECURITY DEFINER SET search_path = public, pg_temp, щоб забезпечити їх коректну роботу при виклику ролями з обмеженими привілеями (handling_dispatcher, ramp_supervisor, billing_manager) без ризику підміни схеми пошуку. Реєстр тригерів наведено в таблиці 7.2.
 
 Таблиця 7.2 – Реалізовані тригери бази даних
 
 | № | Назва тригера | Тригерна функція | Таблиця | Подія та рівень | Бізнес-правила |
 |---|---|---|---|---|---|
 | 1 | trg_check_stand_compatibility | fn_trg_check_stand_compatibility() | flight_turnaround | BEFORE INSERT OR UPDATE, ROW | БП-3, БП-5 |
-| 2 | trg_check_service_order_dispatcher | fn_trg_check_document_author_role('Dispatcher') | service_order | BEFORE INSERT OR UPDATE, ROW | БП-6, БП-7 |
+| 2 | trg_check_service_order_dispatcher | fn_trg_check_document_author_role('Dispatcher') | service_order | BEFORE INSERT OR UPDATE, ROW | БП-6, БП-7, БП-17 |
 | 3 | trg_check_inspection_author | fn_trg_check_document_author_role('GSEInspector') | equipment_inspection | BEFORE INSERT OR UPDATE, ROW | БП-7, БП-12 |
 | 4 | trg_validate_invoice_contract | fn_trg_validate_invoice_contract() | invoice | BEFORE INSERT OR UPDATE, ROW | БП-7, БП-16 |
 | 5 | trg_check_employee_role_and_permit | fn_trg_check_employee_role_and_permit() | crew_assignment | BEFORE INSERT OR UPDATE, ROW | БП-8 |
@@ -536,10 +536,11 @@ $$;
 | 7 | trg_check_delay_order_consistency | fn_trg_check_delay_order_consistency() | delay_incident | BEFORE INSERT OR UPDATE, ROW | БП-14, БП-15 |
 | 8 | trg_validate_invoice_line | fn_trg_validate_invoice_line() | invoice_line | BEFORE INSERT OR UPDATE, ROW | БП-17, БП-18, БП-19 |
 | 9 | trg_recalc_invoice_total | fn_trg_recalc_invoice_total() | invoice_line | AFTER INSERT OR UPDATE OR DELETE, ROW | БП-16 |
+| 10 | trg_verify_invoice_totals_stmt | fn_trg_verify_invoice_totals_stmt() | invoice_line | AFTER INSERT OR UPDATE OR DELETE, STATEMENT | БП-16 |
 
-Під час проєктування тригерів забезпечено повну сумісність із обома порядками розгортання бази даних (як 03_import_data → 04_triggers, так і 04_triggers → 03_import_data). По-перше, перевірку штатної ролі автора документа (Dispatcher, GSEInspector, BillingManager, реєстратор затримки) обмежено операцією INSERT або зміною відповідного зовнішнього ключа (IS DISTINCT FROM), щоб подальше звільнення працівника не блокувало оновлення оперативних статусів документів. По-друге, у trg_validate_invoice_contract розмежовано правила для нових рахунків (Draft, Issued вимагають статусу договору Active) та історичних рахунків 2024–2025 років (Paid, Overdue, Cancelled допускають договори у статусі Expired або Terminated у межах valid_from..valid_to). По-третє, у trg_check_stand_compatibility сумісність і доступність стоянки перевіряється лише при NEW.stand_id IS NOT NULL AND NEW.status <> 'Cancelled', що дозволяє безперешкодно скасовувати візит, навіть якщо стоянку переведено в ремонт.
+Під час проєктування тригерів забезпечено повну сумісність із обома порядками розгортання бази даних (як 03_import_data → 04_triggers, так і 04_triggers → 03_import_data). По-перше, перевірку штатної ролі автора документа (Dispatcher, GSEInspector, BillingManager, реєстратор затримки) обмежено операцією INSERT або зміною відповідного зовнішнього ключа (IS DISTINCT FROM), щоб подальше звільнення працівника не блокувало оновлення оперативних статусів документів. По-друге, у trg_validate_invoice_contract розмежовано правила для нових рахунків (Draft, Issued вимагають статусу договору Active) та історичних рахунків 2024–2025 років (Paid, Overdue, Cancelled допускають договори у статусі Expired або Terminated у межах valid_from..valid_to), а також заблоковано пряму зміну invoice.total_amount (для UPDATE при pg_trigger_depth() <= 1, для INSERT із ненульовою сумою поза системним завантаженням postgres), що разом із рядковим перерахунком trg_recalc_invoice_total та фінальним операторним тригером trg_verify_invoice_totals_stmt гарантує інваріант total_amount = COALESCE(SUM(line_amount), 0.00). По-третє, у trg_check_stand_compatibility сумісність і доступність стоянки перевіряється лише при NEW.stand_id IS NOT NULL AND NEW.status <> 'Cancelled', що дозволяє безперешкодно скасовувати візит, навіть якщо стоянку переведено в ремонт.
 
-Окрім того, бізнес-правило БП-8 реалізовано симетрично в обох тригерах призначень (trg_check_employee_role_and_permit і trg_check_equipment_readiness), оскільки у реальному процесі персонал може призначатися на наряд як до, так і після резервування спецтехніки. Особливу увагу приділено білінговій валідації у тригері trg_validate_invoice_line (fn_trg_validate_invoice_line): окрім перевірки статусу наряду Completed (БП-17) та збігу авіакомпанії договору й борту (БП-18), функція реалізує чотиривимірну перевірку бізнес-правила БП-19 – відповідність тарифу виду послуги наряду (service_type_id), категорії розмаху крил повітряного судна (wingspan_category), валюті рахунку (currency) та чинності тарифу на дату виконання наряду (valid_from <= v_service_date <= COALESCE(valid_to, 9999-12-31)). Нижче наведено ключові фрагменти тригерних функцій перевірки сумісності стоянки, валідації позиції рахунку та автоматичного перерахунку суми рахунку.
+Окрім того, бізнес-правило БП-8 реалізовано симетрично в обох тригерах призначень (trg_check_employee_role_and_permit і trg_check_equipment_readiness), оскільки у реальному процесі персонал може призначатися на наряд як до, так і після резервування спецтехніки. Особливу увагу приділено білінговій валідації (БП-17, БП-18, БП-19): у тригері trg_validate_invoice_line (fn_trg_validate_invoice_line), окрім перевірки статусу наряду Completed, відповідності зафіксованої ціни applied_unit_price ставці тарифу та обсягу quantity обсягу наряду (БП-17) і збігу авіакомпанії договору й борту (БП-18), функція реалізує чотиривимірну перевірку бізнес-правила БП-19 – відповідність тарифу виду послуги наряду (service_type_id), категорії розмаху крил повітряного судна (wingspan_category), валюті рахунку (currency) та чинності тарифу на дату виконання наряду (valid_from <= v_service_date <= COALESCE(valid_to, 9999-12-31)). Додатково у тригері trg_check_service_order_dispatcher (fn_trg_check_document_author_role) заблоковано зміну status, quantity або service_type_id для наряду, уже включеного до invoice_line (БП-17). Нижче наведено ключові фрагменти тригерних функцій перевірки сумісності стоянки, валідації позиції рахунку та автоматичного перерахунку суми рахунку.
 
 ```sql
 -- Фрагмент fn_trg_check_stand_compatibility() (БП-3, БП-5)
@@ -593,7 +594,7 @@ IF TG_OP = 'DELETE' OR (TG_OP = 'UPDATE' AND OLD.invoice_id IS DISTINCT FROM NEW
 END IF;
 ```
 
-Усі 9 тригерів успішно пройшли функціональне тестування у відкатуваних транзакціях: спроби розмістити ПС категорії E на стоянку C або на стоянку у статусі Maintenance генерували виняток [БП-3], розворот тривалістю менше норми – [БП-5], призначення наряду на скасований візит – [БП-6], підпис документа без профільної ролі – [БП-7], залучення працівника з допуском L1_RAMP до техніки L4_FUEL_DEICE або з простроченим допуском – [БП-8], резервування техніки без чинного акта Passed – [БП-10], прив’язка затримки до наряду іншого візиту – [БП-15], білінг наряду зі статусом Planned – [БП-17], змішування нарядів іншої авіакомпанії – [БП-18], а також невідповідність виду послуги, категорії розмаху крил ПС, валюти чи періоду чинності тарифу – [БП-19]. Вставка, зміна або видалення рядка invoice_line негайно оновлювали поле invoice.total_amount.
+Усі 10 тригерів успішно пройшли функціональне тестування у відкатуваних транзакціях: спроби розмістити ПС категорії E на стоянку C або на стоянку у статусі Maintenance генерували виняток [БП-3], розворот тривалістю менше норми – [БП-5], призначення наряду на скасований візит – [БП-6], підпис документа без профільної ролі – [БП-7], залучення працівника з допуском L1_RAMP до техніки L4_FUEL_DEICE або з простроченим допуском – [БП-8], резервування техніки без чинного акта Passed – [БП-10], прив’язка затримки до наряду іншого візиту – [БП-15], білінг наряду зі статусом Planned, зміна обсягу/статусу вже білінгованого наряду чи підміна applied_unit_price – [БП-17], змішування нарядів іншої авіакомпанії – [БП-18], а також невідповідність виду послуги, категорії розмаху крил ПС, валюти чи періоду чинності тарифу – [БП-19]. Пряма ручна зміна invoice.total_amount блокувалася тригером trg_validate_invoice_contract [БП-16], а вставка, зміна або видалення рядка invoice_line негайно оновлювали поле invoice.total_amount із фінальною перевіркою інваріанта операторним тригером trg_verify_invoice_totals_stmt.
 
 ## 7.4 Представлення та матеріалізоване представлення
 
@@ -686,47 +687,61 @@ WITH DATA;
 
 | Запит | Основне сканування (До) | Основне сканування (Після) | Час До, мс | Час Після, мс | Прискорення | Буфери До | Буфери Після | Зменшення I/O |
 |---|---|---|---|---|---|---|---|---|
-| Q04 | Seq Scan (flight_turnaround, service_order) | Index Scan (idx_service_order_active_turnaround on service_order) | 3.681 | 1.782 | 2.07x | 558 | 142 | 74.5% |
-| Q08 | Seq Scan (service_order, crew_assignment) | Index Only Scan (idx_crew_assignment_started_at on crew_assignment) | 5.851 | 3.622 | 1.62x | 862 | 492 | 42.9% |
-| Q11 | Seq Scan (equipment_assignment, equipment) | Index Only Scan (idx_equipment_assignment_from_equip on equipment_assignment) | 1.352 | 0.498 | 2.71x | 235 | 16 | 93.2% |
-| Q16 | Seq Scan (invoice_line, invoice) | Index Only Scan (idx_invoice_line_invoice_id_cover on invoice_line) | 2.697 | 0.410 | 6.58x | 476 | 213 | 55.2% |
-| Q03 | Seq Scan (service_order, flight_turnaround) | Index Scan (idx_flight_turnaround_sched_arr), Index Scan (idx_service_order_turnaround_id) | 4.594 | 0.366 | 12.55x | 557 | 65 | 88.3% |
+| Q04 | Seq Scan (flight_turnaround), Seq Scan (service_order) | Index Scan (idx_service_order_active_turnaround on service_order) | 3.388 | 1.697 | 2.00x | 558 | 142 | 74.5% |
+| Q08 | Seq Scan (crew_assignment), Seq Scan (employee) | Index Only Scan (idx_crew_assignment_started_at on crew_assignment) | 1.957 | 0.404 | 4.84x | 404 | 16 | 96.0% |
+| Q11 | Seq Scan (equipment_assignment), Seq Scan (equipment) | Index Only Scan (idx_equipment_assignment_from_equip on equipment_assignment) | 1.403 | 0.482 | 2.91x | 235 | 16 | 93.2% |
+| Q16 | Seq Scan (invoice_line), Seq Scan (invoice) | Index Only Scan (idx_invoice_line_invoice_id_cover on invoice_line) | 2.648 | 0.420 | 6.30x | 476 | 213 | 55.2% |
+| Q03 | Seq Scan (service_order), Seq Scan (flight_turnaround) | Index Scan (idx_flight_turnaround_sched_arr on flight_turnaround), Index Scan (idx_service_order_turnaround_id on service_order) | 4.750 | 0.383 | 12.40x | 557 | 65 | 88.3% |
 
-Як випливає з таблиці 7.5, застосування цільових покривних індексів забезпечило прискорення від 1.62x до 12.55x і скорочення звернень до блоків пам’яті на 42.9% – 93.2%. Найбільший приріст швидкодії (12.55x) зафіксовано в запиті Q03 завдяки одночасній заміні двох дорогих операцій Seq Scan (на таблицях flight_turnaround та service_order) на складений індексний доступ Index Scan, а в запитах Q08, Q11 та Q16 планувальник PostgreSQL 16 реалізував Index Only Scan із нульовими зверненнями до heap-сторінок (Heap Fetches: 0).
+Як випливає з таблиці 7.5, застосування цільових покривних індексів забезпечило прискорення від 2.00x до 12.40x і скорочення звернень до блоків пам’яті на 55.2% – 96.0%. Найбільший приріст швидкодії (12.40x) зафіксовано в запиті Q03 завдяки одночасній заміні двох дорогих операцій Seq Scan (на таблицях flight_turnaround та service_order) на складений індексний доступ Index Scan, найбільше скорочення читання буферів (96.0%, із 404 до 16 блоків) досягнуто в запиті Q08, а в запитах Q08, Q11 та Q16 планувальник PostgreSQL 16 реалізував Index Only Scan із нульовими зверненнями до heap-сторінок (Heap Fetches: 0).
 
-Нижче наведено показові фрагменти планів EXPLAIN (ANALYZE, BUFFERS) для найефективніших переходів (Q11 та Q03); зведену таблицю порівняння продуктивності та екранні форми планів виконання наведено в таблиці Б.2 і на рисунках Б.5 – Б.6 додатка Б.
+Нижче наведено показові фрагменти планів EXPLAIN (ANALYZE, BUFFERS) для найефективніших переходів (Q08, Q11 та Q03); зведену таблицю порівняння продуктивності та екранні форми планів виконання наведено в таблиці Б.2 і на рисунках Б.5 – Б.6 додатка Б.
 
 ```text
--- Q11 ДО оптимізації (Seq Scan, 235 shared buffers, медіана 1.352 мс, Execution Time 1.398 ms)
--> Seq Scan on equipment_assignment ea  (cost=0.00..583.14 rows=304 width=21) (actual time=0.814..0.961 rows=308 loops=1)
+-- Q08 ДО оптимізації (Seq Scan, 404 shared buffers, медіана 1.957 мс, Execution Time 2.076 ms)
+-> Seq Scan on crew_assignment ca  (cost=0.00..986.92 rows=261 width=32) (actual time=1.347..1.595 rows=246 loops=1)
+      Filter: ((started_at >= '2026-11-01 00:00:00+00'::timestamp with time zone) AND (started_at < '2026-11-08 00:00:00+00'::timestamp with time zone))
+      Rows Removed by Filter: 39349
+      Buffers: shared hit=393
+
+-- Q08 ПІСЛЯ оптимізації (Index Only Scan, 16 shared buffers, медіана 0.404 мс, Execution Time 0.400 ms)
+-> Index Only Scan using idx_crew_assignment_started_at on crew_assignment ca  (cost=0.29..13.09 rows=240 width=32) (actual time=0.029..0.057 rows=246 loops=1)
+      Index Cond: ((started_at >= '2026-11-01 00:00:00+00'::timestamp with time zone) AND (started_at < '2026-11-08 00:00:00+00'::timestamp with time zone))
+      Heap Fetches: 0
+      Buffers: shared hit=5
+```
+
+```text
+-- Q11 ДО оптимізації (Seq Scan, 235 shared buffers, медіана 1.403 мс, Execution Time 1.333 ms)
+-> Seq Scan on equipment_assignment ea  (cost=0.00..583.14 rows=304 width=21) (actual time=0.770..0.911 rows=308 loops=1)
       Filter: ((assigned_from >= '2026-11-01 00:00:00+00'::timestamp with time zone) AND (assigned_from < '2026-11-15 00:00:00+00'::timestamp with time zone))
       Rows Removed by Filter: 23635
       Buffers: shared hit=224
 
--- Q11 ПІСЛЯ оптимізації (Index Only Scan, 16 shared buffers, медіана 0.498 мс, Execution Time 0.543 ms)
--> Index Only Scan using idx_equipment_assignment_from_equip on equipment_assignment ea  (cost=0.29..14.37 rows=304 width=21) (actual time=0.024..0.062 rows=308 loops=1)
+-- Q11 ПІСЛЯ оптимізації (Index Only Scan, 16 shared buffers, медіана 0.482 мс, Execution Time 0.480 ms)
+-> Index Only Scan using idx_equipment_assignment_from_equip on equipment_assignment ea  (cost=0.29..14.37 rows=304 width=21) (actual time=0.021..0.048 rows=308 loops=1)
       Index Cond: ((assigned_from >= '2026-11-01 00:00:00+00'::timestamp with time zone) AND (assigned_from < '2026-11-15 00:00:00+00'::timestamp with time zone))
       Heap Fetches: 0
       Buffers: shared hit=5
 ```
 
 ```text
--- Q03 ДО оптимізації (два Seq Scan, 557 shared buffers, медіана 4.594 мс, Execution Time 5.263 ms)
--> Seq Scan on service_order so  (cost=0.00..841.98 rows=28113 width=38) (actual time=0.009..2.879 rows=28121 loops=1)
+-- Q03 ДО оптимізації (два Seq Scan, 557 shared buffers, медіана 4.750 мс, Execution Time 4.617 ms)
+-> Seq Scan on service_order so  (cost=0.00..841.98 rows=28125 width=38) (actual time=0.005..2.723 rows=28121 loops=1)
       Filter: ((status)::text <> 'Cancelled'::text)
       Rows Removed by Filter: 2677
       Buffers: shared hit=457
--> Seq Scan on flight_turnaround ft  (cost=0.00..196.00 rows=23 width=42) (actual time=0.577..0.719 rows=17 loops=1)
+-> Seq Scan on flight_turnaround ft  (cost=0.00..196.00 rows=23 width=42) (actual time=0.290..0.356 rows=17 loops=1)
       Filter: ((scheduled_arrival >= '2026-10-10 00:00:00+00'::timestamp with time zone) AND (scheduled_arrival < '2026-10-15 00:00:00+00'::timestamp with time zone) AND ((status)::text <> 'Cancelled'::text))
       Rows Removed by Filter: 5983
       Buffers: shared hit=91
 
--- Q03 ПІСЛЯ оптимізації (подвійний Index Scan, 65 shared buffers, медіана 0.366 мс, Execution Time 0.367 ms)
--> Index Scan using idx_flight_turnaround_sched_arr on flight_turnaround ft  (cost=0.28..45.57 rows=23 width=42) (actual time=0.018..0.023 rows=17 loops=1)
+-- Q03 ПІСЛЯ оптимізації (подвійний Index Scan, 65 shared buffers, медіана 0.383 мс, Execution Time 0.368 ms)
+-> Index Scan using idx_flight_turnaround_sched_arr on flight_turnaround ft  (cost=0.28..45.57 rows=23 width=42) (actual time=0.014..0.018 rows=17 loops=1)
       Index Cond: ((scheduled_arrival >= '2026-10-10 00:00:00+00'::timestamp with time zone) AND (scheduled_arrival < '2026-10-15 00:00:00+00'::timestamp with time zone))
       Filter: ((status)::text <> 'Cancelled'::text)
       Buffers: shared hit=3
--> Index Scan using idx_service_order_turnaround_id on service_order so  (cost=0.29..8.25 rows=5 width=38) (actual time=0.002..0.003 rows=5 loops=17)
+-> Index Scan using idx_service_order_turnaround_id on service_order so  (cost=0.29..8.25 rows=5 width=38) (actual time=0.002..0.002 rows=5 loops=17)
       Index Cond: (turnaround_id = ft.id)
       Filter: ((status)::text <> 'Cancelled'::text)
       Rows Removed by Filter: 0
@@ -742,10 +757,10 @@ WITH DATA;
 | № | Набір тестів (файл) | Фази | Область перевірки | Кількість тестів | Результат |
 |---|---|---|---|---|---|
 | 1 | tests/test_phases_2_5.py | Фази 2–5 | Контейнер PostgreSQL 16, btree_gist, ідемпотентність DDL, 24 таблиці, 30 FK, 25 послідовностей, CHECK/UNIQUE/EXCLUDE, ON DELETE RESTRICT/CASCADE, 5 ролей і матриця GRANT/REVOKE | 29 | 29/29 PASS |
-| 2 | tests/test_phases_6_7.py | Фази 6–7 | Детермінований генератор даних (seed=2026), ідемпотентність 03_import_data.sql, обидва порядки накатування (03→04 та 04→03), 9 тригерів, 6 функцій, 5 процедур, 4 представлення та GRANT EXECUTE/SELECT | 13 | 13/13 PASS |
+| 2 | tests/test_phases_6_7.py | Фази 6–7 | Детермінований генератор даних (seed=2026), ідемпотентність 03_import_data.sql, обидва порядки накатування (03→04 та 04→03), 10 тригерів, 6 функцій, 5 процедур, 4 представлення та GRANT EXECUTE/SELECT | 13 | 13/13 PASS |
 | 3 | tests/test_phases_8_9.py | Фази 8–9 | Регресія P2-правок та P0-фіксу fn_equipment_utilization_rate, валідація 22 запитів Q01–Q22 (непустота та ролі), 58 індексів у pg_indexes, звіт benchmark_optimization, знімок query_results_snapshot та цілісність 126 534 рядків | 7 | 7/7 PASS |
 | Разом | Повний конвеєр | Фази 2–9 | Комплексна перевірка працездатності та безпеки БД | 49 | 49/49 PASS |
 
 ### Висновки до розділу 7
 
-У сьомому розділі розроблено та всебічно протестовано прикладний і серверний рівень роботи з базою даних у PostgreSQL 16. Створено 22 аналітичні запити Q01–Q22, що охоплюють усі ключові бізнес-процеси аеропортового наземного обслуговування та використовують 7 типів підзапитів, CTE і віконні функції. Реалізовано 6 збережених функцій, 5 транзакційних процедур, 9 тригерів на базі 8 функцій SECURITY DEFINER та 4 представлення (3 віртуальних і 1 матеріалізоване) із жорстким рольовим розмежуванням прав EXECUTE і SELECT. Спроєктовано та верифіковано 9 цільових вторинних індексів, які прискорили контрольні селективні запити в 1.62 – 12.55 раза при скороченні операцій читання блоків пам’яті на 42.9% – 93.2%. Повна працездатність бази даних підтверджена успішним проходженням наскрізного конвеєра розгортання та усіх 49 автоматизованих тестів (49/49 PASS).
+У сьомому розділі розроблено та всебічно протестовано прикладний і серверний рівень роботи з базою даних у PostgreSQL 16. Створено 22 аналітичні запити Q01–Q22, що охоплюють усі ключові бізнес-процеси аеропортового наземного обслуговування та використовують 7 типів підзапитів, CTE і віконні функції. Реалізовано 6 збережених функцій, 5 транзакційних процедур, 10 тригерів (9 рядкових на базі 8 функцій SECURITY DEFINER та 1 операторний FOR EACH STATEMENT) і 4 представлення (3 віртуальних та 1 матеріалізоване) із жорстким рольовим розмежуванням прав EXECUTE і SELECT. Спроєктовано та верифіковано 9 цільових вторинних індексів, які прискорили контрольні селективні запити в 2.00 – 12.40 раза при скороченні операцій читання блоків пам’яті на 55.2% – 96.0%. Повна працездатність бази даних підтверджена успішним проходженням наскрізного конвеєра розгортання та усіх 49 автоматизованих тестів (49/49 PASS).
