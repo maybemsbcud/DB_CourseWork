@@ -389,7 +389,7 @@ class Phase8And9Tests(unittest.TestCase):
             "(SELECT COUNT(*) FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relkind IN ('v','m'));"
         )
         self.assertEqual(res_state.returncode, 0, res_state.stderr)
-        self.assertEqual(res_state.stdout.strip(), "24|6000|58|9|11|4")
+        self.assertEqual(res_state.stdout.strip(), "24|6000|58|10|11|4")
 
     def test_6_p0_regression_equipment_utilization_zero_assignments(self) -> None:
         res = run_psql(

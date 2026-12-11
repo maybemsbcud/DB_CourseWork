@@ -181,8 +181,6 @@ SELECT
     ROUND(SUM(EXTRACT(EPOCH FROM (ca.finished_at - ca.started_at)) / 3600.0), 2) AS total_hours_worked
 FROM crew_assignment ca
 JOIN employee e ON e.id = ca.employee_id
-JOIN service_order so ON so.id = ca.service_order_id
-JOIN service_type stype ON stype.id = so.service_type_id
 WHERE ca.started_at >= TIMESTAMPTZ '2026-11-01 00:00:00+00'
   AND ca.started_at < TIMESTAMPTZ '2026-11-08 00:00:00+00'
 GROUP BY e.id, e.personnel_number, e.full_name, e.position
@@ -382,12 +380,14 @@ ORDER BY i.issue_date ASC, i.invoice_number ASC, il.service_order_id ASC;
 SELECT
     DATE_TRUNC('month', i.issue_date)::DATE AS billing_month,
     COUNT(i.id) AS invoices_count,
+    COUNT(DISTINCT al.id) AS billed_airlines_count,
     SUM(i.total_amount) AS monthly_revenue,
     SUM(SUM(i.total_amount)) OVER (ORDER BY DATE_TRUNC('month', i.issue_date)) AS cumulative_revenue
 FROM invoice i
 JOIN handling_contract hc ON hc.id = i.contract_id
 JOIN airline al ON al.id = hc.airline_id
 WHERE i.status <> 'Cancelled'
+  AND hc.status <> 'Draft'
 GROUP BY DATE_TRUNC('month', i.issue_date)
 ORDER BY billing_month ASC;
 
@@ -399,7 +399,6 @@ WITH handler_delays AS (
         COUNT(di.id) AS incidents_count,
         SUM(di.delay_minutes) AS total_delay_minutes
     FROM delay_incident di
-    JOIN delay_code dc ON dc.id = di.delay_code_id
     JOIN flight_turnaround ft ON ft.id = di.turnaround_id
     JOIN aircraft a ON a.id = ft.aircraft_id
     JOIN airline al ON al.id = a.airline_id
@@ -428,7 +427,6 @@ FROM delay_incident di
 JOIN service_order so ON so.id = di.service_order_id
 JOIN service_type stype ON stype.id = so.service_type_id
 JOIN delay_code dc ON dc.id = di.delay_code_id
-JOIN flight_turnaround ft ON ft.id = di.turnaround_id
 GROUP BY stype.code, stype.name, dc.iata_code
 HAVING COUNT(di.id) >= 5
 ORDER BY total_delay_minutes DESC, incidents_count DESC, stype.code ASC, dc.iata_code ASC;
