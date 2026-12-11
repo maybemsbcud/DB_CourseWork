@@ -43,7 +43,12 @@ DB_PASSWORD = "postgres_dev_password_change_me"
 FORBIDDEN_APPENDIX_LETTERS = set("ГЄІЇЙОЧЬ")
 
 BOLD_WHITELIST_STYLES = {"Heading 1", "Heading 2", "Heading 3"}
-BOLD_WHITELIST_EXACT = {"ЗМІСТ", "КУРСОВА РОБОТА"}
+BOLD_WHITELIST_EXACT = {
+    "ЗМІСТ",
+    "КУРСОВА РОБОТА",
+    "ЗАВДАННЯ",
+    "НА КУРСОВУ РОБОТУ СТУДЕНТУ",
+}
 BOLD_WHITELIST_SUBSTRINGS = (
     "НАЦІОНАЛЬНИЙ ТЕХНІЧНИЙ УНІВЕРСИТЕТ УКРАЇНИ",
     "«КИЇВСЬКИЙ ПОЛІТЕХНІЧНИЙ ІНСТИТУТ ІМЕНІ ІГОРЯ СІКОРСЬКОГО»",
@@ -285,8 +290,14 @@ class Phase10DocsAndPresentationTests(unittest.TestCase):
         ):
             self.assertIn(heading, full_text, f"Missing structural heading '{heading}' in coursework_full.docx")
 
-        # Check no forbidden appendix letters
-        app_letters = re.findall(r"(?m)^ДОДАТОК\s+([А-ЯІЇЄҐ])\b", full_text)
+        # Check no forbidden appendix letters (in Heading 1 chapter headings)
+        app_letters = [
+            m.group(1)
+            for p in doc.paragraphs
+            if p.style is not None and p.style.name == "Heading 1"
+            for m in [re.match(r"^ДОДАТОК\s+([А-ЯІЇЄҐ])\b", p.text.strip())]
+            if m
+        ]
         self.assertEqual(app_letters, ["А", "Б", "В"], f"Unexpected appendix letters: {app_letters}")
         self.assertFalse(set(app_letters) & FORBIDDEN_APPENDIX_LETTERS)
 
@@ -294,8 +305,8 @@ class Phase10DocsAndPresentationTests(unittest.TestCase):
         v1_matches = re.findall(r"(?m)^Висновки до розділу 1\s*$", full_text)
         self.assertEqual(len(v1_matches), 1, f"Expected 1 'Висновки до розділу 1', found {len(v1_matches)}")
 
-        # References [1]..[12] cited in main body (before СПИСОК ВИКОРИСТАНОЇ ЛІТЕРАТУРИ)
-        refs_pos = full_text.find("СПИСОК ВИКОРИСТАНОЇ ЛІТЕРАТУРИ")
+        # References [1]..[12] cited in main body (before СПИСОК ВИКОРИСТАНОЇ ЛІТЕРАТУРИ heading)
+        refs_pos = full_text.rfind("СПИСОК ВИКОРИСТАНОЇ ЛІТЕРАТУРИ")
         self.assertGreater(refs_pos, 0)
         body_before_refs = full_text[:refs_pos]
         for ref_num in range(1, 13):
@@ -323,7 +334,13 @@ class Phase10DocsAndPresentationTests(unittest.TestCase):
         self.assertIn("Рисунок 3.1", full_text)
         self.assertIn("Рисунок 5.1", full_text)
 
-        # Compact Appendix B tables and screenshot slots
+        # Compact Appendix B tables and screenshot slots (0 TOC hints, 0 'Вільямс')
+        combined_text_and_tables = full_text + "\n" + "\n".join(
+            cell.text for tbl in doc.tables for row in tbl.rows for cell in row.cells
+        )
+        self.assertNotIn("Оновіть поле змісту", combined_text_and_tables)
+        self.assertNotIn("Вільямс", combined_text_and_tables)
+
         self.assertIn("Таблиця Б.1", full_text)
         self.assertIn("Таблиця Б.2", full_text)
         for fig_idx in range(1, 7):
@@ -463,6 +480,11 @@ class Phase10DocsAndPresentationTests(unittest.TestCase):
 
         self.assertGreaterEqual(all_notes_words, 450, f"Speaker notes too short: {all_notes_words} words")
         self.assertLessEqual(all_notes_words, 800, f"Speaker notes too long (>5 min): {all_notes_words} words")
+
+        # Slide 1: 'Керівник'; Slide 7: 'HAVING (Q07)' and no 'WHERE (Q07)'
+        self.assertIn("Керівник", all_slide_text[0], "Slide 1 missing 'Керівник'")
+        self.assertIn("HAVING (Q07)", all_slide_text[6], "Slide 7 missing 'HAVING (Q07)'")
+        self.assertNotIn("WHERE (Q07)", all_slide_text[6], "Slide 7 must not contain 'WHERE (Q07)'")
 
         # Slide 4: er_model.png picture; Slide 5: db_schema.png picture; Slide 8: benchmark table
         slide4_pics = [s for s in prs.slides[3].shapes if s.shape_type == MSO_SHAPE_TYPE.PICTURE]

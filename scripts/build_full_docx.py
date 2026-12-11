@@ -422,36 +422,35 @@ def add_task_sheet(doc: Document) -> None:
         set_run_font(r, "Times New Roman", size, bold=bold)
         return p
 
-    ts_line("НАЦІОНАЛЬНИЙ ТЕХНІЧНИЙ УНІВЕРСИТЕТ УКРАЇНИ", 12, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, page_break=True)
-    ts_line("«КИЇВСЬКИЙ ПОЛІТЕХНІЧНИЙ ІНСТИТУТ ІМЕНІ ІГОРЯ СІКОРСЬКОГО»", 12, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=4)
-    ts_line("Факультет інформатики та обчислювальної техніки", 12, align=WD_ALIGN_PARAGRAPH.LEFT)
-    ts_line("Кафедра інформатики та програмної інженерії", 12, align=WD_ALIGN_PARAGRAPH.LEFT, space_after=8)
+    ts_line("Національний технічний університет України", 12, align=WD_ALIGN_PARAGRAPH.CENTER, page_break=True, space_after=1)
+    ts_line("«Київський політехнічний інститут імені Ігоря Сікорського»", 12, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=4)
+    ts_line("Факультет Інформатики та обчислювальної техніки", 12, align=WD_ALIGN_PARAGRAPH.LEFT, space_after=1)
+    ts_line("Кафедра Інформатики та програмної інженерії", 12, align=WD_ALIGN_PARAGRAPH.LEFT, space_after=1)
+    ts_line("Дисципліна Бази даних", 12, align=WD_ALIGN_PARAGRAPH.LEFT, space_after=1)
+    ts_line("Курс 2   Група ІП-56   Семестр 3", 12, align=WD_ALIGN_PARAGRAPH.LEFT, space_after=10)
 
-    ts_line("ЗАТВЕРДЖУЮ", 12, bold=True, align=WD_ALIGN_PARAGRAPH.RIGHT)
-    ts_line("Завідувач кафедри ______________", 12, align=WD_ALIGN_PARAGRAPH.RIGHT)
-    ts_line("«____» ____________ 2026 р.", 12, align=WD_ALIGN_PARAGRAPH.RIGHT, space_after=10)
+    ts_line("ЗАВДАННЯ", 13.5, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=1)
+    ts_line("НА КУРСОВУ РОБОТУ СТУДЕНТУ", 13.5, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=8)
 
-    ts_line("ЗАВДАННЯ НА КУРСОВУ РОБОТУ", 14, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=4)
-    ts_line("з дисципліни «Бази даних»", 12, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=8)
-
-    ts_line("Студенту 2 курсу групи ІП-56 Левченку Данилу (спеціальність 121 «ІПЗ»)", 12, bold=False, space_after=4)
-    ts_line("1. Тема роботи: База даних наземного обслуговування повітряних суден в аеропорту (Варіант 9).", 12, space_after=4)
-    ts_line("2. Термін здачі студентом закінченої роботи: «____» грудня 2026 р.", 12, space_after=4)
+    ts_line("Левченку Данилу ____________________", 12, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=8)
+    ts_line("1. Тема роботи: База даних наземного обслуговування повітряних суден в аеропорту.", 12, space_after=3)
+    ts_line("керівник роботи _________________________________________________", 12, space_after=6)
+    ts_line("2. Строк подання студентом роботи: «____» грудня 2026 р.", 12, space_after=4)
     ts_line("3. Вихідні дані до роботи: галузеві стандарти IATA AHM, IATA SGHA, ICAO Annex 14; СКБД PostgreSQL 16 (Docker); вимоги ДСТУ 3008:2015 та методичні вказівки КПІ.", 12, space_after=4)
-    ts_line("4. Перелік питань, які потрібно розробити:", 12, bold=False, space_after=2)
+    ts_line("4. Зміст розрахунково-пояснювальної записки (перелік питань, які потрібно розробити):", 12, bold=False, space_after=2)
     questions = [
         "– аналіз предметного середовища наземного обслуговування ПС та порівняння існуючих аналогів;",
         "– формулювання 19 бізнес-правил, побудова концептуальної ER-моделі (24 сутності, 30 зв’язків);",
         "– перетворення ER-моделі у реляційну схему 3НФ та створення фізичної БД у PostgreSQL 16;",
         "– налаштування 5-рольової моделі безпеки (db_admin, handling_dispatcher, ramp_supervisor, billing_manager, analytics_viewer);",
         "– детермінована генерація та імпорт узгодженого датасету (126 534 рядки);",
-        "– реалізація 9 тригерів, 6 функцій, 5 процедур, 4 представлень, 22 аналітичних запитів і 9 індексів оптимізації;",
+        "– реалізація 10 тригерів (9 рядкових та 1 операторний), 6 функцій, 5 процедур, 4 представлень, 22 аналітичних запитів і 9 індексів оптимізації;",
         "– автоматизоване інтеграційне тестування та оцінка ефективності оптимізації.",
     ]
     for q in questions:
         ts_line(q, 11.5, indent_cm=0.6, space_after=1.5)
 
-    ts_line("5. Перелік графічного (ілюстративного) матеріалу: Рисунок 3.1 – Концептуальна ER-модель предметної області (Crow’s Foot); Рисунок 5.1 – Фізична схема бази даних у PostgreSQL 16.", 12, space_before=4, space_after=4)
+    ts_line("5. Перелік графічного матеріалу (з точним зазначенням обов’язкових креслень): Рисунок 3.1 – Концептуальна ER-модель предметної області (Crow’s Foot); Рисунок 5.1 – Фізична схема бази даних у PostgreSQL 16; Рисунки Б.1–Б.6 – результати виконання запитів, програмних об’єктів та планів EXPLAIN (ANALYZE, BUFFERS).", 12, space_before=4, space_after=4)
     ts_line("6. Дата видачі завдання: «01» жовтня 2026 р.", 12, space_after=6)
 
     ts_line("КАЛЕНДАРНИЙ ПЛАН", 13, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=6, page_break=True)
@@ -480,12 +479,12 @@ def add_task_sheet(doc: Document) -> None:
 
 
 def add_toc_page(doc: Document) -> None:
-    """Додає сторінку ЗМІСТ із динамічним полем Word TOC (строго чорним, без сірого)."""
+    """Додає сторінку ЗМІСТ із динамічним полем Word TOC та структурованим переліком розділів."""
     p_hdr = doc.add_paragraph()
     p_hdr.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_hdr.paragraph_format.line_spacing = 1.5
     p_hdr.paragraph_format.space_before = Pt(0)
-    p_hdr.paragraph_format.space_after = Pt(12)
+    p_hdr.paragraph_format.space_after = Pt(10)
     p_hdr.paragraph_format.first_line_indent = Cm(0)
     p_hdr.paragraph_format.keep_with_next = True
     r_hdr = p_hdr.add_run("ЗМІСТ")
@@ -493,7 +492,7 @@ def add_toc_page(doc: Document) -> None:
 
     p_toc = doc.add_paragraph()
     p_toc.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    p_toc.paragraph_format.line_spacing = 1.5
+    p_toc.paragraph_format.line_spacing = 1.25
     p_toc.paragraph_format.first_line_indent = Cm(0)
 
     fld_specs = [
@@ -516,8 +515,47 @@ def add_toc_page(doc: Document) -> None:
             it.text = instr
             run._r.append(it)
 
-    r_hint = p_toc.add_run("Оновіть поле змісту (F9 / Оновити таблицю) у Microsoft Word або LibreOffice для відображення номерів сторінок.")
-    set_run_font(r_hint, "Times New Roman", 12.0, bold=False, italic=False)
+    toc_lines = [
+        "ВСТУП",
+        "1 АНАЛІЗ ОБ’ЄКТУ ДОСЛІДЖЕННЯ",
+        "    1.1 Опис предметного середовища",
+        "    1.2 Аналіз існуючих програмних продуктів",
+        "2 ПОСТАНОВКА ЗАВДАННЯ",
+        "3 ПОБУДОВА ER-МОДЕЛІ",
+        "    3.1 Бізнес-правила",
+        "    3.2 Вибір сутностей",
+        "    3.3 Набори атрибутів сутностей та зв’язки між ними",
+        "    3.4 Графічне подання ER-моделі",
+        "    3.5 Модель користувачів бази даних",
+        "4 РЕЛЯЦІЙНА МОДЕЛЬ БАЗИ ДАНИХ",
+        "    4.1 Обґрунтування вибору СКБД PostgreSQL та правила іменування",
+        "    4.2 Характеристика відношень бази даних",
+        "    4.3 Опис обмежень цілісності, генераторів та політик видалення",
+        "    4.4 Доведення відповідності третій нормальній формі (3НФ)",
+        "5 РЕАЛІЗАЦІЯ БАЗИ ДАНИХ",
+        "    5.1 Створення бази даних у форматі СКБД PostgreSQL",
+        "    5.2 Імпортування даних у таблиці бази даних",
+        "6 СТВОРЕННЯ КОРИСТУВАЧІВ БАЗИ ДАНИХ",
+        "    6.1 Роль db_admin (Адміністратор бази даних)",
+        "    6.2 Роль handling_dispatcher (Диспетчер наземного обслуговування)",
+        "    6.3 Роль ramp_supervisor (Бригадир перону / Інженер GSE)",
+        "    6.4 Роль billing_manager (Менеджер з білінгу)",
+        "    6.5 Роль analytics_viewer (Аналітик / Аудитор)",
+        "7 РОБОТА З БАЗОЮ ДАНИХ",
+        "    7.1 SQL-запити",
+        "    7.2 Функції та збережені процедури",
+        "    7.3 Тригери",
+        "    7.4 Представлення та матеріалізоване представлення",
+        "    7.5 Індекси та оптимізація виконання запитів",
+        "    7.6 Тестування працездатності бази даних",
+        "ВИСНОВКИ",
+        "СПИСОК ВИКОРИСТАНОЇ ЛІТЕРАТУРИ",
+        "ДОДАТОК А Повні лістинги SQL-скриптів бази даних",
+        "ДОДАТОК Б Результати виконання запитів, програмних об’єктів та оптимізації продуктивності",
+        "ДОДАТОК В Зразок файлу імпортованих даних (flight_turnaround, 50 рядків)",
+    ]
+    r_toc = p_toc.add_run("\n".join(toc_lines))
+    set_run_font(r_toc, "Times New Roman", 12.5, bold=False, italic=False)
 
     run_end = p_toc.add_run()
     set_run_font(run_end, "Times New Roman", 14.0)
@@ -594,17 +632,17 @@ def compute_auto_widths(headers: list[str], rows: list[list[str]], total_cm: flo
 
 
 def resolve_table_config(table_num: str | None, headers: list[str], rows: list[list[str]]) -> dict[str, object]:
-    """Повертає конфігурацію таблиці за її номером або автоналаштуванням (без примусових розривів)."""
+    """Повертає конфігурацію таблиці за її номером або автоналаштуванням (з вирівнюванням чанків по сторінках)."""
     if table_num == "1.1":
-        return {"widths": [3.3, 4.2, 3.5, 7.0], "font_size": 10.0, "chunks": [8, 6], "start_new_page": False}
+        return {"widths": [3.3, 4.2, 3.5, 7.0], "font_size": 10.0, "chunks": [8, 6], "start_new_page": True}
     if table_num == "3.1":
-        return {"widths": [1.0, 3.6, 5.9, 7.5], "font_size": 10.0, "center_cols": {0}, "chunks": [8, 8, 8], "start_new_page": False}
+        return {"widths": [1.0, 3.6, 5.9, 7.5], "font_size": 10.0, "center_cols": {0}, "chunks": [8, 8, 8], "start_new_page": True}
     if table_num == "3.2":
-        return {"widths": [0.9, 5.5, 2.0, 2.2, 7.4], "font_size": 9.5, "center_cols": {0, 2, 3}, "chunks": [10, 10, 10], "start_new_page": False}
+        return {"widths": [0.9, 5.5, 2.0, 2.2, 7.4], "font_size": 9.5, "center_cols": {0, 2, 3}, "chunks": [10, 10, 10], "start_new_page": True}
     if table_num == "3.3":
         return {"widths": [5.4, 2.0, 3.0, 2.6, 2.5, 2.5], "font_size": 9.5, "center_cols": {1, 2, 3, 4, 5}, "chunks": None, "start_new_page": False}
     if table_num == "4.1":
-        return {"widths": [0.9, 3.2, 3.0, 3.3, 2.4, 5.2], "font_size": 9.5, "center_cols": {0}, "chunks": [12, 12], "start_new_page": False}
+        return {"widths": [0.9, 3.2, 3.0, 3.3, 2.4, 5.2], "font_size": 9.5, "center_cols": {0}, "chunks": [12, 12], "start_new_page": True}
     if table_num and re.match(r"^4\.([2-9]|1\d|2[0-5])$", table_num):
         return {
             "widths": [3.3, 2.2, 1.7, 2.2, 8.6],
@@ -616,9 +654,9 @@ def resolve_table_config(table_num: str | None, headers: list[str], rows: list[l
             "line_spacing": 1.0,
         }
     if table_num == "4.26":
-        return {"widths": [1.6, 8.2, 8.2], "font_size": 9.5, "center_cols": {0}, "chunks": [10, 9], "start_new_page": False}
+        return {"widths": [1.6, 8.2, 8.2], "font_size": 9.5, "center_cols": {0}, "chunks": [10, 9], "start_new_page": True}
     if table_num == "5.1":
-        return {"widths": [1.0, 4.5, 9.5, 3.0], "font_size": 9.5, "center_cols": {0, 3}, "chunks": [13, 12], "start_new_page": False}
+        return {"widths": [1.0, 4.5, 9.5, 3.0], "font_size": 9.5, "center_cols": {0, 3}, "chunks": [13, 12], "start_new_page": True}
 
     widths = compute_auto_widths(headers, rows, total_cm=18.0)
     font_sz = 9.0 if len(headers) >= 7 else 9.5
@@ -932,7 +970,7 @@ def append_appendix_a(doc: Document, sql_dir: Path) -> None:
         ("А.1 Файл sql/01_schema.sql (DDL схеми БД, 24 таблиці, 30 FK, 25 послідовностей)", "01_schema.sql"),
         ("А.2 Файл sql/02_roles_and_grants.sql (5 ролей та матриця GRANT/REVOKE)", "02_roles_and_grants.sql"),
         ("А.3 Файл sql/03_import_data.sql (ідемпотентний імпорт CSV та setval)", "03_import_data.sql"),
-        ("А.4 Файл sql/04_triggers.sql (9 тригерів і 8 тригерних функцій)", "04_triggers.sql"),
+        ("А.4 Файл sql/04_triggers.sql (10 тригерів і 9 тригерних функцій)", "04_triggers.sql"),
         ("А.5 Файл sql/05_functions_procedures.sql (6 функцій і 5 процедур)", "05_functions_procedures.sql"),
         ("А.6 Файл sql/06_views.sql (3 представлення та 1 матеріалізоване представлення)", "06_views.sql"),
         ("А.7 Файл sql/07_queries.sql (22 аналітичних запити Q01–Q22)", "07_queries.sql"),
@@ -1083,15 +1121,15 @@ def append_appendix_b(doc: Document, docs_dir: Path, data_dir: Path) -> None:
             "font_size": 8.5,
             "center_cols": {1},
             "chunks": b1_chunks,
-            "start_new_page": False,
+            "start_new_page": True,
             "cell_pad_v": 22,
             "line_spacing": 1.0,
         },
     )
 
     placeholders_b1 = [
-        ("Рисунок Б.1 – Скриншот виконання аналітичних запитів Q01–Q06 у psql / DBeaver",
-         "[Місце для вставки скриншота результатів виконання запитів Q01–Q06 у psql / DBeaver]"),
+        ("Рисунок Б.1 – Скриншот виконання аналітичних запитів Q01 та Q04 у psql / DBeaver",
+         "[Місце для вставки скриншота результатів виконання запитів Q01 та Q04 у psql / DBeaver]"),
         ("Рисунок Б.2 – Скриншот виконання запитів Q14, Q17, Q21 із віконними функціями",
          "[Місце для вставки скриншота результатів виконання запитів Q14, Q17, Q21 у psql / DBeaver]"),
         ("Рисунок Б.3 – Скриншот викликів збережених функцій та вибірки з представлень бази даних",
@@ -1157,8 +1195,8 @@ def append_appendix_b(doc: Document, docs_dir: Path, data_dir: Path) -> None:
     placeholders_b2 = [
         ("Рисунок Б.5 – Скриншот плану виконання запиту Q03 до та після оптимізації",
          "[Місце для вставки скриншота EXPLAIN (ANALYZE, BUFFERS) запиту Q03 до та після оптимізації]"),
-        ("Рисунок Б.6 – Скриншот планів виконання запитів Q11 та Q16 після оптимізації",
-         "[Місце для вставки скриншота Index Only Scan (Heap Fetches: 0) для запитів Q11 та Q16]"),
+        ("Рисунок Б.6 – Скриншот планів виконання запитів Q08, Q11 та Q16 після оптимізації",
+         "[Місце для вставки скриншота Index Only Scan (Heap Fetches: 0) для запитів Q08, Q11 та Q16]"),
     ]
     for cap, hint in placeholders_b2:
         add_screenshot_placeholder(doc, cap, hint)
@@ -1197,6 +1235,8 @@ ALLOWED_BOLD_EXACT = {
     "НАЦІОНАЛЬНИЙ ТЕХНІЧНИЙ УНІВЕРСИТЕТ УКРАЇНИ",
     "«КИЇВСЬКИЙ ПОЛІТЕХНІЧНИЙ ІНСТИТУТ ІМЕНІ ІГОРЯ СІКОРСЬКОГО»",
     "ЗАТВЕРДЖУЮ",
+    "ЗАВДАННЯ",
+    "НА КУРСОВУ РОБОТУ СТУДЕНТУ",
     "ЗАВДАННЯ НА КУРСОВУ РОБОТУ",
     "КАЛЕНДАРНИЙ ПЛАН",
 }
@@ -1272,7 +1312,7 @@ def run_dstu_audit(docx_path: Path) -> None:
     if "БП-19" not in full_text:
         errors.append("У тексті документа відсутнє бізнес-правило БП-19")
 
-    lit_pos = full_text.find("СПИСОК ВИКОРИСТАНОЇ ЛІТЕРАТУРИ")
+    lit_pos = full_text.rfind("СПИСОК ВИКОРИСТАНОЇ ЛІТЕРАТУРИ")
     body_before_lit = full_text[:lit_pos] if lit_pos != -1 else full_text
     for num in range(1, 13):
         if f"[{num}]" not in body_before_lit:
