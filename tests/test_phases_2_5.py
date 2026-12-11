@@ -850,12 +850,15 @@ class Phase5RolesAndGrantsTests(unittest.TestCase):
         )
         self.assertEqual(res_col.returncode, 0, res_col.stderr)
         col_updates: dict[tuple[str, str], set[str]] = {}
+        col_inserts: dict[tuple[str, str], set[str]] = {}
         for line in res_col.stdout.splitlines():
             if not line.strip():
                 continue
             g, t, c, p = line.split("|")
             if p == "UPDATE" and "UPDATE" not in table_privs.get((g, t), set()):
                 col_updates.setdefault((g, t), set()).add(c)
+            elif p == "INSERT" and "INSERT" not in table_privs.get((g, t), set()):
+                col_inserts.setdefault((g, t), set()).add(c)
 
         # Verify db_admin has full CRUD on all 24 tables
         for tbl in ALL_TABLES:
@@ -920,9 +923,10 @@ class Phase5RolesAndGrantsTests(unittest.TestCase):
                     t: {"SELECT", "INSERT", "UPDATE"}
                     for t in (
                         "airline", "handling_contract", "service_category",
-                        "service_type", "service_tariff", "invoice", "invoice_line",
+                        "service_type", "service_tariff", "invoice_line",
                     )
                 },
+                "invoice": {"SELECT"},
                 "equipment_inspection": set(),
             },
             "analytics_viewer": {
@@ -944,6 +948,16 @@ class Phase5RolesAndGrantsTests(unittest.TestCase):
             ("ramp_supervisor", "crew_assignment"): {"started_at", "finished_at"},
             ("ramp_supervisor", "equipment_assignment"): {"assigned_from", "assigned_to", "engine_hours_used"},
             ("ramp_supervisor", "equipment"): {"status"},
+            ("billing_manager", "invoice"): {
+                "contract_id", "issued_by_id", "invoice_number",
+                "issue_date", "due_date", "currency", "status",
+            },
+        }
+        expected_col_inserts: dict[tuple[str, str], set[str]] = {
+            ("billing_manager", "invoice"): {
+                "id", "contract_id", "issued_by_id", "invoice_number",
+                "issue_date", "due_date", "currency", "status",
+            },
         }
 
         for role_name, tbl_map in expected_table.items():
@@ -961,6 +975,13 @@ class Phase5RolesAndGrantsTests(unittest.TestCase):
                     actual_cols,
                     expected_cols,
                     f"Column UPDATE mismatch for ({role_name}, {tbl}): expected {expected_cols}, got {actual_cols}",
+                )
+                actual_ins_cols = col_inserts.get((role_name, tbl), set())
+                expected_ins_cols = expected_col_inserts.get((role_name, tbl), set())
+                self.assertEqual(
+                    actual_ins_cols,
+                    expected_ins_cols,
+                    f"Column INSERT mismatch for ({role_name}, {tbl}): expected {expected_ins_cols}, got {actual_ins_cols}",
                 )
 
         # Verify sequence privileges
@@ -1137,6 +1158,15 @@ class Phase5RolesAndGrantsTests(unittest.TestCase):
             "UPDATE flight_turnaround SET status = 'Arrived' WHERE id = 9001;",
         )
         self.assert_role_denied("billing_manager", "DELETE FROM invoice WHERE id = 9001;")
+        self.assert_role_denied(
+            "billing_manager",
+            "UPDATE invoice SET total_amount = 999999 WHERE id = 9001;",
+        )
+        self.assert_role_denied(
+            "billing_manager",
+            "INSERT INTO invoice (contract_id, issued_by_id, issue_date, due_date, total_amount) "
+            "VALUES (9001, 9003, '2026-05-05', '2026-06-04', 500.00);",
+        )
 
     def test_5_3_4_functional_analytics_viewer(self) -> None:
         # Positive

@@ -2,10 +2,10 @@
 -- Файл: sql/04_triggers.sql
 -- Проєкт: База даних наземного обслуговування повітряних суден в аеропорту (Варіант 9)
 -- СКБД: PostgreSQL 16
--- Призначення: Ідемпотентне створення 9 тригерів на основі 8 тригерних функцій
---              (SECURITY DEFINER SET search_path = public, pg_temp) для забезпечення
---              бізнес-правил БП-3, БП-5, БП-6, БП-7, БП-8, БП-10, БП-12, БП-14,
---              БП-15, БП-16, БП-17, БП-18, БП-19.
+-- Призначення: Ідемпотентне створення 10 тригерів на основі 9 тригерних функцій
+--              (9 row-level + 1 statement-level, SECURITY DEFINER SET search_path = public, pg_temp)
+--              для забезпечення бізнес-правил БП-3, БП-5, БП-6, БП-7, БП-8, БП-10,
+--              БП-12, БП-14, БП-15, БП-16, БП-17, БП-18, БП-19.
 -- Сумісність: Підтримує обидва порядки накатування (03 -> 04 та 04 -> 03).
 -- =============================================================================
 
@@ -85,11 +85,11 @@ CREATE TRIGGER trg_check_stand_compatibility
     EXECUTE FUNCTION fn_trg_check_stand_compatibility();
 
 -- =============================================================================
--- 2–3. ПАРАМЕТРИЗОВАНА ТРИГЕРНА ФУНКЦІЯ АВТОРА ДОКУМЕНТА (БП-6, БП-7, БП-12)
+-- 2–3. ПАРАМЕТРИЗОВАНА ТРИГЕРНА ФУНКЦІЯ АВТОРА ДОКУМЕНТА (БП-6, БП-7, БП-12, БП-17)
 --      Використовується тригерами на service_order та equipment_inspection
 -- =============================================================================
 
--- Перевірка штатної ролі автора документа через TG_ARGV[0] та стану візиту для наряду
+-- Перевірка штатної ролі автора документа через TG_ARGV[0], стану візиту та блокування включеного до рахунку наряду
 CREATE OR REPLACE FUNCTION fn_trg_check_document_author_role()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -104,6 +104,19 @@ DECLARE
     v_turn_status    VARCHAR(20);
 BEGIN
     IF TG_TABLE_NAME = 'service_order' THEN
+        -- БП-17: Захист наряду, що вже включений до рахунку-фактури, від зміни ключових білінгових атрибутів
+        IF TG_OP = 'UPDATE' AND (
+            NEW.status IS DISTINCT FROM OLD.status
+            OR NEW.quantity IS DISTINCT FROM OLD.quantity
+            OR NEW.service_type_id IS DISTINCT FROM OLD.service_type_id
+        ) THEN
+            IF EXISTS (SELECT 1 FROM invoice_line il WHERE il.service_order_id = OLD.id) THEN
+                RAISE EXCEPTION
+                    '[БП-17] Заборонено змінювати статус, вид послуги або обсяг вже включеного до рахунку наряду id=%.',
+                    OLD.id;
+            END IF;
+        END IF;
+
         -- БП-7: Роль диспетчера перевіряється при INSERT або зміні dispatcher_id
         IF TG_OP = 'INSERT' OR NEW.dispatcher_id IS DISTINCT FROM OLD.dispatcher_id THEN
             v_author_id := NEW.dispatcher_id;
@@ -189,7 +202,7 @@ END;
 $$;
 
 COMMENT ON FUNCTION fn_trg_check_document_author_role() IS
-    'Параметризована тригерна функція перевірки штатної ролі автора документа через TG_ARGV[0] (БП-6, БП-7, БП-12)';
+    'Параметризована тригерна функція перевірки штатної ролі автора документа через TG_ARGV[0] та блокування змін у виставленому наряді (БП-6, БП-7, БП-12, БП-17)';
 
 DROP TRIGGER IF EXISTS trg_check_service_order_dispatcher ON service_order;
 CREATE TRIGGER trg_check_service_order_dispatcher
@@ -221,6 +234,19 @@ DECLARE
     v_valid_to        DATE;
     v_contract_status VARCHAR(20);
 BEGIN
+    -- БП-16: Захист денормалізованої підсумкової суми рахунку total_amount
+    IF TG_OP = 'UPDATE' AND NEW.total_amount IS DISTINCT FROM OLD.total_amount AND pg_trigger_depth() <= 1 THEN
+        RAISE EXCEPTION
+            '[БП-16] Поле invoice.total_amount підтримується автоматично тригером trg_recalc_invoice_total і не може змінюватися вручну.';
+    END IF;
+
+    IF TG_OP = 'INSERT'
+       AND NEW.total_amount <> 0
+       AND COALESCE(NULLIF(current_setting('role', true), 'none'), session_user) <> 'postgres' THEN
+        RAISE EXCEPTION
+            '[БП-16] Початкова сума нового рахунку total_amount повинна дорівнювати 0.00 (перераховується автоматично за позиціями invoice_line).';
+    END IF;
+
     -- БП-7: Перевірка автора рахунку при INSERT або зміні issued_by_id
     IF TG_OP = 'INSERT' OR NEW.issued_by_id IS DISTINCT FROM OLD.issued_by_id THEN
         SELECT e.status
@@ -614,11 +640,13 @@ DECLARE
     v_contract_airline  BIGINT;
     v_order_status      VARCHAR(20);
     v_order_stype_id    BIGINT;
+    v_order_quantity    NUMERIC(10,2);
     v_service_date      DATE;
     v_aircraft_airline  BIGINT;
     v_aircraft_wingspan VARCHAR(1);
     v_tariff_stype_id   BIGINT;
     v_tariff_wingspan   VARCHAR(1);
+    v_tariff_unit_price NUMERIC(12,2);
     v_tariff_currency   VARCHAR(3);
     v_tariff_valid_from DATE;
     v_tariff_valid_to   DATE;
@@ -643,10 +671,11 @@ BEGIN
     -- Перевірка статусу наряду, дати завершення, авіакомпанії борту та категорії розмаху крила ПС
     SELECT so.status,
            so.service_type_id,
+           so.quantity,
            COALESCE((so.actual_end AT TIME ZONE 'UTC')::DATE, (so.planned_end AT TIME ZONE 'UTC')::DATE),
            a.airline_id,
            at.wingspan_category
-      INTO v_order_status, v_order_stype_id, v_service_date, v_aircraft_airline, v_aircraft_wingspan
+      INTO v_order_status, v_order_stype_id, v_order_quantity, v_service_date, v_aircraft_airline, v_aircraft_wingspan
       FROM service_order so
       JOIN flight_turnaround ft ON ft.id = so.turnaround_id
       JOIN aircraft a ON a.id = ft.aircraft_id
@@ -674,10 +703,11 @@ BEGIN
     -- БП-19: Повна перевірка тарифу за 4 вимірами (вид послуги, категорія ПС, валюта, період чинності)
     SELECT st.service_type_id,
            st.wingspan_category,
+           st.unit_price,
            st.currency,
            st.valid_from,
            COALESCE(st.valid_to, DATE '9999-12-31')
-      INTO v_tariff_stype_id, v_tariff_wingspan, v_tariff_currency, v_tariff_valid_from, v_tariff_valid_to
+      INTO v_tariff_stype_id, v_tariff_wingspan, v_tariff_unit_price, v_tariff_currency, v_tariff_valid_from, v_tariff_valid_to
       FROM service_tariff st
      WHERE st.id = NEW.tariff_id;
 
@@ -707,6 +737,19 @@ BEGIN
         RAISE EXCEPTION
             '[БП-19] Тариф id=% (чинний %..%) не діє на дату виконання наряду id=% (%).',
             NEW.tariff_id, v_tariff_valid_from, v_tariff_valid_to, NEW.service_order_id, v_service_date;
+    END IF;
+
+    -- БП-17: Перевірка відповідності зафіксованої ціни тарифу та обсягу послуги наряду
+    IF NEW.applied_unit_price <> v_tariff_unit_price THEN
+        RAISE EXCEPTION
+            '[БП-17] Зафіксована ціна applied_unit_price (%) не збігається зі ставкою тарифу id=% (%).',
+            NEW.applied_unit_price, NEW.tariff_id, v_tariff_unit_price;
+    END IF;
+
+    IF NEW.quantity <> v_order_quantity THEN
+        RAISE EXCEPTION
+            '[БП-17] Обсяг позиції рахунку quantity (%) не збігається з обсягом наряду id=% (%).',
+            NEW.quantity, NEW.service_order_id, v_order_quantity;
     END IF;
 
     RETURN NEW;
@@ -766,3 +809,47 @@ CREATE TRIGGER trg_recalc_invoice_total
     AFTER INSERT OR UPDATE OR DELETE ON invoice_line
     FOR EACH ROW
     EXECUTE FUNCTION fn_trg_recalc_invoice_total();
+
+-- =============================================================================
+-- 10. ТРИГЕРНА ФУНКЦІЯ ТА ТРИГЕР РІВНЯ ОПЕРАТОРА: invoice_line AFTER STATEMENT (БП-16)
+-- =============================================================================
+
+-- Верифікація підсумкової суми invoice.total_amount після завершення оператора на invoice_line
+CREATE OR REPLACE FUNCTION fn_trg_verify_invoice_totals_stmt()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
+DECLARE
+    v_bad_invoice_id BIGINT;
+BEGIN
+    SELECT i.id
+      INTO v_bad_invoice_id
+      FROM invoice i
+      LEFT JOIN (
+          SELECT invoice_id, SUM(line_amount) AS s
+            FROM invoice_line
+           GROUP BY invoice_id
+      ) t ON t.invoice_id = i.id
+     WHERE i.total_amount <> COALESCE(t.s, 0.00)
+     LIMIT 1;
+
+    IF FOUND THEN
+        RAISE EXCEPTION
+            '[БП-16] Порушено цілісність підсумкової суми рахунку id=% після виконання оператора.',
+            v_bad_invoice_id;
+    END IF;
+
+    RETURN NULL;
+END;
+$$;
+
+COMMENT ON FUNCTION fn_trg_verify_invoice_totals_stmt() IS
+    'Statement-level AFTER-тригерна функція верифікації узгодженості invoice.total_amount із сумою invoice_line (БП-16)';
+
+DROP TRIGGER IF EXISTS trg_verify_invoice_totals_stmt ON invoice_line;
+CREATE TRIGGER trg_verify_invoice_totals_stmt
+    AFTER INSERT OR UPDATE OR DELETE ON invoice_line
+    FOR EACH STATEMENT
+    EXECUTE FUNCTION fn_trg_verify_invoice_totals_stmt();

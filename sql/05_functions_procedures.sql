@@ -621,13 +621,12 @@ BEGIN
             p_contract_id, p_period_from, p_period_to;
     END IF;
 
-    -- Створення заголовка рахунку (номер генерується автоматично через seq_invoice_number)
+    -- Створення заголовка рахунку (номер генерується автоматично через seq_invoice_number, total_amount = DEFAULT 0)
     INSERT INTO invoice (
         contract_id,
         issued_by_id,
         issue_date,
         due_date,
-        total_amount,
         currency,
         status
     )
@@ -636,7 +635,6 @@ BEGIN
         p_issued_by_id,
         CURRENT_DATE,
         CURRENT_DATE + v_payment_terms_days,
-        0.00,
         v_currency,
         'Issued'
     )

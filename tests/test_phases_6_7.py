@@ -345,7 +345,21 @@ class Phase7TriggersFunctionsProceduresViewsTests(unittest.TestCase):
             "(SELECT COUNT(*) FROM pg_matviews WHERE schemaname = 'public');"
         )
         self.assertEqual(res_meta.returncode, 0, res_meta.stderr)
-        self.assertEqual(res_meta.stdout.strip(), "9|6|5|3|1")
+        self.assertEqual(res_meta.stdout.strip(), "10|6|5|3|1")
+
+        # Verify trg_verify_invoice_totals_stmt is statement-level ((tgtype & 1) = 0)
+        res_stmt = run_psql(
+            "SELECT (t.tgtype & 1) = 0 "
+            "FROM pg_trigger t "
+            "JOIN pg_class c ON c.oid = t.tgrelid "
+            "JOIN pg_namespace n ON n.oid = c.relnamespace "
+            "WHERE n.nspname = 'public' "
+            "  AND c.relname = 'invoice_line' "
+            "  AND t.tgname = 'trg_verify_invoice_totals_stmt' "
+            "  AND NOT t.tgisinternal;"
+        )
+        self.assertEqual(res_stmt.returncode, 0, res_stmt.stderr)
+        self.assertEqual(res_stmt.stdout.strip(), "t")
 
     def test_5_2_2_trigger_1_stand_compatibility_and_min_turnaround(self) -> None:
         # Category E aircraft on category C stand -> ERROR [БП-3]
@@ -604,7 +618,7 @@ class Phase7TriggersFunctionsProceduresViewsTests(unittest.TestCase):
         # Trigger 8/9: БП-19 negative checks (tariff mismatched by service_type, wingspan, currency, or date)
         base_inv_with_order = (
             "WITH ord AS ("
-            "  SELECT so.id AS order_id, so.service_type_id, a.airline_id, at.wingspan_category,"
+            "  SELECT so.id AS order_id, so.service_type_id, so.quantity, a.airline_id, at.wingspan_category,"
             "         COALESCE((so.actual_end AT TIME ZONE 'UTC')::DATE, (so.planned_end AT TIME ZONE 'UTC')::DATE) AS service_date"
             "  FROM service_order so "
             "  JOIN flight_turnaround ft ON ft.id = so.turnaround_id "
@@ -691,10 +705,10 @@ class Phase7TriggersFunctionsProceduresViewsTests(unittest.TestCase):
             "  1, 100.00 FROM inv, ord;",
             "не діє на дату виконання наряду",
         )
-        # Trigger 9: INSERT / UPDATE / DELETE on invoice_line auto-recalculates invoice.total_amount (БП-16)
+        # Trigger 9: INSERT / UPDATE (move between invoices) / DELETE on invoice_line auto-recalculates invoice.total_amount (БП-16)
         out = self.assert_tx_ok(
             "WITH ord AS ("
-            "  SELECT so.id AS order_id, so.service_type_id, a.airline_id, at.wingspan_category, "
+            "  SELECT so.id AS order_id, so.service_type_id, so.quantity, a.airline_id, at.wingspan_category, "
             "         COALESCE((so.actual_end AT TIME ZONE 'UTC')::DATE, (so.planned_end AT TIME ZONE 'UTC')::DATE) AS service_date "
             "  FROM service_order so "
             "  JOIN flight_turnaround ft ON ft.id = so.turnaround_id "
@@ -703,37 +717,224 @@ class Phase7TriggersFunctionsProceduresViewsTests(unittest.TestCase):
             "  WHERE so.status = 'Completed' "
             "    AND NOT EXISTS (SELECT 1 FROM invoice_line il WHERE il.service_order_id = so.id) "
             "    AND EXISTS (SELECT 1 FROM handling_contract hc WHERE hc.airline_id = a.airline_id AND hc.status = 'Active') "
+            "    AND EXISTS (SELECT 1 FROM service_tariff st "
+            "                WHERE st.service_type_id = so.service_type_id "
+            "                  AND st.wingspan_category = at.wingspan_category "
+            "                  AND st.currency = 'USD' "
+            "                  AND COALESCE((so.actual_end AT TIME ZONE 'UTC')::DATE, (so.planned_end AT TIME ZONE 'UTC')::DATE) "
+            "                      BETWEEN st.valid_from AND COALESCE(st.valid_to, DATE '9999-12-31')) "
             "  LIMIT 1"
             ") "
             "INSERT INTO invoice (id, contract_id, issued_by_id, issue_date, due_date, currency, status) "
-            "SELECT 999500, "
+            "SELECT inv_id, "
             "       (SELECT hc.id FROM handling_contract hc, ord WHERE hc.airline_id = ord.airline_id AND hc.status = 'Active' LIMIT 1), "
             "       (SELECT er.employee_id FROM employee_role er JOIN role r ON r.id = er.role_id WHERE r.name = 'BillingManager' LIMIT 1), "
-            "       '2026-12-10', '2027-01-10', 'USD', 'Draft' FROM ord;\n"
+            "       '2026-12-10', '2027-01-10', 'USD', 'Draft' "
+            "FROM ord CROSS JOIN (VALUES (999500), (999502)) AS ids(inv_id);\n"
             "INSERT INTO invoice_line (id, invoice_id, service_order_id, tariff_id, quantity, applied_unit_price) "
-            "SELECT 999501, 999500, so.id, "
-            "  (SELECT st.id FROM service_tariff st "
-            "    WHERE st.service_type_id = so.service_type_id "
-            "      AND st.wingspan_category = at.wingspan_category "
-            "      AND st.currency = 'USD' "
-            "      AND COALESCE((so.actual_end AT TIME ZONE 'UTC')::DATE, (so.planned_end AT TIME ZONE 'UTC')::DATE) "
-            "          BETWEEN st.valid_from AND COALESCE(st.valid_to, DATE '9999-12-31') "
-            "    ORDER BY st.valid_from DESC LIMIT 1), "
-            "  2.00, 150.00 "
+            "SELECT 999501, 999500, so.id, st.id, so.quantity, st.unit_price "
             "FROM service_order so "
             "JOIN flight_turnaround ft ON ft.id = so.turnaround_id "
             "JOIN aircraft a ON a.id = ft.aircraft_id "
             "JOIN aircraft_type at ON at.id = a.aircraft_type_id "
-            "WHERE so.status = 'Completed' AND NOT EXISTS (SELECT 1 FROM invoice_line il WHERE il.service_order_id = so.id) "
+            "JOIN service_tariff st ON st.service_type_id = so.service_type_id "
+            "  AND st.wingspan_category = at.wingspan_category "
+            "  AND st.currency = 'USD' "
+            "  AND COALESCE((so.actual_end AT TIME ZONE 'UTC')::DATE, (so.planned_end AT TIME ZONE 'UTC')::DATE) "
+            "      BETWEEN st.valid_from AND COALESCE(st.valid_to, DATE '9999-12-31') "
+            "WHERE so.status = 'Completed' "
+            "  AND NOT EXISTS (SELECT 1 FROM invoice_line il WHERE il.service_order_id = so.id) "
             "  AND a.airline_id = (SELECT hc.airline_id FROM invoice i JOIN handling_contract hc ON hc.id = i.contract_id WHERE i.id = 999500) "
-            "LIMIT 1;\n"
+            "ORDER BY st.valid_from DESC LIMIT 1;\n"
+            "SELECT line_amount FROM invoice_line WHERE id = 999501;\n"
             "SELECT total_amount FROM invoice WHERE id = 999500;\n"
-            "UPDATE invoice_line SET quantity = 3.50 WHERE id = 999501;\n"
+            "UPDATE invoice_line SET invoice_id = 999502 WHERE id = 999501;\n"
             "SELECT total_amount FROM invoice WHERE id = 999500;\n"
+            "SELECT total_amount FROM invoice WHERE id = 999502;\n"
             "DELETE FROM invoice_line WHERE id = 999501;\n"
-            "SELECT total_amount FROM invoice WHERE id = 999500;"
+            "SELECT total_amount FROM invoice WHERE id = 999502;"
         )
-        self.assertEqual(out.splitlines(), ["300.00", "525.00", "0.00"])
+        lines = out.splitlines()
+        self.assertEqual(len(lines), 5, lines)
+        expected_amt = lines[0]
+        self.assertGreater(float(expected_amt), 0.0)
+        self.assertEqual(lines, [expected_amt, expected_amt, "0.00", expected_amt, "0.00"])
+
+        # Trigger 4 (БП-16): direct UPDATE invoice.total_amount under db_admin -> ERROR [БП-16]
+        self.assert_tx_fails(
+            "SET LOCAL ROLE db_admin;\n"
+            "UPDATE invoice SET total_amount = 999999 WHERE id = (SELECT id FROM invoice LIMIT 1);",
+            "БП-16",
+        )
+
+        # Trigger 4 (БП-16): direct INSERT INTO invoice with non-zero total_amount under db_admin -> ERROR [БП-16]
+        self.assert_tx_fails(
+            "SET LOCAL ROLE db_admin;\n"
+            "INSERT INTO invoice (contract_id, issued_by_id, issue_date, due_date, total_amount, currency, status) "
+            "VALUES ("
+            "  (SELECT id FROM handling_contract WHERE status = 'Active' LIMIT 1), "
+            "  (SELECT er.employee_id FROM employee_role er JOIN role r ON r.id = er.role_id "
+            "    JOIN employee e ON e.id = er.employee_id WHERE r.name = 'BillingManager' AND e.status = 'Active' LIMIT 1), "
+            "  '2026-12-10', '2027-01-10', 500.00, 'USD', 'Draft'"
+            ");",
+            "БП-16",
+        )
+
+        # Trigger 10 (БП-16, statement-level): batch INSERT of multiple invoice_line rows keeps total_amount = SUM(line_amount)
+        out_batch = self.assert_tx_ok(
+            "WITH target_airline AS ("
+            "  SELECT hc.id AS contract_id, hc.airline_id "
+            "  FROM handling_contract hc "
+            "  WHERE hc.status = 'Active' "
+            "    AND ("
+            "      SELECT COUNT(*) "
+            "      FROM service_order so "
+            "      JOIN flight_turnaround ft ON ft.id = so.turnaround_id "
+            "      JOIN aircraft a ON a.id = ft.aircraft_id "
+            "      JOIN aircraft_type at ON at.id = a.aircraft_type_id "
+            "      WHERE a.airline_id = hc.airline_id "
+            "        AND so.status = 'Completed' "
+            "        AND NOT EXISTS (SELECT 1 FROM invoice_line il WHERE il.service_order_id = so.id) "
+            "        AND EXISTS (SELECT 1 FROM service_tariff st "
+            "                    WHERE st.service_type_id = so.service_type_id "
+            "                      AND st.wingspan_category = at.wingspan_category "
+            "                      AND st.currency = 'USD' "
+            "                      AND COALESCE((so.actual_end AT TIME ZONE 'UTC')::DATE, (so.planned_end AT TIME ZONE 'UTC')::DATE) "
+            "                          BETWEEN st.valid_from AND COALESCE(st.valid_to, DATE '9999-12-31'))"
+            "    ) >= 2 "
+            "  LIMIT 1"
+            ") "
+            "INSERT INTO invoice (id, contract_id, issued_by_id, issue_date, due_date, currency, status) "
+            "SELECT 999503, contract_id, "
+            "       (SELECT er.employee_id FROM employee_role er JOIN role r ON r.id = er.role_id "
+            "         JOIN employee e ON e.id = er.employee_id WHERE r.name = 'BillingManager' AND e.status = 'Active' LIMIT 1), "
+            "       '2026-12-10', '2027-01-10', 'USD', 'Draft' "
+            "FROM target_airline;\n"
+            "INSERT INTO invoice_line (invoice_id, service_order_id, tariff_id, quantity, applied_unit_price) "
+            "SELECT 999503, so.id, st.id, so.quantity, st.unit_price "
+            "FROM service_order so "
+            "JOIN flight_turnaround ft ON ft.id = so.turnaround_id "
+            "JOIN aircraft a ON a.id = ft.aircraft_id "
+            "JOIN aircraft_type at ON at.id = a.aircraft_type_id "
+            "JOIN LATERAL ("
+            "  SELECT st.id, st.unit_price FROM service_tariff st "
+            "  WHERE st.service_type_id = so.service_type_id "
+            "    AND st.wingspan_category = at.wingspan_category "
+            "    AND st.currency = 'USD' "
+            "    AND COALESCE((so.actual_end AT TIME ZONE 'UTC')::DATE, (so.planned_end AT TIME ZONE 'UTC')::DATE) "
+            "        BETWEEN st.valid_from AND COALESCE(st.valid_to, DATE '9999-12-31') "
+            "  ORDER BY st.valid_from DESC LIMIT 1"
+            ") st ON TRUE "
+            "WHERE so.status = 'Completed' "
+            "  AND NOT EXISTS (SELECT 1 FROM invoice_line il WHERE il.service_order_id = so.id) "
+            "  AND a.airline_id = (SELECT hc.airline_id FROM invoice i JOIN handling_contract hc ON hc.id = i.contract_id WHERE i.id = 999503) "
+            "ORDER BY so.id LIMIT 2;\n"
+            "SELECT (SELECT COUNT(*) FROM invoice_line WHERE invoice_id = 999503), "
+            "       (SELECT total_amount FROM invoice WHERE id = 999503), "
+            "       (SELECT SUM(line_amount) FROM invoice_line WHERE invoice_id = 999503);"
+        )
+        batch_cnt, batch_inv_total, batch_lines_sum = out_batch.split("|")
+        self.assertEqual(batch_cnt, "2")
+        self.assertGreater(float(batch_inv_total), 0.0)
+        self.assertEqual(batch_inv_total, batch_lines_sum)
+
+        # Trigger 10 (БП-16, statement-level): desync when row recalc trigger is disabled -> ERROR [БП-16] (rolled back)
+        self.assert_tx_fails(
+            "ALTER TABLE invoice_line DISABLE TRIGGER trg_recalc_invoice_total;\n"
+            + base_inv_with_order
+            + "INSERT INTO invoice_line (invoice_id, service_order_id, tariff_id, quantity, applied_unit_price) "
+            "SELECT inv.id, ord.order_id, st.id, ord.quantity, st.unit_price "
+            "FROM inv, ord "
+            "JOIN service_tariff st ON st.service_type_id = ord.service_type_id "
+            "  AND st.wingspan_category = ord.wingspan_category "
+            "  AND st.currency = 'USD' "
+            "  AND ord.service_date BETWEEN st.valid_from AND COALESCE(st.valid_to, DATE '9999-12-31') "
+            "ORDER BY st.valid_from DESC LIMIT 1;",
+            "БП-16",
+        )
+
+        # Trigger 8 (БП-17): INSERT INTO invoice_line with spoofed applied_unit_price -> ERROR [БП-17]
+        self.assert_tx_fails(
+            base_inv_with_order
+            + "INSERT INTO invoice_line (invoice_id, service_order_id, tariff_id, quantity, applied_unit_price) "
+            "SELECT inv.id, ord.order_id, st.id, ord.quantity, st.unit_price + 1.00 "
+            "FROM inv, ord "
+            "JOIN service_tariff st ON st.service_type_id = ord.service_type_id "
+            "  AND st.wingspan_category = ord.wingspan_category "
+            "  AND st.currency = 'USD' "
+            "  AND ord.service_date BETWEEN st.valid_from AND COALESCE(st.valid_to, DATE '9999-12-31') "
+            "ORDER BY st.valid_from DESC LIMIT 1;",
+            "БП-17",
+        )
+
+        # Trigger 8 (БП-17): INSERT INTO invoice_line with spoofed quantity -> ERROR [БП-17]
+        self.assert_tx_fails(
+            base_inv_with_order
+            + "INSERT INTO invoice_line (invoice_id, service_order_id, tariff_id, quantity, applied_unit_price) "
+            "SELECT inv.id, ord.order_id, st.id, ord.quantity + 1.00, st.unit_price "
+            "FROM inv, ord "
+            "JOIN service_tariff st ON st.service_type_id = ord.service_type_id "
+            "  AND st.wingspan_category = ord.wingspan_category "
+            "  AND st.currency = 'USD' "
+            "  AND ord.service_date BETWEEN st.valid_from AND COALESCE(st.valid_to, DATE '9999-12-31') "
+            "ORDER BY st.valid_from DESC LIMIT 1;",
+            "БП-17",
+        )
+
+        # Trigger 2 (БП-17): UPDATE service_order status after inclusion in invoice_line -> ERROR [БП-17]
+        self.assert_tx_fails(
+            "UPDATE service_order SET status = 'Cancelled' "
+            "WHERE id = (SELECT service_order_id FROM invoice_line LIMIT 1);",
+            "БП-17",
+        )
+
+        # Procedure sp_generate_invoice_for_contract under SET LOCAL ROLE billing_manager -> OK
+        out_bm = self.assert_tx_ok(
+            "DO $$\n"
+            "DECLARE\n"
+            "    v_contract_id  BIGINT;\n"
+            "    v_service_date DATE;\n"
+            "    v_billing_id   BIGINT;\n"
+            "    v_invoice_id   BIGINT;\n"
+            "    v_total        NUMERIC(14,2);\n"
+            "BEGIN\n"
+            "    SELECT hc.id,\n"
+            "           COALESCE((so.actual_end AT TIME ZONE 'UTC')::DATE, (so.planned_end AT TIME ZONE 'UTC')::DATE)\n"
+            "      INTO v_contract_id, v_service_date\n"
+            "      FROM service_order so\n"
+            "      JOIN flight_turnaround ft ON ft.id = so.turnaround_id\n"
+            "      JOIN aircraft a ON a.id = ft.aircraft_id\n"
+            "      JOIN aircraft_type at ON at.id = a.aircraft_type_id\n"
+            "      JOIN handling_contract hc ON hc.airline_id = a.airline_id AND hc.status = 'Active'\n"
+            "     WHERE so.status = 'Completed'\n"
+            "       AND NOT EXISTS (SELECT 1 FROM invoice_line il WHERE il.service_order_id = so.id)\n"
+            "       AND COALESCE((so.actual_end AT TIME ZONE 'UTC')::DATE, (so.planned_end AT TIME ZONE 'UTC')::DATE)\n"
+            "           BETWEEN hc.valid_from AND hc.valid_to\n"
+            "       AND EXISTS (SELECT 1 FROM fn_get_active_tariff(\n"
+            "               so.service_type_id,\n"
+            "               at.wingspan_category,\n"
+            "               COALESCE((so.actual_end AT TIME ZONE 'UTC')::DATE, (so.planned_end AT TIME ZONE 'UTC')::DATE)))\n"
+            "     LIMIT 1;\n"
+            "\n"
+            "    SELECT er.employee_id\n"
+            "      INTO v_billing_id\n"
+            "      FROM employee_role er\n"
+            "      JOIN role r ON r.id = er.role_id\n"
+            "      JOIN employee e ON e.id = er.employee_id\n"
+            "     WHERE r.name = 'BillingManager' AND e.status = 'Active'\n"
+            "     LIMIT 1;\n"
+            "\n"
+            "    SET LOCAL ROLE billing_manager;\n"
+            "    CALL sp_generate_invoice_for_contract(v_contract_id, v_service_date, v_service_date, v_billing_id, v_invoice_id);\n"
+            "    RESET ROLE;\n"
+            "\n"
+            "    SELECT total_amount INTO v_total FROM invoice WHERE id = v_invoice_id;\n"
+            "    IF v_invoice_id IS NULL OR v_total <= 0 THEN\n"
+            "        RAISE EXCEPTION 'Expected generated invoice with total > 0, got id=% total=%', v_invoice_id, v_total;\n"
+            "    END IF;\n"
+            "END $$;"
+        )
+        self.assertEqual(out_bm, "")
 
     def test_5_2_3_all_6_functions_return_non_empty_results(self) -> None:
         res = run_psql(

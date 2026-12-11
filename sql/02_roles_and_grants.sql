@@ -204,7 +204,7 @@ TO ramp_supervisor;
 -- 4.4 billing_manager: комерційні договори, тарифи та білінг
 --     - R: флот, інфраструктура, розвороти, кадри, наряди, спецтехніка, затримки
 --     - CRU: airline, handling_contract, service_category, service_type,
---            service_tariff, invoice, invoice_line
+--            service_tariff, invoice (без total_amount), invoice_line
 --     - Без доступу: equipment_inspection
 --     - Без DELETE на будь-які таблиці
 -- -----------------------------------------------------------------------------
@@ -233,9 +233,14 @@ GRANT SELECT, INSERT, UPDATE ON
     service_category,
     service_type,
     service_tariff,
-    invoice,
     invoice_line
 TO billing_manager;
+
+GRANT SELECT ON invoice TO billing_manager;
+GRANT INSERT (id, contract_id, issued_by_id, invoice_number, issue_date, due_date, currency, status)
+    ON invoice TO billing_manager;
+GRANT UPDATE (contract_id, issued_by_id, invoice_number, issue_date, due_date, currency, status)
+    ON invoice TO billing_manager;
 
 -- -----------------------------------------------------------------------------
 -- 4.5 analytics_viewer: аналітик (лише читання без персональних кадрових таблиць)
